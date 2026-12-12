@@ -1420,7 +1420,8 @@ class AppState extends ChangeNotifier {
 
   // ───── Current music source ─────
   // Chosen in Settings: local music or a plugin. With a plugin chosen, the library, search, album, artist
-  // and playlist pages show that plugin's content. Switching sources clears the queue and closes Now Playing.
+  // and playlist pages show that plugin's content. Switching sources closes Now Playing but keeps the queue
+  // playing: tracks carry their own source, so they keep streaming while another source is browsed.
 
   String _sourceId = _prefs()['source'] as String? ?? 'local';
 
@@ -1435,9 +1436,8 @@ class AppState extends ChangeNotifier {
     _sourceId = id;
     _savePrefs({'source': id});
     Analytics.instance.event('source_change', {'music_source': id});
-    // Songs from the previous source don't stay in the queue
+    // Land on the new source's pages; the queue keeps playing from its own source
     npOpen = false;
-    clearQueue();
     _scheduleRefresh();
     _resetToStart();
     if (id == 'local' && _localDeferred && !_localSynced && !scanning) {

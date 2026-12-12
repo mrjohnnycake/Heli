@@ -127,7 +127,7 @@ void main() {
     expect(app.localMode, isTrue);
   });
 
-  test('换源时清空播放队列，关掉正在播放', () async {
+  test('switching sources keeps the queue and closes Now Playing', () async {
     app.setSource('remote');
     app.playList([
       Track.of(
@@ -136,10 +136,12 @@ void main() {
     ]);
     app.openNowPlaying();
     expect(app.queue, isNotEmpty);
+    final queueFrom = app.queueFrom;
     app.setSource('homeOnly');
-    expect(app.queue, isEmpty);
+    expect(app.queue, hasLength(1));
+    expect(app.queue.single.ref?.source, 'nosrc');
     expect(app.npOpen, isFalse);
-    expect(app.queueFrom, '');
+    expect(app.queueFrom, queueFrom);
     // Wait for _sync to fail fetching the URL, then dispose
     await Future<void>.delayed(const Duration(milliseconds: 350));
   });
