@@ -1199,6 +1199,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sortArtistZA => 'Artista Z-A';
 
   @override
+  String get sortMostSongs => 'Más canciones';
+
+  @override
+  String get libraryViewList => 'Vista de lista';
+
+  @override
+  String get libraryViewShelf => 'Vista de estante';
+
+  @override
   String get sortAlbumAZ => 'Álbum A-Z';
 
   @override

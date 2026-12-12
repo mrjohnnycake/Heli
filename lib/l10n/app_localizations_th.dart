@@ -1180,6 +1180,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get sortArtistZA => 'ศิลปิน Z-A';
 
   @override
+  String get sortMostSongs => 'เพลงมากที่สุด';
+
+  @override
+  String get libraryViewList => 'มุมมองรายการ';
+
+  @override
+  String get libraryViewShelf => 'มุมมองชั้นวาง';
+
+  @override
   String get sortAlbumAZ => 'อัลบั้ม A-Z';
 
   @override

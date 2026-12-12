@@ -1164,6 +1164,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sortArtistZA => 'アーティスト Z-A';
 
   @override
+  String get sortMostSongs => '曲数順';
+
+  @override
+  String get libraryViewList => 'リスト表示';
+
+  @override
+  String get libraryViewShelf => '棚表示';
+
+  @override
   String get sortAlbumAZ => 'アルバム A-Z';
 
   @override

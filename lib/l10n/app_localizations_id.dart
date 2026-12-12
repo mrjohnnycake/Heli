@@ -1187,6 +1187,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get sortArtistZA => 'Artis Z-A';
 
   @override
+  String get sortMostSongs => 'Lagu terbanyak';
+
+  @override
+  String get libraryViewList => 'Tampilan daftar';
+
+  @override
+  String get libraryViewShelf => 'Tampilan rak';
+
+  @override
   String get sortAlbumAZ => 'Album A-Z';
 
   @override

@@ -1164,6 +1164,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sortArtistZA => '아티스트 Z-A';
 
   @override
+  String get sortMostSongs => '곡 많은 순';
+
+  @override
+  String get libraryViewList => '목록 보기';
+
+  @override
+  String get libraryViewShelf => '선반 보기';
+
+  @override
   String get sortAlbumAZ => '앨범 A-Z';
 
   @override

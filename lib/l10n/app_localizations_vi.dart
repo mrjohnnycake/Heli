@@ -1188,6 +1188,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get sortArtistZA => 'Nghệ sĩ Z-A';
 
   @override
+  String get sortMostSongs => 'Nhiều bài nhất';
+
+  @override
+  String get libraryViewList => 'Dạng danh sách';
+
+  @override
+  String get libraryViewShelf => 'Dạng kệ đĩa';
+
+  @override
   String get sortAlbumAZ => 'Album A-Z';
 
   @override

@@ -80,8 +80,29 @@ class LibraryPage extends StatelessWidget {
           right = _PlaylistTabs();
         case 'artists':
           body = const _ArtistsBody();
+          right = TextTabs(
+            labels: [
+              app.artistSort == LibraryArtistSort.name &&
+                      app.artistSortDescending
+                  ? context.l10n.sortArtistZA
+                  : context.l10n.sortArtistAZ,
+              context.l10n.sortMostSongs,
+            ],
+            selected: app.artistSort.index,
+            onChanged: (i) {
+              final next = LibraryArtistSort.values[i];
+              app.update(() {
+                if (next == LibraryArtistSort.name && app.artistSort == next) {
+                  app.artistSortDescending = !app.artistSortDescending;
+                } else {
+                  app.artistSort = next;
+                  app.artistSortDescending = false;
+                }
+              });
+            },
+          );
         default:
-          body = const _AlbumsBody();
+          body = app.albumList ? const _AlbumListBody() : const _AlbumsBody();
           right = TextTabs(
             labels: [context.l10n.sortTitleAZ, context.l10n.sortReleaseDate],
             selected: app.shelfSort,
@@ -108,7 +129,10 @@ class LibraryPage extends StatelessWidget {
             ),
             layoutBuilder: (cur, prev) =>
                 Stack(fit: StackFit.expand, children: [...prev, ?cur]),
-            child: KeyedSubtree(key: ValueKey(tab), child: body),
+            child: KeyedSubtree(
+              key: ValueKey(body is _AlbumListBody ? 'albums-list' : tab),
+              child: body,
+            ),
           ),
         ),
         _LibraryHeader(active: tab, right: right),
@@ -135,12 +159,14 @@ class _LibraryHeader extends StatelessWidget {
         : formatCount(count, locale);
     final l = context.l10n;
     final tabs = [
-      (l.tabSongs, n('tracks', lib?.tracks.length ?? 0), 'songs'),
-      (l.tabAlbums, n('albums', lib?.albums.length ?? 0), 'albums'),
-      (l.tabPlaylists, n('playlists', lib?.playlists.length ?? 0), 'playlists'),
       (l.tabArtists, n('artists', lib?.artists.length ?? 0), 'artists'),
+      (l.tabAlbums, n('albums', lib?.albums.length ?? 0), 'albums'),
+      (l.tabSongs, n('tracks', lib?.tracks.length ?? 0), 'songs'),
+      (l.tabPlaylists, n('playlists', lib?.playlists.length ?? 0), 'playlists'),
     ];
     final selected = math.max(0, tabs.indexWhere((t) => t.$3 == active));
+    // Same rule as LibraryPage's body: any other tab shows albums
+    final albums = !const {'songs', 'playlists', 'artists'}.contains(active);
     // The whole library is empty (no music source added, no local songs): show only the empty state, no tabs or Coverflow
     if (!pending && lib == null) return const SizedBox(height: _headerH);
     return SizedBox(
@@ -161,6 +187,19 @@ class _LibraryHeader extends StatelessWidget {
               onTap: () => app.go('/coverflow/$active'),
             ),
           ),
+          // Albums: switch between the record shelf and a plain list, left of Coverflow
+          if (albums)
+            Positioned(
+              right: 88,
+              top: 66,
+              child: IconBtn(
+                key: const Key('library-album-view'),
+                app.albumList ? 'library' : 'list',
+                size: BtnSize.m,
+                tip: app.albumList ? l.libraryViewShelf : l.libraryViewList,
+                onTap: () => app.update(() => app.albumList = !app.albumList),
+              ),
+            ),
           Positioned(
             left: 40,
             // Right below the 72-high title bar drag area, level with the Settings title
@@ -172,8 +211,10 @@ class _LibraryHeader extends StatelessWidget {
               onChanged: (i) => app.replace('/library/${tabs[i].$3}'),
             ),
           ),
-          // Sort control sits left of the Coverflow button (40 wide + 24 gap)
-          if (right != null) Positioned(right: 104, top: 77, child: right!),
+          // Sort control sits left of the Coverflow button (40 wide + 24 gap),
+          // and on Albums left of the view switch too (40 + 8 more)
+          if (right != null)
+            Positioned(right: albums ? 152 : 104, top: 77, child: right!),
         ],
       ),
     );
@@ -352,6 +393,26 @@ class _ShelfTimelineData {
   final List<(int, String, int)> marks;
 }
 
+/// Albums in the order picked by [AppState.shelfSort]: 0 title A-Z, 1 release
+/// date (newest first, unknown last, otherwise keeping the source's order).
+/// Shared by the record shelf and the album list.
+List<Album> _orderAlbums(List<Album> input, int sort) {
+  final list = List.of(input);
+  if (sort == 0) {
+    sortByPinyin(list, (a) => a.title);
+  } else {
+    final at = {for (final (i, a) in list.indexed) a: i};
+    list.sort((a, b) {
+      final x = _releasedAt(a), y = _releasedAt(b);
+      if (x != null && y != null && x != y) return y.compareTo(x);
+      if (x != null && y == null) return -1;
+      if (x == null && y != null) return 1;
+      return at[a]!.compareTo(at[b]!);
+    });
+  }
+  return List.unmodifiable(list);
+}
+
 class _AlbumsBody extends StatefulWidget {
   const _AlbumsBody();
 
@@ -394,23 +455,9 @@ class _AlbumsBodyState extends State<_AlbumsBody>
     // Library lists are immutable snapshots replaced as a whole, so identity
     // is a complete invalidation key for their contents.
     if (identical(input, _orderInput) && sort == _orderSort) return _ordered;
-    final list = List.of(input);
-    if (sort == 0) {
-      sortByPinyin(list, (a) => a.title);
-    } else {
-      // Release time: newest on the far left, unknown last, keeping their original order
-      final at = {for (final (i, a) in list.indexed) a: i};
-      list.sort((a, b) {
-        final x = _releasedAt(a), y = _releasedAt(b);
-        if (x != null && y != null && x != y) return y.compareTo(x);
-        if (x != null && y == null) return -1;
-        if (x == null && y != null) return 1;
-        return at[a]!.compareTo(at[b]!);
-      });
-    }
     _orderInput = input;
     _orderSort = sort;
-    return _ordered = List.unmodifiable(list);
+    return _ordered = _orderAlbums(input, sort);
   }
 
   ShelfGeometry _geometryFor(List<Album> list) {
@@ -2674,6 +2721,150 @@ class _PlaylistCardView extends StatelessWidget {
   }
 }
 
+// ═════════════ Albums: list ═════════════
+
+/// The Albums tab as a plain list (switched on from the header, see
+/// [AppState.albumList]); same order as the shelf, from [AppState.shelfSort].
+class _AlbumListBody extends StatefulWidget {
+  const _AlbumListBody();
+
+  @override
+  State<_AlbumListBody> createState() => _AlbumListBodyState();
+}
+
+class _AlbumListBodyState extends State<_AlbumListBody> {
+  late final ScrollController _scroll;
+
+  List<Album>? _orderInput;
+  int _orderSort = -1;
+  List<Album> _ordered = const [];
+
+  String _restorationKey(AppState app) => scrollRestoreKey([
+    'library',
+    app.sourceId,
+    'albums',
+    '${app.shelfSort}',
+    'list',
+  ]);
+
+  List<Album> _order(List<Album> input, int sort) {
+    if (identical(input, _orderInput) && sort == _orderSort) return _ordered;
+    _orderInput = input;
+    _orderSort = sort;
+    return _ordered = _orderAlbums(input, sort);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final app = context.appRead;
+    _scroll = RestoredScrollController(
+      store: app.scrollMemory,
+      restorationKey: _restorationKey(app),
+    );
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final list = _order(_shelf(app), app.shelfSort);
+    final empty = _emptyState(
+      context,
+      app,
+      'albums',
+      list.length,
+      context.l10n.libraryNoAlbums,
+    );
+    if (empty != null || list.isEmpty) return empty ?? const SizedBox();
+    (_scroll as RestoredScrollController).retune(
+      _restorationKey(app),
+      restoreToken: list.length,
+    );
+    return ScrollEdgeFade(
+      child: ListView.builder(
+        controller: _scroll,
+        padding: const EdgeInsets.fromLTRB(32, 16, 122, 200),
+        itemCount: list.length,
+        itemExtent: 64,
+        itemBuilder: (context, i) =>
+            _AlbumRowView(album: list[i], selected: list[i].id == app.shelfId),
+      ),
+    );
+  }
+}
+
+/// One album in the library list: square cover, title, artist and year; opens the album page.
+class _AlbumRowView extends StatelessWidget {
+  const _AlbumRowView({required this.album, required this.selected});
+  final Album album;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final al = album;
+    final year = al.released?.year ?? al.year;
+    final sub = [
+      if (al.artist.isNotEmpty) al.artist,
+      if (year > 0) '$year',
+    ].join(' · ');
+    return Tap(
+      onTap: () {
+        final app = context.appRead;
+        // Remember it as the shelf's selection too, so switching back lands on it
+        if (app.shelfId != al.id) app.update(() => app.shelfId = al.id);
+        app.go(AppState.albumRoute(al.id));
+      },
+      onMenu: (p) => showMenu(context, p, albumMenu(context, al)),
+      builder: (_, h, p) => AnimatedContainer(
+        duration: const Duration(milliseconds: 100),
+        height: 64,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        decoration: squircle(
+          14,
+          color: h || selected ? P.surface : P.surface.withValues(alpha: 0),
+        ),
+        child: Row(
+          children: [
+            PressScale(
+              pressed: p,
+              hover: h,
+              up: 1.06,
+              child: SizedBox(
+                width: 52,
+                height: 52,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: _art(al.cover, 20),
+                ),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  tx(al.title, 15, w: w700, f: F.semi, c: P.ink),
+                  if (sub.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    tx(sub, 13, w: w500, c: P.muted),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // ═════════════ Artists: list ═════════════
 
 class _ArtistsBody extends StatefulWidget {
@@ -2686,8 +2877,40 @@ class _ArtistsBody extends StatefulWidget {
 class _ArtistsBodyState extends State<_ArtistsBody> {
   late final ScrollController _scroll;
 
-  String _restorationKey(AppState app) =>
-      scrollRestoreKey(['library', app.sourceId, 'artists', 'list']);
+  String _restorationKey(AppState app) => scrollRestoreKey([
+    'library',
+    app.sourceId,
+    'artists',
+    app.artistSort.name,
+    app.artistSortDescending ? 'desc' : 'asc',
+    'list',
+  ]);
+
+  List<LibraryArtist>? _sortedInput;
+  LibraryArtistSort? _sortedMode;
+  bool _sortedDescending = false;
+  List<LibraryArtist> _sorted = const [];
+
+  /// Artists in the picked order; [LibraryArtistSort.songs] keeps the source's
+  /// own order, which already puts the artists with the most songs first.
+  List<LibraryArtist> _sortedFor(
+    List<LibraryArtist> input,
+    LibraryArtistSort mode,
+    bool descending,
+  ) {
+    if (identical(input, _sortedInput) &&
+        mode == _sortedMode &&
+        descending == _sortedDescending) {
+      return _sorted;
+    }
+    _sortedInput = input;
+    _sortedMode = mode;
+    _sortedDescending = descending;
+    if (mode == LibraryArtistSort.songs) return _sorted = input;
+    final list = List.of(input);
+    sortByPinyin(list, (a) => a.name, descending: descending);
+    return _sorted = List.unmodifiable(list);
+  }
 
   @override
   void initState() {
@@ -2717,7 +2940,11 @@ class _ArtistsBodyState extends State<_ArtistsBody> {
       context.l10n.libraryNoArtists,
     );
     if (empty != null) return empty;
-    final artists = lib.artists;
+    final artists = _sortedFor(
+      lib.artists,
+      app.artistSort,
+      app.artistSortDescending,
+    );
     (_scroll as RestoredScrollController).retune(
       _restorationKey(app),
       restoreToken: artists.length,

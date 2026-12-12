@@ -673,6 +673,18 @@
   },
   "sortArtistAZ": "艺人 A-Z",
   "sortArtistZA": "艺人 Z-A",
+  "sortMostSongs": "歌曲最多",
+  "@sortMostSongs": {
+    "description": "Library artists sort option: most songs first"
+  },
+  "libraryViewList": "列表视图",
+  "@libraryViewList": {
+    "description": "Library albums button tooltip: switch from the record shelf to a list"
+  },
+  "libraryViewShelf": "唱片架视图",
+  "@libraryViewShelf": {
+    "description": "Library albums button tooltip: switch from the list back to the record shelf"
+  },
   "@sortArtistZA": {
     "description": "Library songs sort option: order by artist name from Z to A"
   },

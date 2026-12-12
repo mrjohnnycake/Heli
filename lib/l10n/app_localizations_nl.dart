@@ -1200,6 +1200,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sortArtistZA => 'Artiest Z-A';
 
   @override
+  String get sortMostSongs => 'Meeste nummers';
+
+  @override
+  String get libraryViewList => 'Lijstweergave';
+
+  @override
+  String get libraryViewShelf => 'Plankweergave';
+
+  @override
   String get sortAlbumAZ => 'Album A-Z';
 
   @override

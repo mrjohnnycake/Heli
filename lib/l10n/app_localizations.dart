@@ -2245,6 +2245,24 @@ abstract class AppLocalizations {
   /// **'艺人 Z-A'**
   String get sortArtistZA;
 
+  /// Library artists sort option: most songs first
+  ///
+  /// In zh, this message translates to:
+  /// **'歌曲最多'**
+  String get sortMostSongs;
+
+  /// Library albums button tooltip: switch from the record shelf to a list
+  ///
+  /// In zh, this message translates to:
+  /// **'列表视图'**
+  String get libraryViewList;
+
+  /// Library albums button tooltip: switch from the list back to the record shelf
+  ///
+  /// In zh, this message translates to:
+  /// **'唱片架视图'**
+  String get libraryViewShelf;
+
   /// No description provided for @sortAlbumAZ.
   ///
   /// In zh, this message translates to:

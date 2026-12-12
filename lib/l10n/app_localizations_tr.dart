@@ -1188,6 +1188,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sortArtistZA => 'Sanatçı Z-A';
 
   @override
+  String get sortMostSongs => 'En çok şarkı';
+
+  @override
+  String get libraryViewList => 'Liste görünümü';
+
+  @override
+  String get libraryViewShelf => 'Raf görünümü';
+
+  @override
   String get sortAlbumAZ => 'Albüm A-Z';
 
   @override

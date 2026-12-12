@@ -97,6 +97,10 @@ List<String> _labels(AppLocalizations l) => [
   l.tabPlaylists,
   l.tabArtists,
 ];
+
+/// Order the tab pills are shown in (indexes into [_tabs]): Artists, Albums, Songs, Playlists,
+/// matching the library header.
+const _tabOrder = [3, 1, 0, 2];
 List<String> _empty(AppLocalizations l) => [
   l.libraryNoSongs,
   l.libraryNoAlbums,
@@ -589,10 +593,10 @@ class _CoverflowPageState extends State<CoverflowPage>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        for (final (i, label) in _labels(l).indexed) ...[
-                          if (i > 0) const SizedBox(width: 8),
+                        for (final (k, i) in _tabOrder.indexed) ...[
+                          if (k > 0) const SizedBox(width: 8),
                           CoverPill(
-                            label: label,
+                            label: _labels(l)[i],
                             count: count(i),
                             active: _tab == i,
                             onTap: () => _selectTab(i),

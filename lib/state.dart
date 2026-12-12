@@ -55,7 +55,7 @@ enum LyricMode { original, both, trans }
 enum LoopMode { off, all, one }
 
 /// Default tab opened when entering the Library page.
-enum LibraryDefaultTab { songs, albums, playlists }
+enum LibraryDefaultTab { artists, albums, songs, playlists }
 
 /// Cache categories that can be cleared individually.
 enum CacheCategory { images, audio, api, coverColors }
@@ -5066,6 +5066,17 @@ class AppState extends ChangeNotifier {
   int shelfSort = 1;
   LibrarySongSort songSort = LibrarySongSort.added;
   bool songSortDescending = false;
+  LibraryArtistSort artistSort = LibraryArtistSort.name;
+  bool artistSortDescending = false;
+
+  /// The Albums tab shows a list instead of the record shelf; remembered across launches.
+  bool _albumList = _prefs()['albumView'] == 'list';
+  bool get albumList => _albumList;
+  set albumList(bool v) {
+    if (v == _albumList) return;
+    _albumList = v;
+    _savePrefs({'albumView': v ? 'list' : 'shelf'});
+  }
 
   /// Saved albums (ids as used by [albumOf]).
   final Set<String> savedAlbums = {};
@@ -5271,6 +5282,9 @@ class SourceLibrary {
 }
 
 /// One entry in the library's "Artists".
+/// Order of the library's Artists tab: by name, or the source's own order (most songs first).
+enum LibraryArtistSort { name, songs }
+
 class LibraryArtist {
   const LibraryArtist({
     this.id = '',

@@ -1160,6 +1160,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sortArtistZA => '艺人 Z-A';
 
   @override
+  String get sortMostSongs => '歌曲最多';
+
+  @override
+  String get libraryViewList => '列表视图';
+
+  @override
+  String get libraryViewShelf => '唱片架视图';
+
+  @override
   String get sortAlbumAZ => '专辑 A-Z';
 
   @override
@@ -3286,6 +3295,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get sortArtistZA => '藝人 Z-A';
+
+  @override
+  String get sortMostSongs => '歌曲最多';
+
+  @override
+  String get libraryViewList => '列表檢視';
+
+  @override
+  String get libraryViewShelf => '唱片架檢視';
 
   @override
   String get sortAlbumAZ => '專輯 A-Z';
