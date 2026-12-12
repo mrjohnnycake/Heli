@@ -160,6 +160,55 @@ void main() {
     expect(t.getBottomRight(play).dy, lessThanOrEqualTo(640));
   });
 
+  test(
+    'mini-player fit drops lyrics, then shuffle and repeat, as it narrows',
+    () {
+      // Widths the player bar gets: the window minus the 72 sidebar
+      expect(miniPlayerFit(1280 - 72), (lyric: 300.0, toggles: true));
+      expect(miniPlayerFit(1000 - 72), (lyric: 232.0, toggles: true));
+      expect(miniPlayerFit(860 - 72), (lyric: 0.0, toggles: true));
+      expect(miniPlayerFit(720 - 72), (lyric: 0.0, toggles: false));
+    },
+  );
+
+  for (final width in [1000.0, 860.0, 720.0]) {
+    testWidgets('mini-player buttons fit and take their own hits at $width', (
+      t,
+    ) async {
+      app.queue = [
+        Track.of(const m.Track(id: 'fixture', source: 'local', name: 'Track')),
+      ];
+      app.open('/library/albums');
+      await boot(t, width: width);
+      final taps = find.descendant(
+        of: find.byType(MiniPlayer),
+        matching: find.byType(Tap),
+      );
+      expect(taps, findsWidgets);
+      for (final e in taps.evaluate()) {
+        final tip = (e.widget as Tap).tip;
+        final r = t.getRect(find.byWidget(e.widget));
+        expect(r.left, greaterThanOrEqualTo(72), reason: '$tip');
+        expect(r.right, lessThanOrEqualTo(width), reason: '$tip');
+      }
+      for (final tip in [L.actionPrev, L.actionPlay, L.actionNext]) {
+        expect(
+          find
+              .descendant(
+                of: find.byType(MiniPlayer),
+                matching: find.byWidgetPredicate(
+                  (w) => w is Tap && w.tip == tip,
+                ),
+              )
+              .hitTestable(),
+          findsOneWidget,
+          reason: tip,
+        );
+      }
+      expect(t.takeException(), isNull);
+    });
+  }
+
   for (final route in [
     'home',
     'discover',

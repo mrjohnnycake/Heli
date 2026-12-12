@@ -18,6 +18,12 @@
 #include "web_sign_in.h"
 #include "window_placement.h"
 
+// Narrower than macOS and Windows (1280): tiling window managers such as
+// Hyprland tile windows below the minimum anyway, and then the window draws at
+// its minimum width while the pointer maps to the smaller tile, so clicks land
+// beside the buttons. The player bar fits down to this width.
+static constexpr int kLinuxMinWidth = 720;
+
 struct _MyApplication {
   GtkApplication parent_instance;
   char** dart_entrypoint_arguments;
@@ -104,7 +110,8 @@ static void restore_window_frame(GtkWindow* window) {
   const gboolean positioned = can_position_windows(display);
   if (!positioned) flags &= ~YPM_WINDOW_HAS_POSITION;
 
-  const ypm_window_limits limits = ypm_window_default_limits();
+  ypm_window_limits limits = ypm_window_default_limits();
+  limits.min_width = kLinuxMinWidth;
   ypm_rect out = ypm_wp_rect(0, 0, 0, 0);
   const int placed =
       ypm_window_place(&saved, flags, screens.data(),
@@ -417,7 +424,7 @@ static void set_window_size(GtkWindow* window) {
   }
   gtk_window_set_default_size(window, 1440, height);
   GdkGeometry hints = {};
-  hints.min_width = 1280;
+  hints.min_width = kLinuxMinWidth;
   hints.min_height = std::min(800, height);
   gtk_window_set_geometry_hints(window, nullptr, &hints, GDK_HINT_MIN_SIZE);
 }

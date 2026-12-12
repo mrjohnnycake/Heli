@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
@@ -976,80 +977,116 @@ class _MiniPlayerState extends State<MiniPlayer> {
             bottom: 16,
             height: 240,
             // Align to the bottom: the expanded volume bar (160) is shorter than this area, so centering would lift the whole player bar.
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  if (!app.hasQueue)
-                    collapseSeg
-                  else ...[
-                    if (widget.collapse) ...[
-                      collapseSeg,
-                      const SizedBox(width: 6),
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final fit = miniPlayerFit(
+                  box.maxWidth,
+                  collapse: widget.collapse,
+                );
+                return Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      if (!app.hasQueue)
+                        collapseSeg
+                      else ...[
+                        if (widget.collapse) ...[
+                          collapseSeg,
+                          const SizedBox(width: 6),
+                        ],
+                        _NowSeg(onDark: onDark),
+                        const SizedBox(width: 6),
+                        // Progress repaints stay inside this section
+                        if (fit.lyric > 0) ...[
+                          RepaintBoundary(
+                            child: _LyricSeg(onDark: onDark, width: fit.lyric),
+                          ),
+                          const SizedBox(width: 6),
+                        ],
+                        if (fit.toggles) ...[
+                          _IconSeg(
+                            icon: 'shuffle',
+                            tip: app.shuffle
+                                ? context.l10n.miniShuffleOn
+                                : context.l10n.actionShuffle,
+                            color: app.shuffle ? accent : pal.muted,
+                            dot: app.shuffle,
+                            onDark: onDark,
+                            onTap: app.toggleShuffle,
+                          ),
+                          const SizedBox(width: 6),
+                        ],
+                        _ControlsSeg(onDark: onDark),
+                        const SizedBox(width: 6),
+                        if (fit.toggles) ...[
+                          _IconSeg(
+                            icon: app.repeatMode == LoopMode.one
+                                ? 'repeat-one'
+                                : 'repeat',
+                            tip: switch (app.repeatMode) {
+                              LoopMode.all => context.l10n.miniRepeatOn,
+                              LoopMode.one => context.l10n.miniRepeatOne,
+                              LoopMode.off => context.l10n.miniRepeatOff,
+                            },
+                            color: app.repeatMode != LoopMode.off
+                                ? accent
+                                : pal.muted,
+                            dot: app.repeatMode != LoopMode.off,
+                            onDark: onDark,
+                            onTap: app.toggleRepeat,
+                          ),
+                          const SizedBox(width: 6),
+                        ],
+                        VolumeSeg(
+                          width: 52,
+                          base: 64,
+                          radius: 22,
+                          bg: pal.floating,
+                          fill: pal.dark ? wa(0.18) : ba(0.1),
+                          shadow: true,
+                          forceDark: onDark,
+                        ),
+                        const SizedBox(width: 6),
+                        _IconSeg(
+                          icon: 'queue',
+                          tip: context.l10n.miniQueue,
+                          color: pal.ink,
+                          onDark: onDark,
+                          onTap: () => app.openNowPlaying(NpTab.queue),
+                        ),
+                      ],
                     ],
-                    _NowSeg(onDark: onDark),
-                    const SizedBox(width: 6),
-                    // Progress repaints stay inside this section
-                    RepaintBoundary(child: _LyricSeg(onDark: onDark)),
-                    const SizedBox(width: 6),
-                    _IconSeg(
-                      icon: 'shuffle',
-                      tip: app.shuffle
-                          ? context.l10n.miniShuffleOn
-                          : context.l10n.actionShuffle,
-                      color: app.shuffle ? accent : pal.muted,
-                      dot: app.shuffle,
-                      onDark: onDark,
-                      onTap: app.toggleShuffle,
-                    ),
-                    const SizedBox(width: 6),
-                    _ControlsSeg(onDark: onDark),
-                    const SizedBox(width: 6),
-                    _IconSeg(
-                      icon: app.repeatMode == LoopMode.one
-                          ? 'repeat-one'
-                          : 'repeat',
-                      tip: switch (app.repeatMode) {
-                        LoopMode.all => context.l10n.miniRepeatOn,
-                        LoopMode.one => context.l10n.miniRepeatOne,
-                        LoopMode.off => context.l10n.miniRepeatOff,
-                      },
-                      color: app.repeatMode != LoopMode.off
-                          ? accent
-                          : pal.muted,
-                      dot: app.repeatMode != LoopMode.off,
-                      onDark: onDark,
-                      onTap: app.toggleRepeat,
-                    ),
-                    const SizedBox(width: 6),
-                    VolumeSeg(
-                      width: 52,
-                      base: 64,
-                      radius: 22,
-                      bg: pal.floating,
-                      fill: pal.dark ? wa(0.18) : ba(0.1),
-                      shadow: true,
-                      forceDark: onDark,
-                    ),
-                    const SizedBox(width: 6),
-                    _IconSeg(
-                      icon: 'queue',
-                      tip: context.l10n.miniQueue,
-                      color: pal.ink,
-                      onDark: onDark,
-                      onTap: () => app.openNowPlaying(NpTab.queue),
-                    ),
-                  ],
-                ],
-              ),
+                  ),
+                );
+              },
             ),
           ),
         ],
       ),
     );
   }
+}
+
+/// How the player bar fits a given width: the lyric/progress section's width
+/// (0 = hidden) and whether shuffle and repeat show. Narrowing the window
+/// first shrinks the lyric section to [_LyricSeg.min], then drops it, then
+/// drops shuffle and repeat; now playing, the controls, volume and queue stay.
+@visibleForTesting
+({double lyric, bool toggles}) miniPlayerFit(
+  double width, {
+  bool collapse = false,
+}) {
+  const gap = 6.0, seg = 52.0, margin = 16.0;
+  // Now playing (264), controls (156), volume and queue, plus the gaps between them
+  final core =
+      264 + gap + 156 + gap + seg + gap + seg + (collapse ? seg + gap : 0);
+  const toggles = 2 * (seg + gap);
+  final room = width - 2 * margin - core - toggles;
+  final lyric = math.min(_LyricSeg.full, room - gap);
+  if (lyric >= _LyricSeg.min) return (lyric: lyric, toggles: true);
+  return (lyric: 0, toggles: room >= 0);
 }
 
 class _IconSeg extends StatelessWidget {
@@ -1321,8 +1358,12 @@ class HeartButton extends StatelessWidget {
 
 /// The progress bar section: played part is translucent white; a purple line at the edge for hover preview and dragging.
 class _LyricSeg extends StatefulWidget {
-  const _LyricSeg({this.onDark = false});
+  const _LyricSeg({this.onDark = false, this.width = full});
   final bool onDark;
+
+  /// Full width, and the narrowest it's still useful at; below that the player bar drops it.
+  static const full = 300.0, min = 160.0;
+  final double width;
 
   @override
   State<_LyricSeg> createState() => _LyricSegState();
@@ -1341,7 +1382,7 @@ class _LyricSeg extends StatefulWidget {
 }) => (position.round(), (width * progress * dpr).round(), lyric);
 
 class _LyricSegState extends State<_LyricSeg> {
-  static const w = 300.0;
+  double get w => widget.width;
 
   DistinctListenable<(int, int, int)>? _shown;
   late AppState _app;
@@ -1367,6 +1408,13 @@ class _LyricSegState extends State<_LyricSeg> {
     } else {
       shown.select = _key;
     }
+  }
+
+  @override
+  void didUpdateWidget(_LyricSeg old) {
+    super.didUpdateWidget(old);
+    // The played-pixel part of the key depends on the width
+    if (old.width != widget.width) _shown?.select = _key;
   }
 
   @override
