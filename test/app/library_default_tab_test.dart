@@ -77,7 +77,9 @@ void main() {
   test('goTab and source switching respect configured default library tab', () {
     final app = AppState();
     addTearDown(app.dispose);
-    app.sources.add(_Remote('remote', {Op.home, Op.browse}));
+    app.sources.add(
+      _Remote('remote', {Op.home, Op.browse, Op.library, Op.playlists}),
+    );
     app.sources.add(_Remote('bare', {}));
     app.pluginsLoaded = true;
 

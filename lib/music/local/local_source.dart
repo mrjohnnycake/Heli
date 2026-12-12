@@ -97,6 +97,15 @@ class LocalSource extends Source {
     Op.stream,
   };
 
+  /// Local music keeps all four library tabs.
+  @override
+  Set<SearchKind> get libraryKinds => const {
+    SearchKind.tracks,
+    SearchKind.albums,
+    SearchKind.artists,
+    SearchKind.playlists,
+  };
+
   @override
   Set<SearchKind> get searchKinds => const {
     SearchKind.tracks,

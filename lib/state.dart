@@ -256,16 +256,47 @@ class AppState extends ChangeNotifier {
   /// The [i]th sidebar page (0 home, 1 Discover, 2 library, 3 search), going to the same place as the sidebar button.
   /// Goes to the library when the current source has no home or Discover (local mode has neither).
   void goTab(int i) => go(switch (i) {
-    0 when !hasHome => defaultLibraryPath,
-    1 when !hasDiscover => defaultLibraryPath,
+    0 when !hasHome => _libraryOrStart,
+    1 when !hasDiscover => _libraryOrStart,
     0 => '/home',
     1 => '/discover',
-    2 => defaultLibraryPath,
+    _ when i == 2 => _libraryOrStart,
     _ => '/search',
   });
 
+  /// The library, or the source's start page when it has no library tabs.
+  String get _libraryOrStart => showLibrary ? defaultLibraryPath : _startPath;
+
   /// Top-level pages shown in the sidebar (goTab indices). ⌘1–4 follow this order.
-  List<int> get visibleTabs => [if (hasHome) 0, if (hasDiscover) 1, 2, 3];
+  List<int> get visibleTabs => [
+    if (hasHome) 0,
+    if (hasDiscover) 1,
+    if (showLibrary) 2,
+    3,
+  ];
+
+  /// Library tabs (route names) the current source fills, in header order.
+  /// All of them while the chosen plugin is still loading.
+  List<String> get libraryTabs {
+    const all = ['artists', 'albums', 'songs', 'playlists'];
+    final s = pendingPluginSource ? null : sources[sourceId];
+    if (s == null) return all;
+    final kinds = s.libraryKinds;
+    return [
+      for (final t in all)
+        if (kinds.contains(switch (t) {
+          'artists' => m.SearchKind.artists,
+          'albums' => m.SearchKind.albums,
+          'songs' => m.SearchKind.tracks,
+          _ => m.SearchKind.playlists,
+        }))
+          t,
+    ];
+  }
+
+  /// The sidebar shows Library: the source fills at least one tab, or there's
+  /// no home or Discover to go to instead.
+  bool get showLibrary => libraryTabs.isNotEmpty || (!hasHome && !hasDiscover);
 
   /// Whether the current source has a home page (the plugin provides home). Local music doesn't; while a plugin is still loading
   /// assume it does (show the skeleton), then check whether the plugin provides it after loading.
@@ -297,7 +328,9 @@ class AppState extends ChangeNotifier {
   void _leaveMissingTabs() {
     if ((path == '/home' && !hasHome) ||
         (path == '/discover' && !hasDiscover)) {
-      replace(defaultLibraryPath);
+      replace(_libraryOrStart);
+    } else if (path.startsWith('/library') && !showLibrary) {
+      replace(_startPath);
     }
   }
 
@@ -4797,7 +4830,16 @@ class AppState extends ChangeNotifier {
   );
 
   LibraryDefaultTab get libraryDefaultTab => _libraryDefaultTab;
-  String get defaultLibraryPath => '/library/${_libraryDefaultTab.name}';
+
+  /// The tab the library opens on: the default from Settings, or the first
+  /// tab the current source fills when it doesn't fill that one.
+  String get libraryStartTab {
+    final tabs = libraryTabs;
+    final want = _libraryDefaultTab.name;
+    return tabs.isEmpty || tabs.contains(want) ? want : tabs.first;
+  }
+
+  String get defaultLibraryPath => '/library/$libraryStartTab';
 
   static LibraryDefaultTab _libraryDefaultTabOf(Object? v) => LibraryDefaultTab
       .values
@@ -5281,10 +5323,10 @@ class SourceLibrary {
   final Map<String, Object> errors = {};
 }
 
-/// One entry in the library's "Artists".
 /// Order of the library's Artists tab: by name, or the source's own order (most songs first).
 enum LibraryArtistSort { name, songs }
 
+/// One entry in the library's "Artists".
 class LibraryArtist {
   const LibraryArtist({
     this.id = '',

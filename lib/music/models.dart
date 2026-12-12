@@ -751,10 +751,15 @@ class AudioStream {
     this.albumPeak = 0,
     this.albumGain = 0,
     this.headers = const {},
+    this.live = false,
   });
 
   /// http(s):// or file://.
   final String url;
+
+  /// A live stream (internet radio and the like) with no end: never downloaded
+  /// into the audio cache or prefetched.
+  final bool live;
 
   /// mp3, flac, ogg, wav, m4a, aac…
   final String type;
@@ -777,6 +782,7 @@ class AudioStream {
     gain: _d(j['gain']),
     albumPeak: _d(j['albumPeak']),
     albumGain: _d(j['albumGain']),
+    live: j['live'] == true,
     headers: j['headers'] is Map
         ? {
             for (final e in (j['headers'] as Map).entries)
@@ -902,6 +908,7 @@ class SourceInfo {
     this.playback = Playback.stream,
     this.settings = const [],
     this.searchKinds = const [],
+    this.libraryKinds,
   });
   final String id, name, version;
   final Playback playback;
@@ -910,6 +917,11 @@ class SourceInfo {
   /// Search categories this source supports (optional). When empty, [Source.searchKinds] infers them from [Source.ops].
   final List<SearchKind> searchKinds;
 
+  /// Library tabs this source wants shown (optional). Null when not declared:
+  /// [Source.libraryKinds] then infers them from [Source.ops]. An empty list
+  /// hides the library.
+  final List<SearchKind>? libraryKinds;
+
   factory SourceInfo.fromJson(Json j) => SourceInfo(
     id: _s(j['id']),
     name: _s(j['name']),
@@ -917,6 +929,9 @@ class SourceInfo {
     playback: j['playback'] == 'remote' ? Playback.remote : Playback.stream,
     settings: _list(j['settings'], Setting.fromJson),
     searchKinds: _searchKinds(j['searchKinds']),
+    libraryKinds: j['libraryKinds'] is List
+        ? _searchKinds(j['libraryKinds'])
+        : null,
   );
 }
 

@@ -111,6 +111,25 @@ abstract class Source {
     };
   }
 
+  /// Library tabs this source fills (tracks are the Songs tab). Inferred from
+  /// [ops] the same way the library is loaded: a whole library (`library`)
+  /// fills all but playlists, liked songs fill Songs, saved albums fill
+  /// Albums, and Artists is gathered from either. Playlists come from
+  /// `playlists`. [SourceInfo.libraryKinds], when declared, narrows this down.
+  Set<SearchKind> get libraryKinds {
+    final whole = can(Op.library);
+    final inferred = {
+      if (whole || can(Op.liked)) SearchKind.tracks,
+      if (whole || can(Op.savedAlbums)) SearchKind.albums,
+      if (whole || can(Op.liked) || can(Op.savedAlbums)) SearchKind.artists,
+      if (can(Op.playlists)) SearchKind.playlists,
+    };
+    final declared = info.libraryKinds;
+    return declared == null
+        ? inferred
+        : inferred.intersection(declared.toSet());
+  }
+
   Never _no(String op) => throw SourceError(
     SourceErrorKind.unsupported,
     L.sourceErrUnsupported(info.name, op),

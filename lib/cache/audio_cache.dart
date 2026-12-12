@@ -67,6 +67,8 @@ class AudioDiskCache {
 
   /// Whether this audio stream can be cached as a single file (skips local files and HLS/DASH manifests).
   static bool isCacheable(AudioStream s) {
+    // A live stream never ends, so a download would never finish
+    if (s.live) return false;
     final uri = Uri.tryParse(s.url);
     if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
       return false;

@@ -678,15 +678,15 @@ class PageHost extends StatelessWidget {
     switch (kind) {
       // The current source has no home or Discover (local mode, or the plugin doesn't provide them; when going back to these pages)
       case 'home' when !app.hasHome:
-        return LibraryPage(tab: app.libraryDefaultTab.name);
+        return LibraryPage(tab: app.libraryStartTab);
       case 'discover' when !app.hasDiscover:
-        return LibraryPage(tab: app.libraryDefaultTab.name);
+        return LibraryPage(tab: app.libraryStartTab);
       case 'home' || 'discover':
         // Home and Discover both come from the current music source; while the plugin is still loading,
         // show a skeleton for the source chosen in settings. While local music has found no songs yet, show the library's empty state.
         final src = app.effectiveSourceId;
         if (src == 'local' && app.local == null) {
-          return LibraryPage(tab: app.libraryDefaultTab.name);
+          return LibraryPage(tab: app.libraryStartTab);
         }
         return kind == 'home'
             ? RemoteHomePage(source: src, greeting: true)
@@ -696,12 +696,10 @@ class PageHost extends StatelessWidget {
                 discover: true,
               );
       case 'library':
-        return LibraryPage(
-          tab: seg.length > 2 ? seg[2] : app.libraryDefaultTab.name,
-        );
+        return LibraryPage(tab: seg.length > 2 ? seg[2] : app.libraryStartTab);
       case 'coverflow':
         return CoverflowPage(
-          tab: seg.length > 2 ? seg[2] : app.libraryDefaultTab.name,
+          tab: seg.length > 2 ? seg[2] : app.libraryStartTab,
         );
       case 'album' when seg.length > 2:
         return AlbumPage(id: Uri.decodeComponent(seg[2]));
@@ -712,7 +710,7 @@ class PageHost extends StatelessWidget {
       case 'search':
         return RemoteSearchPage(source: app.sourceId);
     }
-    return LibraryPage(tab: app.libraryDefaultTab.name);
+    return LibraryPage(tab: app.libraryStartTab);
   }
 
   @override
@@ -805,13 +803,16 @@ class Rail extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                 ],
-                _NavBtn(
-                  'library',
-                  context.l10n.navLibrary,
-                  on('/library') || on('/album') || on('/playlist'),
-                  () => app.goTab(2),
-                ),
-                const SizedBox(height: 8),
+                // Hidden when the source fills no library tab but has home or Discover
+                if (app.showLibrary) ...[
+                  _NavBtn(
+                    'library',
+                    context.l10n.navLibrary,
+                    on('/library') || on('/album') || on('/playlist'),
+                    () => app.goTab(2),
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 _NavBtn(
                   'search',
                   context.l10n.navSearch,

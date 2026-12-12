@@ -20,8 +20,11 @@ void main() {
   late AppState app;
   setUp(() {
     app = AppState();
-    app.sources.add(_Remote('remote', {Op.home, Op.browse}));
-    app.sources.add(_Remote('homeOnly', {Op.home}));
+    app.sources.add(
+      _Remote('remote', {Op.home, Op.browse, Op.library, Op.playlists}),
+    );
+    app.sources.add(_Remote('homeOnly', {Op.home, Op.liked}));
+    app.sources.add(_Remote('noLibrary', {Op.home, Op.search}));
     app.sources.add(_Remote('bare', {}));
     app.pluginsLoaded = true;
   });
@@ -56,8 +59,31 @@ void main() {
     expect(app.hasDiscover, isFalse);
     expect(app.visibleTabs, [0, 2, 3]);
     expect(app.path, '/home');
+    // Liked songs fill only the Songs and Artists tabs
+    expect(app.libraryTabs, ['artists', 'songs']);
     app.goTab(1);
-    expect(app.path, '/library/albums');
+    expect(app.path, '/library/artists');
+  });
+
+  test(
+    'a source with no library tabs hides Library and falls back to home',
+    () {
+      app.setSource('noLibrary');
+      expect(app.libraryTabs, isEmpty);
+      expect(app.showLibrary, isFalse);
+      expect(app.visibleTabs, [0, 3]);
+      expect(app.path, '/home');
+      app.goTab(1);
+      expect(app.path, '/home');
+      app.goTab(2);
+      expect(app.path, '/home');
+    },
+  );
+
+  test('a source with nothing at all still shows Library', () {
+    app.setSource('bare');
+    expect(app.showLibrary, isTrue);
+    expect(app.visibleTabs, [2, 3]);
   });
 
   test('换源时回到新源的起始页，清掉历史', () {

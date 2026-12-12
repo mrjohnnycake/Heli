@@ -375,7 +375,7 @@ class AppMenuBar extends StatelessWidget {
               members: [
                 if (app.hasHome) tab(0, l.navHome),
                 if (app.hasDiscover) tab(1, l.navDiscover),
-                tab(2, l.navLibrary),
+                if (app.showLibrary) tab(2, l.navLibrary),
                 tab(3, l.navSearchPage),
               ],
             ),

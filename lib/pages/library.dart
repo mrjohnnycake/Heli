@@ -30,6 +30,11 @@ class LibraryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = context.app;
+    // A tab this source doesn't fill (an old link, or the Settings default) opens its first tab instead
+    final shown = app.libraryTabs;
+    final tab = shown.isEmpty || shown.contains(this.tab)
+        ? this.tab
+        : shown.first;
     String alphaLabel(String az, String za, LibrarySongSort sort) =>
         app.songSort == sort && app.songSortDescending ? za : az;
     Widget body;
@@ -158,12 +163,14 @@ class _LibraryHeader extends StatelessWidget {
         ? '…'
         : formatCount(count, locale);
     final l = context.l10n;
+    // Only the tabs the current source fills
+    final shown = app.libraryTabs;
     final tabs = [
       (l.tabArtists, n('artists', lib?.artists.length ?? 0), 'artists'),
       (l.tabAlbums, n('albums', lib?.albums.length ?? 0), 'albums'),
       (l.tabSongs, n('tracks', lib?.tracks.length ?? 0), 'songs'),
       (l.tabPlaylists, n('playlists', lib?.playlists.length ?? 0), 'playlists'),
-    ];
+    ].where((t) => shown.isEmpty || shown.contains(t.$3)).toList();
     final selected = math.max(0, tabs.indexWhere((t) => t.$3 == active));
     // Same rule as LibraryPage's body: any other tab shows albums
     final albums = !const {'songs', 'playlists', 'artists'}.contains(active);

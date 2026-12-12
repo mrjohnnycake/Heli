@@ -165,6 +165,7 @@ The plugin data directory contains:
 | `permissions.player` | | Read-only player access. Supported values are `"state"` (current track, play/pause and position) and `"lyrics"` (current lyrics and the `lyricsChanged` event). Unknown values make the manifest invalid. |
 | `settings` | | Fields shown when Settings is opened from the plugin card. Values are always strings (`"true"` / `""` for `boolean`). Types are `text` (default), `password`, `boolean`, and `select`. `help` is explanatory text and `link` is a link for getting the value. |
 | `searchKinds` | | Supported search categories: `tracks`, `albums`, `artists`, `playlists`. When omitted, inferred from exported functions (always includes `tracks`, plus `album` / `artist` / `playlist` if exported); unsupported categories are hidden on the search page. |
+| `libraryKinds` | | Library tabs to show: `tracks` (Songs), `albums`, `artists`, `playlists`. When omitted, inferred from exported functions: `library` fills Songs, Albums and Artists; `liked` fills Songs; `savedAlbums` fills Albums; Artists is gathered from liked songs and saved albums; `playlists` fills Playlists. A declared list can only narrow that down. When no tab is left and the plugin has `home` or `browse`, the sidebar hides Library. `[]` declares no tabs. |
 
 Patterns for `permissions.network`:
 
@@ -598,6 +599,7 @@ type AudioStream = {
   // Leave these out if unknown; the app makes no adjustment. See OpenSubsonic track replayGain for an example.
   gain?: number; peak?: number;           // Track
   albumGain?: number; albumPeak?: number; // Album
+  live?: boolean;             // A live stream with no end (internet radio): never cached or prefetched
 };
 
 type Lyrics = {

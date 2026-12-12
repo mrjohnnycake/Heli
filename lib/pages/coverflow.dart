@@ -593,7 +593,14 @@ class _CoverflowPageState extends State<CoverflowPage>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        for (final (k, i) in _tabOrder.indexed) ...[
+                        for (final (k, i)
+                            in _tabOrder
+                                .where(
+                                  (i) =>
+                                      app.libraryTabs.isEmpty ||
+                                      app.libraryTabs.contains(_tabs[i]),
+                                )
+                                .indexed) ...[
                           if (k > 0) const SizedBox(width: 8),
                           CoverPill(
                             label: _labels(l)[i],
