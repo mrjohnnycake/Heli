@@ -2737,6 +2737,19 @@ class AppState extends ChangeNotifier {
   bool get _real => track.ref != null;
   bool get _engineOnTrack => _real && _engineKey == track.key;
 
+  String? _streamTitleKey, _streamTitle;
+
+  /// What a live stream says is on air right now (its ICY title, typically
+  /// "Artist - Song"), or null. Only for the current track, so switching away
+  /// drops it at once.
+  String? get streamTitle {
+    final t = _streamTitle;
+    if (t == null || _streamTitleKey != track.key) return null;
+    // Some stations only repeat their own name; that's already the title
+    if (t.toLowerCase() == track.title.trim().toLowerCase()) return null;
+    return t;
+  }
+
   PlaybackEngine get _eng => _engine ??= _makeEngine();
 
   /// Scrobbling: decides the timing and notifies every plugin that exports
@@ -2905,6 +2918,12 @@ class AppState extends ChangeNotifier {
       _next(play: true, completed: true);
     };
     e.onAdvanced = _onAdvanced;
+    e.onStreamTitle = (key, title) {
+      if (key == _streamTitleKey && title == _streamTitle) return;
+      _streamTitleKey = key;
+      _streamTitle = title;
+      if (key == track.key) notifyListeners();
+    };
     e.onError = (msg) => showToast(L.toastPlaybackError(msg));
     e.setVolume(effectiveVolume);
     e.setEq(eq);
@@ -4511,7 +4530,7 @@ class AppState extends ChangeNotifier {
   /// Whether the current song's source can give similar songs (local music can't).
   /// The playing track's source has a queue to show (plugin.json `queue`);
   /// live radio doesn't, so the player bar and Now Playing hide it along with
-  /// shuffle and repeat.
+  /// shuffle, repeat, previous and next.
   bool get canQueue {
     final r = track.ref;
     return r == null || (sources[r.source]?.info.queue ?? true);

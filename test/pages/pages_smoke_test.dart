@@ -168,14 +168,14 @@ void main() {
       expect(miniPlayerFit(1000 - 72), (lyric: 232.0, toggles: true));
       expect(miniPlayerFit(860 - 72), (lyric: 0.0, toggles: true));
       expect(miniPlayerFit(720 - 72), (lyric: 0.0, toggles: false));
-      // Without a queue: no queue button, shuffle or repeat, so the lyric
-      // section gets their room
+      // Without a queue: no queue button, shuffle, repeat, previous or next,
+      // so the lyric section gets their room
       expect(miniPlayerFit(1000 - 72, queue: false), (
         lyric: 300.0,
         toggles: false,
       ));
       expect(miniPlayerFit(720 - 72, queue: false), (
-        lyric: 0.0,
+        lyric: 230.0,
         toggles: false,
       ));
     },

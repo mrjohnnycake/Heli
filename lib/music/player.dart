@@ -22,6 +22,13 @@ import 'eq.dart';
 import 'live_spectrum.dart';
 import 'models.dart';
 
+/// Tidies an ICY StreamTitle for display: trims stray separators (some
+/// stations send "Song - Artist - "), and returns null when nothing's left.
+String? cleanStreamTitle(String raw) {
+  final t = raw.trim().replaceAll(RegExp(r'^[-–|:\s]+|[-–|:\s]+$'), '').trim();
+  return t.isEmpty ? null : t;
+}
+
 /// The playback engine the app uses; tests swap in a fake without libmpv.
 abstract interface class PlaybackEngine {
   abstract void Function(Duration)? onPosition, onDuration;
@@ -29,6 +36,10 @@ abstract interface class PlaybackEngine {
   abstract void Function()? onCompleted;
   abstract void Function(String)? onError;
   abstract void Function(String key)? onAdvanced;
+
+  /// A live stream announced what it's playing now (its ICY StreamTitle, e.g.
+  /// "Artist - Song"); null when it's cleared. [key] is the track it belongs to.
+  abstract void Function(String key, String? title)? onStreamTitle;
   String? get queuedKey;
   Duration get duration;
   Future<Duration> readDuration();
@@ -87,6 +98,13 @@ class AudioEngine implements PlaybackEngine {
       // Lyrics are loaded by the app; stop mpv auto-loading sidecar .lrc files as subtitles.
       n.setProperty('sub-auto', 'no');
       n.onLoadHooks.add(_onLoad);
+      // Internet radio sends the song on air as ICY metadata; mpv keeps it here
+      n
+          .observeProperty('metadata/by-key/icy-title', (v) async {
+            final key = _currentKey;
+            if (key != null) onStreamTitle?.call(key, cleanStreamTitle(v));
+          })
+          .catchError((Object _) {});
       // Before anything plays: mpv starts its audio unit on the first play
       LiveSpectrum.instance.install();
       if (LiveSpectrum.instance.linuxFilter != null) _setAf();
@@ -156,6 +174,9 @@ class AudioEngine implements PlaybackEngine {
   @override
   void Function(String key)? onAdvanced;
 
+  @override
+  void Function(String key, String? title)? onStreamTitle;
+
   /// Keys of the playing and queued tracks (as given to open / queueNext).
   String? _currentKey, _queuedKey;
   int _openGen = 0;
@@ -190,6 +211,7 @@ class AudioEngine implements PlaybackEngine {
   }) async {
     final gen = ++_openGen;
     _currentKey = key;
+    onStreamTitle?.call(key, null);
     _queuedKey = null;
     LiveSpectrum.instance.reset(hold: true);
     await _p.open(

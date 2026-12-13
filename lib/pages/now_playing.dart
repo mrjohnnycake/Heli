@@ -555,6 +555,10 @@ class _TrackInfo extends StatelessWidget {
             hover: white,
             style: ts(13, w: w600, c: wa(0.65)),
           ),
+          if (app.streamTitle case final on?) ...[
+            const SizedBox(height: 10),
+            _OnAir(on, size: 15),
+          ],
           const SizedBox(height: 22),
           Container(
             width: 48,
@@ -602,8 +606,48 @@ class _BigInfo extends StatelessWidget {
               style: ts(24, w: w700, f: F.semi, c: wa(0.75)),
             ),
           ),
+          if (context.app.streamTitle case final on?) ...[
+            const SizedBox(height: 28),
+            FadeIn(delay: 180, child: _OnAir(on, size: 26)),
+          ],
         ],
       ),
+    );
+  }
+}
+
+/// The song a live station says is on air (its ICY title), under the station.
+class _OnAir extends StatelessWidget {
+  const _OnAir(this.text, {required this.size});
+  final String text;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final big = size > 20;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(top: big ? 6 : 1, right: big ? 12 : 8),
+          child: Ico('music', size: big ? 24 : 16, color: wa(0.6)),
+        ),
+        Flexible(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            transitionBuilder: fadeOnly,
+            layoutBuilder: (cur, prev) =>
+                Stack(alignment: Alignment.topLeft, children: [...prev, ?cur]),
+            child: Text(
+              text,
+              key: ValueKey(text),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: ts(size, w: w700, c: white, h: 1.2),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -1319,14 +1363,16 @@ class _WhiteControls extends StatelessWidget {
         ),
       ),
     );
+    // Without a queue (live radio) there's nothing to step through: play/pause only
+    final steps = app.canQueue;
     return Container(
-      width: 174,
+      width: steps ? 174 : 58,
       height: 72,
       clipBehavior: Clip.antiAlias,
       decoration: squircle(24, color: white),
       child: Row(
         children: [
-          b('previous', context.l10n.actionPrev, 28, 58, app.prev),
+          if (steps) b('previous', context.l10n.actionPrev, 28, 58, app.prev),
           b(
             app.playing ? 'pause' : 'play',
             app.playing ? context.l10n.actionPause : context.l10n.actionPlay,
@@ -1334,7 +1380,7 @@ class _WhiteControls extends StatelessWidget {
             58,
             app.togglePlay,
           ),
-          b('next', context.l10n.actionNext, 28, 58, app.next),
+          if (steps) b('next', context.l10n.actionNext, 28, 58, app.next),
         ],
       ),
     );

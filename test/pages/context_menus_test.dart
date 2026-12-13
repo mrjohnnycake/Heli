@@ -23,6 +23,8 @@ class _FakeEngine implements PlaybackEngine {
   @override
   void Function(String key)? onAdvanced;
   @override
+  void Function(String key, String? title)? onStreamTitle;
+  @override
   String? queuedKey;
   @override
   Duration get duration => Duration.zero;

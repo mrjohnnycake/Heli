@@ -1079,7 +1079,7 @@ class _MiniPlayerState extends State<MiniPlayer> {
 /// first shrinks the lyric section to [_LyricSeg.min], then drops it, then
 /// drops shuffle and repeat; now playing, the controls, volume and queue stay.
 /// Without a queue ([queue] false, e.g. live radio) there's no queue button,
-/// shuffle or repeat at all.
+/// shuffle, repeat, previous or next at all.
 @visibleForTesting
 ({double lyric, bool toggles}) miniPlayerFit(
   double width, {
@@ -1087,11 +1087,12 @@ class _MiniPlayerState extends State<MiniPlayer> {
   bool queue = true,
 }) {
   const gap = 6.0, seg = 52.0, margin = 16.0;
-  // Now playing (264), controls (156), volume and queue, plus the gaps between them
+  // Now playing (264), controls (156, or play/pause alone without a queue),
+  // volume and queue, plus the gaps between them
   final core =
       264 +
       gap +
-      156 +
+      (queue ? 156 : seg) +
       gap +
       seg +
       (queue ? gap + seg : 0) +
@@ -1638,19 +1639,21 @@ class _ControlsSeg extends StatelessWidget {
         ),
       ),
     );
+    // Without a queue (live radio) there's nothing to step through: play/pause only
+    final steps = app.canQueue;
     return _Seg(
-      width: 156,
+      width: steps ? 156 : 52,
       onDark: onDark,
       child: Row(
         children: [
-          btn('previous', context.l10n.actionPrev, 24, app.prev),
+          if (steps) btn('previous', context.l10n.actionPrev, 24, app.prev),
           btn(
             app.playing ? 'pause' : 'play',
             app.playing ? context.l10n.actionPause : context.l10n.actionPlay,
             28,
             app.togglePlay,
           ),
-          btn('next', context.l10n.actionNext, 24, app.next),
+          if (steps) btn('next', context.l10n.actionNext, 24, app.next),
         ],
       ),
     );

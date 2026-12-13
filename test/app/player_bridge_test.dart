@@ -45,6 +45,8 @@ class _Engine implements PlaybackEngine {
   @override
   void Function(String key)? onAdvanced;
   @override
+  void Function(String key, String? title)? onStreamTitle;
+  @override
   String? queuedKey;
   @override
   Duration duration = Duration.zero;
@@ -204,6 +206,35 @@ void main() {
       _expectJsonSafe(stopped);
     },
   );
+
+  test(
+    'streamTitle shows what a live stream has on air, for its track only',
+    () async {
+      app.playList([_track('1'), _track('2')]);
+      await _until(() => engine.onStreamTitle != null, why: 'engine opened');
+      final key = app.track.key;
+      expect(app.streamTitle, isNull);
+
+      engine.onStreamTitle!(key, 'Geese - Trinidad');
+      expect(app.streamTitle, 'Geese - Trinidad');
+
+      // A station that only repeats its own name adds nothing
+      engine.onStreamTitle!(key, 'song 1');
+      expect(app.streamTitle, isNull);
+
+      engine.onStreamTitle!(key, 'Geese - Trinidad');
+      app.next();
+      expect(app.streamTitle, isNull, reason: 'the title belongs to track 1');
+      await _tick(); // let the next track's load finish before teardown
+    },
+  );
+
+  test('cleanStreamTitle trims stray separators and empty titles', () {
+    expect(cleanStreamTitle('Trinidad - Geese - '), 'Trinidad - Geese');
+    expect(cleanStreamTitle('  Artist - Song  '), 'Artist - Song');
+    expect(cleanStreamTitle(' - '), isNull);
+    expect(cleanStreamTitle(''), isNull);
+  });
 
   test(
     'playerLyricsSnapshot exposes loading, raw and structured lyrics',

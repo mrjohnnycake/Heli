@@ -31,6 +31,8 @@ class _StubEngine implements PlaybackEngine {
   void Function(String)? onError;
   @override
   void Function(String key)? onAdvanced;
+  @override
+  void Function(String key, String? title)? onStreamTitle;
 
   @override
   String? get queuedKey => null;

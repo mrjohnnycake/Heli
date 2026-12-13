@@ -66,6 +66,8 @@ class _Engine implements PlaybackEngine {
   void Function(String)? onError;
   @override
   void Function(String key)? onAdvanced;
+  @override
+  void Function(String key, String? title)? onStreamTitle;
 
   /// The current track ends: move on to the queued one, otherwise everything finished.
   void finish() {
