@@ -15,13 +15,13 @@ void main() {
       if (e is Directory) e.path,
   ]..sort();
 
-  test('Plex and Internet Radio ship built in', () {
+  test('Plex, Internet Radio and Audiobookshelf ship built in', () {
     final ids = {
       for (final d in dirs)
         PluginManifest.parse(File(p.join(d, 'plugin.json')).readAsStringSync())
             .id,
     };
-    expect(ids, {'plex', 'mrjohnnycake.radio'});
+    expect(ids, {'plex', 'mrjohnnycake.radio', 'audiobookshelf'});
   });
 
   test('every built-in folder is bundled as an asset', () {

@@ -486,6 +486,19 @@ For `movePlaylistTrack`, `to` is the final zero-based position of the moved item
 | `trackMenu` | `{ track, playlist }` | `MenuEntry[]` or `{ items: MenuEntry[], hide: string[] }` | Add context menu entries for a track or hide built-in ones. The menu waits up to 2 seconds, so use the track data and don't make network requests. `hide` can contain `play`, `next`, `queue`, `like`, `addToPlaylist`, `album`, `artist`, `similar`, `dislike` or `remove`. |
 | `menuAction` | `{ id, track, playlist }` | `MenuResult` | The user selected an entry you added. |
 
+### Audiobooks
+
+A track with `kind: "audiobook"` is a whole book played as one item:
+
+- It plays at its own speed, which the user picks on Now Playing (0.75× to 3×) and the app remembers per book. Everything else plays at 1×.
+- Previous and Next move between its `chapters`; Now Playing lists them, shows the current one and marks them on the progress bar. Chapters can come with the track or with its stream (`AudioStream.chapters`).
+- Return the saved place as `AudioStream.start` from `stream`; a book in several files can be returned as `parts` and plays as one timeline.
+- Books are never downloaded into the audio cache, prefetched or played gaplessly.
+
+| Function | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| `progress` | `{ track, position, duration, playing, speed, finished }` | | Where the user is in an audiobook from your source (only that source is told). Sent every 15 seconds while playing and on pause, seek, switching away, finishing (`finished: true`, position = duration) and quitting. Times are milliseconds. |
+
 ### Editing a song's details
 
 Export both of these to add **Edit** to the song context menu. The app shows its own dialog: the user can choose their own artwork, click genres to hide them, and type their own genres.
@@ -588,6 +601,8 @@ type Track = {
   unavailable?: boolean;      // Unavailable (rights, subscription, etc.): grayed out and cannot be double-clicked to play
   added?: string;
   genres?: string[];          // Genre tags (a station's genres); only used by the opt-in Genre sort
+  kind?: "audiobook";         // An audiobook: see Audiobooks below
+  chapters?: { title: string; start: number; end?: number }[];  // An audiobook's chapters, milliseconds
 };
 
 type Playlist = {
@@ -620,6 +635,9 @@ type AudioStream = {
   albumGain?: number; albumPeak?: number; // Album
   live?: boolean;             // A live stream with no end (internet radio): never cached or prefetched
                               // The song a station announces (its ICY StreamTitle) shows in Now Playing under the track
+  start?: number;             // Where to start, milliseconds (an audiobook's saved place); wins over the app's own
+  parts?: { url: string; duration: number }[];  // A book in several files, played as one (duration in ms); url is then ignored
+  chapters?: { title: string; start: number; end?: number }[];  // A book's chapters when its listing didn't carry them
 };
 
 type Lyrics = {

@@ -1569,17 +1569,28 @@
   "@pluginDiagnosticsEmptySub": {"description": "Empty state explanation in the plugin diagnostics dialog"},
 
   "menuEditTrack": "编辑",
+  "@menuEditTrack": {"description": "Song context menu item that opens the Edit dialog (artwork and genres), e.g. for a radio station"},
   "editTrackCover": "封面",
+  "@editTrackCover": {"description": "Edit dialog: label above the artwork picker"},
   "editTrackChooseImage": "选择图片…",
+  "@editTrackChooseImage": {"description": "Edit dialog: button to pick an image file as the artwork"},
   "editTrackOriginalImage": "使用原图",
+  "@editTrackOriginalImage": {"description": "Edit dialog: button to go back to the source's own artwork"},
   "editTrackGenres": "流派",
+  "@editTrackGenres": {"description": "Edit dialog: label above the genre chips"},
   "editTrackGenresHint": "点击流派可隐藏，再次点击恢复。",
+  "@editTrackGenresHint": {"description": "Edit dialog: hint under the genre chips"},
   "editTrackNoGenres": "没有找到流派。",
+  "@editTrackNoGenres": {"description": "Edit dialog: shown when the item has no genres"},
   "editTrackCustom": "自定义流派",
+  "@editTrackCustom": {"description": "Edit dialog: label above the field for the user's own genres"},
   "editTrackCustomPlaceholder": "用逗号分隔，例如 爵士, 沙发音乐",
+  "@editTrackCustomPlaceholder": {"description": "Edit dialog: placeholder of the custom genres field"},
 
   "npChapters": "章节",
+  "@npChapters": {"description": "Now Playing: heading of an audiobook's chapter list"},
   "npSpeed": "播放速度",
+  "@npSpeed": {"description": "Now Playing: tooltip of the audiobook playback speed button"},
   "npChapterUntitled": "第 {n} 章",
-  "@npChapterUntitled": {"placeholders": {"n": {"type": "int"}}}
+  "@npChapterUntitled": {"description": "Now Playing: name of an audiobook chapter that has no title", "placeholders": {"n": {"type": "int"}}}
 }

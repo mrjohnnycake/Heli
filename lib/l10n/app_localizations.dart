@@ -3877,73 +3877,73 @@ abstract class AppLocalizations {
   /// **'本次应用运行期间的控制台输出、生命周期事件和调用结果会显示在这里'**
   String get pluginDiagnosticsEmptySub;
 
-  /// No description provided for @menuEditTrack.
+  /// Song context menu item that opens the Edit dialog (artwork and genres), e.g. for a radio station
   ///
   /// In zh, this message translates to:
   /// **'编辑'**
   String get menuEditTrack;
 
-  /// No description provided for @editTrackCover.
+  /// Edit dialog: label above the artwork picker
   ///
   /// In zh, this message translates to:
   /// **'封面'**
   String get editTrackCover;
 
-  /// No description provided for @editTrackChooseImage.
+  /// Edit dialog: button to pick an image file as the artwork
   ///
   /// In zh, this message translates to:
   /// **'选择图片…'**
   String get editTrackChooseImage;
 
-  /// No description provided for @editTrackOriginalImage.
+  /// Edit dialog: button to go back to the source's own artwork
   ///
   /// In zh, this message translates to:
   /// **'使用原图'**
   String get editTrackOriginalImage;
 
-  /// No description provided for @editTrackGenres.
+  /// Edit dialog: label above the genre chips
   ///
   /// In zh, this message translates to:
   /// **'流派'**
   String get editTrackGenres;
 
-  /// No description provided for @editTrackGenresHint.
+  /// Edit dialog: hint under the genre chips
   ///
   /// In zh, this message translates to:
   /// **'点击流派可隐藏，再次点击恢复。'**
   String get editTrackGenresHint;
 
-  /// No description provided for @editTrackNoGenres.
+  /// Edit dialog: shown when the item has no genres
   ///
   /// In zh, this message translates to:
   /// **'没有找到流派。'**
   String get editTrackNoGenres;
 
-  /// No description provided for @editTrackCustom.
+  /// Edit dialog: label above the field for the user's own genres
   ///
   /// In zh, this message translates to:
   /// **'自定义流派'**
   String get editTrackCustom;
 
-  /// No description provided for @editTrackCustomPlaceholder.
+  /// Edit dialog: placeholder of the custom genres field
   ///
   /// In zh, this message translates to:
   /// **'用逗号分隔，例如 爵士, 沙发音乐'**
   String get editTrackCustomPlaceholder;
 
-  /// No description provided for @npChapters.
+  /// Now Playing: heading of an audiobook's chapter list
   ///
   /// In zh, this message translates to:
   /// **'章节'**
   String get npChapters;
 
-  /// No description provided for @npSpeed.
+  /// Now Playing: tooltip of the audiobook playback speed button
   ///
   /// In zh, this message translates to:
   /// **'播放速度'**
   String get npSpeed;
 
-  /// No description provided for @npChapterUntitled.
+  /// Now Playing: name of an audiobook chapter that has no title
   ///
   /// In zh, this message translates to:
   /// **'第 {n} 章'**
