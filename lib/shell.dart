@@ -1445,8 +1445,8 @@ class _LyricSegState extends State<_LyricSeg> {
   double _dpr = 2;
 
   (int, int, int) _key() => miniProgressKey(
-    position: _app.position,
-    progress: _app.progress,
+    position: _app.barPosition,
+    progress: _app.barProgress,
     lyric: _app.hasLyrics ? _app.lyricIndex : -1,
     width: w,
     dpr: _dpr,
@@ -1492,11 +1492,12 @@ class _LyricSegState extends State<_LyricSeg> {
       child: ValueListenableBuilder<(int, int, int)>(
         valueListenable: _shown!,
         builder: (context, _, _) {
-          final prog = app.progress;
-          final duration = app.playbackDuration;
+          // A book's bar covers its current chapter
+          final prog = app.barProgress;
+          final duration = app.barSpan.length;
           return Scrubber(
-            onChanged: app.scrub,
-            onCommit: app.seek,
+            onChanged: app.barScrub,
+            onCommit: app.barSeek,
             builder: (_, at, dragging) {
               final lyricIdx = app.lyricIndex;
               final activeLyric = lyricIdx >= 0
@@ -1510,7 +1511,7 @@ class _LyricSegState extends State<_LyricSeg> {
               // While dragging, the time on the left follows the hand.
               final elapsed = dragging && at != null
                   ? at * duration
-                  : app.position;
+                  : app.barPosition;
               return TipAnchor(
                 text: fmtTime((at ?? 0) * duration),
                 show: at != null && !dragging,

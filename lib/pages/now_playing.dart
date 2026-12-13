@@ -1632,8 +1632,9 @@ class _Progress extends StatelessWidget {
           return ValueListenableBuilder<double>(
             valueListenable: app.pos,
             builder: (context, _, _) {
-              final prog = app.progress;
-              final duration = app.playbackDuration;
+              // A book's bar covers its current chapter
+              final prog = app.barProgress;
+              final duration = app.barSpan.length;
               Widget labels(Color c) => Stack(
                 children: [
                   Positioned(
@@ -1642,7 +1643,7 @@ class _Progress extends StatelessWidget {
                     bottom: 0,
                     child: Center(
                       child: tx(
-                        fmtTime(app.position),
+                        fmtTime(app.barPosition),
                         14,
                         w: w700,
                         c: c,
@@ -1667,8 +1668,8 @@ class _Progress extends StatelessWidget {
                 ],
               );
               return Scrubber(
-                onChanged: app.scrub,
-                onCommit: app.seek,
+                onChanged: app.barScrub,
+                onCommit: app.barSeek,
                 builder: (_, at, dragging) => TipAnchor(
                   text: fmtTime((at ?? 0) * duration),
                   show: at != null && !dragging,
@@ -1680,16 +1681,6 @@ class _Progress extends StatelessWidget {
                       color: ba(0.22),
                       child: Stack(
                         children: [
-                          // An audiobook's chapter starts, as faint ticks
-                          if (duration > 0)
-                            for (final c in app.chapters.skip(1))
-                              Positioned(
-                                left: w * (c.start / 1000 / duration) - 0.5,
-                                top: 26,
-                                bottom: 26,
-                                width: 1,
-                                child: Container(color: wa(0.3)),
-                              ),
                           Positioned(
                             left: 0,
                             top: 0,

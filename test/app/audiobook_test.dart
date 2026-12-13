@@ -270,6 +270,31 @@ void main() {
     },
   );
 
+  test('the progress bar covers only the current chapter', () async {
+    app.playList([_book('b1')]);
+    await _settle();
+    await at(900); // halfway through chapter Two (600–1200 s)
+    expect(app.barSpan, (start: 600.0, length: 600.0));
+    expect(app.barProgress, closeTo(0.5, 1e-9));
+    expect(app.barPosition, 300);
+
+    // Dragging holds the chapter still, even past its end
+    app.barScrub(1);
+    expect(app.barSpan, (start: 600.0, length: 600.0));
+    app.barSeek(0.25);
+    expect(eng.seeks.last, const Duration(seconds: 750));
+
+    // Starts over in the next chapter
+    await at(1200);
+    expect(app.barSpan.start, 1200);
+    expect(app.barProgress, 0);
+
+    // Songs keep the whole track
+    app.playList([_song('s1')]);
+    await _settle();
+    expect(app.barSpan, (start: 0.0, length: 180.0));
+  });
+
   test('reaching the end marks the book finished', () async {
     app.playList([_book('b1')]);
     await _settle();

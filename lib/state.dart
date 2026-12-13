@@ -3753,6 +3753,57 @@ class AppState extends ChangeNotifier {
     position = frac.clamp(0.0, 1.0) * total;
   }
 
+  /// What the progress bars show, in seconds: the current chapter of a book
+  /// with chapters (the bar starts over at each chapter), else the whole
+  /// track. Held still while dragging, so the bar doesn't jump chapters.
+  ({double start, double length}) get barSpan {
+    if (_scrubbing && _scrubSpan != null) return _scrubSpan!;
+    final total = playbackDuration;
+    final cs = chapters;
+    if (!isBook || cs.isEmpty || total <= 0) return (start: 0, length: total);
+    final i = math.max(0, chapterIndex);
+    final start = cs[i].start / 1000;
+    final end = cs[i].end > cs[i].start
+        ? cs[i].end / 1000
+        : i + 1 < cs.length
+        ? cs[i + 1].start / 1000
+        : total;
+    return (start: start, length: math.max(0.0, math.min(end, total) - start));
+  }
+
+  ({double start, double length})? _scrubSpan;
+
+  /// Where the bar is (0–1) within [barSpan].
+  double get barProgress {
+    final s = barSpan;
+    return s.length <= 0
+        ? 0
+        : ((position - s.start) / s.length).clamp(0.0, 1.0);
+  }
+
+  /// Seconds into [barSpan].
+  double get barPosition {
+    final s = barSpan;
+    return (position - s.start).clamp(0.0, math.max(0.0, s.length));
+  }
+
+  /// Dragging the bar to [frac] (0–1) of [barSpan].
+  void barScrub(double frac) {
+    final s = barSpan;
+    if (s.length <= 0) return;
+    _scrubSpan = s;
+    _scrubbing = true;
+    position = s.start + frac.clamp(0.0, 1.0) * s.length;
+  }
+
+  /// Seeks to [frac] (0–1) of [barSpan].
+  void barSeek(double frac) {
+    final s = barSpan;
+    _scrubSpan = null;
+    if (s.length <= 0) return;
+    seekTo(s.start + frac.clamp(0.0, 1.0) * s.length);
+  }
+
   // ───── Audiobooks ─────
   // A track of kind `audiobook` plays at its own speed (remembered per book),
   // Previous/Next move between its chapters, it resumes where its source
