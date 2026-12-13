@@ -277,6 +277,8 @@ void main() {
     expect(app.barSpan, (start: 600.0, length: 600.0));
     expect(app.barProgress, closeTo(0.5, 1e-9));
     expect(app.barPosition, 300);
+    expect(app.chapterLeft, 300);
+    expect(barEndLabel(app, app.barSpan.length), '-5:00');
 
     // Dragging holds the chapter still, even past its end
     app.barScrub(1);
@@ -299,6 +301,8 @@ void main() {
     await _settle();
     expect(app.barSpan, (start: 0.0, length: 180.0));
     expect(app.bookLeft, 0);
+    expect(app.chapterLeft, isNull);
+    expect(barEndLabel(app, 180), '3:00');
   });
 
   test('reaching the end marks the book finished', () async {

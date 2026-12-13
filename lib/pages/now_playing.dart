@@ -1695,7 +1695,7 @@ class _Progress extends StatelessWidget {
                     bottom: 0,
                     child: Center(
                       child: tx(
-                        fmtTime(duration),
+                        barEndLabel(app, duration),
                         14,
                         w: w700,
                         c: c,

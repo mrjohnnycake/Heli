@@ -3787,6 +3787,14 @@ class AppState extends ChangeNotifier {
     return (position - s.start).clamp(0.0, math.max(0.0, s.length));
   }
 
+  /// Seconds left in the current chapter of a book with chapters; null
+  /// otherwise.
+  double? get chapterLeft {
+    if (!isBook || chapters.isEmpty) return null;
+    final s = barSpan;
+    return math.max(0.0, s.length - barPosition);
+  }
+
   /// Dragging the bar to [frac] (0–1) of [barSpan].
   void barScrub(double frac) {
     final s = barSpan;
@@ -5855,3 +5863,10 @@ class SearchHit {
     if (track != null) 'track': track!.toJson(),
   };
 }
+
+/// The time at the right end of a progress bar: the time left in the
+/// chapter for a book with chapters ("-4:05"), else the track's length.
+String barEndLabel(AppState app, double duration) => switch (app.chapterLeft) {
+  final left? => '-${fmtTime(left)}',
+  null => fmtTime(duration),
+};

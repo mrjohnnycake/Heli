@@ -1620,7 +1620,7 @@ class _LyricSegState extends State<_LyricSeg> {
                                   ),
                                   const Spacer(),
                                   tx(
-                                    fmtTime(duration),
+                                    barEndLabel(app, duration),
                                     12,
                                     w: w600,
                                     c: pal.muted,
