@@ -2249,4 +2249,14 @@ class AppLocalizationsId extends AppLocalizations {
   String npChapterUntitled(int n) {
     return 'Bab $n';
   }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return 'Sisa $h j $m m';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return 'Sisa $m m';
+  }
 }

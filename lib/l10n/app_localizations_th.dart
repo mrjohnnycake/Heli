@@ -2232,4 +2232,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String npChapterUntitled(int n) {
     return 'บทที่ $n';
   }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return 'เหลือ $h ชม. $m นาที';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return 'เหลือ $m นาที';
+  }
 }

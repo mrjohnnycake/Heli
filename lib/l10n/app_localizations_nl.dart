@@ -2265,4 +2265,14 @@ class AppLocalizationsNl extends AppLocalizations {
   String npChapterUntitled(int n) {
     return 'Hoofdstuk $n';
   }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return 'Nog $h u $m min';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return 'Nog $m min';
+  }
 }

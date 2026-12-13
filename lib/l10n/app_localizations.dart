@@ -3948,6 +3948,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'第 {n} 章'**
   String npChapterUntitled(int n);
+
+  /// Now Playing: time left in an audiobook at its current speed, hours and minutes
+  ///
+  /// In zh, this message translates to:
+  /// **'剩余 {h} 小时 {m} 分'**
+  String npBookLeft(int h, int m);
+
+  /// Now Playing: time left in an audiobook at its current speed, under an hour
+  ///
+  /// In zh, this message translates to:
+  /// **'剩余 {m} 分'**
+  String npBookLeftMinutes(int m);
 }
 
 class _AppLocalizationsDelegate

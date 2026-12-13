@@ -678,5 +678,8 @@
 
   "npChapters": "Bölümler",
   "npSpeed": "Oynatma hızı",
-  "npChapterUntitled": "Bölüm {n}"
+  "npChapterUntitled": "Bölüm {n}",
+
+  "npBookLeft": "{h} sa {m} dk kaldı",
+  "npBookLeftMinutes": "{m} dk kaldı"
 }

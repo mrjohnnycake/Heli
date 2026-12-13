@@ -1592,5 +1592,10 @@
   "npSpeed": "播放速度",
   "@npSpeed": {"description": "Now Playing: tooltip of the audiobook playback speed button"},
   "npChapterUntitled": "第 {n} 章",
-  "@npChapterUntitled": {"description": "Now Playing: name of an audiobook chapter that has no title", "placeholders": {"n": {"type": "int"}}}
+  "@npChapterUntitled": {"description": "Now Playing: name of an audiobook chapter that has no title", "placeholders": {"n": {"type": "int"}}},
+
+  "npBookLeft": "剩余 {h} 小时 {m} 分",
+  "@npBookLeft": {"description": "Now Playing: time left in an audiobook at its current speed, hours and minutes", "placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "npBookLeftMinutes": "剩余 {m} 分",
+  "@npBookLeftMinutes": {"description": "Now Playing: time left in an audiobook at its current speed, under an hour", "placeholders": {"m": {"type": "int"}}}
 }

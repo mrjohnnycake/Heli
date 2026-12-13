@@ -2247,4 +2247,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String npChapterUntitled(int n) {
     return 'Chương $n';
   }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return 'Còn $h giờ $m phút';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return 'Còn $m phút';
+  }
 }

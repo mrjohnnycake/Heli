@@ -2263,4 +2263,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String npChapterUntitled(int n) {
     return 'Capítulo $n';
   }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return 'Quedan $h h $m min';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return 'Quedan $m min';
+  }
 }

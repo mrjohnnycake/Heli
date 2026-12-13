@@ -779,6 +779,42 @@ class _ChapterRow extends StatelessWidget {
   }
 }
 
+/// Time left in the book at its current speed, beside the chapter bar.
+class _BookLeft extends StatelessWidget {
+  const _BookLeft();
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    return ValueListenableBuilder<double>(
+      valueListenable: app.pos,
+      builder: (context, _, _) => Container(
+        key: const ValueKey('np-book-left'),
+        height: 72,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        alignment: Alignment.center,
+        decoration: squircle(24, color: ba(0.22)),
+        child: tx(
+          bookLeftLabel(context, app.bookLeft),
+          14,
+          w: w700,
+          c: white,
+          tnum: true,
+        ),
+      ),
+    );
+  }
+}
+
+/// 18720 s → "5h 12m left" (rounded up to the minute).
+String bookLeftLabel(BuildContext context, double seconds) {
+  final mins = (seconds / 60).ceil();
+  final l = context.l10n;
+  return mins >= 60
+      ? l.npBookLeft(mins ~/ 60, mins % 60)
+      : l.npBookLeftMinutes(mins);
+}
+
 /// An audiobook's playback speed; opens a menu of speeds.
 class _SpeedSeg extends StatelessWidget {
   const _SpeedSeg();
@@ -1417,6 +1453,8 @@ class _BottomBar extends StatelessWidget {
         const SizedBox(width: 8),
         // Keep 10 Hz progress repaints inside the small control.
         const Expanded(child: RepaintBoundary(child: _Progress())),
+        // How long the rest of a book takes at its speed
+        if (app.isBook) ...[const SizedBox(width: 8), const _BookLeft()],
         // An audiobook gets its speed where shuffle would be
         if (app.isBook) ...[
           const SizedBox(width: 8),

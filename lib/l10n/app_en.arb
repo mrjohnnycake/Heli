@@ -666,5 +666,8 @@
 
   "npChapters": "Chapters",
   "npSpeed": "Playback speed",
-  "npChapterUntitled": "Chapter {n}"
+  "npChapterUntitled": "Chapter {n}",
+
+  "npBookLeft": "{h}h {m}m left",
+  "npBookLeftMinutes": "{m}m left"
 }

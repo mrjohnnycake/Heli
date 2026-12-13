@@ -2249,4 +2249,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String npChapterUntitled(int n) {
     return 'Bölüm $n';
   }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return '$h sa $m dk kaldı';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return '$m dk kaldı';
+  }
 }

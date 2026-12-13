@@ -2208,4 +2208,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String npChapterUntitled(int n) {
     return 'チャプター $n';
   }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return '残り $h 時間 $m 分';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return '残り $m 分';
+  }
 }

@@ -678,5 +678,8 @@
 
   "npChapters": "Hoofdstukken",
   "npSpeed": "Afspeelsnelheid",
-  "npChapterUntitled": "Hoofdstuk {n}"
+  "npChapterUntitled": "Hoofdstuk {n}",
+
+  "npBookLeft": "Nog {h} u {m} min",
+  "npBookLeftMinutes": "Nog {m} min"
 }

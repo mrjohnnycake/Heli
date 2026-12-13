@@ -2195,6 +2195,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String npChapterUntitled(int n) {
     return '第 $n 章';
   }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return '剩余 $h 小时 $m 分';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return '剩余 $m 分';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4386,5 +4396,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String npChapterUntitled(int n) {
     return '第 $n 章';
+  }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return '剩餘 $h 小時 $m 分';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return '剩餘 $m 分';
   }
 }

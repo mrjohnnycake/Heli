@@ -666,5 +666,8 @@
 
   "npChapters": "チャプター",
   "npSpeed": "再生速度",
-  "npChapterUntitled": "チャプター {n}"
+  "npChapterUntitled": "チャプター {n}",
+
+  "npBookLeft": "残り {h} 時間 {m} 分",
+  "npBookLeftMinutes": "残り {m} 分"
 }

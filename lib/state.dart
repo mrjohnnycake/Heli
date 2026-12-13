@@ -3840,6 +3840,11 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Real time left in the current book at its speed, in seconds (0 for
+  /// anything that isn't a book).
+  double get bookLeft =>
+      isBook ? math.max(0.0, playbackDuration - position) / speed : 0;
+
   /// The current book's chapters (empty for anything else).
   List<m.Chapter> get chapters => track.ref?.chapters ?? const [];
 

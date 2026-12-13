@@ -2257,4 +2257,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String npChapterUntitled(int n) {
     return 'Глава $n';
   }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return 'Осталось $h ч $m мин';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return 'Осталось $m мин';
+  }
 }

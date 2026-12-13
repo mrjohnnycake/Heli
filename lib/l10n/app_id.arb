@@ -678,5 +678,8 @@
 
   "npChapters": "Bab",
   "npSpeed": "Kecepatan putar",
-  "npChapterUntitled": "Bab {n}"
+  "npChapterUntitled": "Bab {n}",
+
+  "npBookLeft": "Sisa {h} j {m} m",
+  "npBookLeftMinutes": "Sisa {m} m"
 }

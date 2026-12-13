@@ -2209,4 +2209,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String npChapterUntitled(int n) {
     return '챕터 $n';
   }
+
+  @override
+  String npBookLeft(int h, int m) {
+    return '$h시간 $m분 남음';
+  }
+
+  @override
+  String npBookLeftMinutes(int m) {
+    return '$m분 남음';
+  }
 }

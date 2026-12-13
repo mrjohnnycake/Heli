@@ -666,5 +666,8 @@
 
   "npChapters": "Kapitel",
   "npSpeed": "Wiedergabegeschwindigkeit",
-  "npChapterUntitled": "Kapitel {n}"
+  "npChapterUntitled": "Kapitel {n}",
+
+  "npBookLeft": "Noch {h} Std. {m} Min.",
+  "npBookLeftMinutes": "Noch {m} Min."
 }

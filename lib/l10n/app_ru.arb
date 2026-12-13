@@ -666,5 +666,8 @@
 
   "npChapters": "Главы",
   "npSpeed": "Скорость воспроизведения",
-  "npChapterUntitled": "Глава {n}"
+  "npChapterUntitled": "Глава {n}",
+
+  "npBookLeft": "Осталось {h} ч {m} мин",
+  "npBookLeftMinutes": "Осталось {m} мин"
 }

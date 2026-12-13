@@ -43,6 +43,7 @@ void main() {
 
     expect(find.text('Opening'), findsWidgets);
     expect(find.byKey(const ValueKey('np-chapter-2')), findsOneWidget);
+    expect(find.text('剩余 1 小时 0 分'), findsOneWidget);
     expect(find.byKey(const ValueKey('np-shuffle')), findsNothing);
     expect(find.byKey(const ValueKey('np-seg-shuffle')), findsNothing);
 
@@ -64,6 +65,14 @@ void main() {
     await t.tap(find.text('1.5×').last);
     await t.pump(const Duration(milliseconds: 300));
     expect(app.speed, 1.5);
+    // 40 minutes left at 1.5x = 26.67 min, shown rounded up
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('np-book-left')),
+        matching: find.text('剩余 27 分'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('1.5×'), findsOneWidget);
     expect(fmtSpeed(1), '1×');
     expect(fmtSpeed(1.25), '1.25×');

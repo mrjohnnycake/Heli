@@ -678,5 +678,8 @@
 
   "npChapters": "Rozdziały",
   "npSpeed": "Prędkość odtwarzania",
-  "npChapterUntitled": "Rozdział {n}"
+  "npChapterUntitled": "Rozdział {n}",
+
+  "npBookLeft": "Zostało {h} godz. {m} min",
+  "npBookLeftMinutes": "Zostało {m} min"
 }

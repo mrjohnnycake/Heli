@@ -666,5 +666,8 @@
 
   "npChapters": "章節",
   "npSpeed": "播放速度",
-  "npChapterUntitled": "第 {n} 章"
+  "npChapterUntitled": "第 {n} 章",
+
+  "npBookLeft": "剩餘 {h} 小時 {m} 分",
+  "npBookLeftMinutes": "剩餘 {m} 分"
 }

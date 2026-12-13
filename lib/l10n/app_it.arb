@@ -678,5 +678,8 @@
 
   "npChapters": "Capitoli",
   "npSpeed": "Velocità di riproduzione",
-  "npChapterUntitled": "Capitolo {n}"
+  "npChapterUntitled": "Capitolo {n}",
+
+  "npBookLeft": "Mancano {h} h {m} min",
+  "npBookLeftMinutes": "Mancano {m} min"
 }

@@ -666,5 +666,8 @@
 
   "npChapters": "Chapitres",
   "npSpeed": "Vitesse de lecture",
-  "npChapterUntitled": "Chapitre {n}"
+  "npChapterUntitled": "Chapitre {n}",
+
+  "npBookLeft": "Reste {h} h {m} min",
+  "npBookLeftMinutes": "Reste {m} min"
 }

@@ -678,5 +678,8 @@
 
   "npChapters": "บท",
   "npSpeed": "ความเร็วในการเล่น",
-  "npChapterUntitled": "บทที่ {n}"
+  "npChapterUntitled": "บทที่ {n}",
+
+  "npBookLeft": "เหลือ {h} ชม. {m} นาที",
+  "npBookLeftMinutes": "เหลือ {m} นาที"
 }

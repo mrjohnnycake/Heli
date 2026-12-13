@@ -666,5 +666,8 @@
 
   "npChapters": "챕터",
   "npSpeed": "재생 속도",
-  "npChapterUntitled": "챕터 {n}"
+  "npChapterUntitled": "챕터 {n}",
+
+  "npBookLeft": "{h}시간 {m}분 남음",
+  "npBookLeftMinutes": "{m}분 남음"
 }

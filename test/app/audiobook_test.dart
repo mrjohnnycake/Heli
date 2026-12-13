@@ -271,7 +271,7 @@ void main() {
   );
 
   test('the progress bar covers only the current chapter', () async {
-    app.playList([_book('b1')]);
+    app.playList([_book('bar')]);
     await _settle();
     await at(900); // halfway through chapter Two (600–1200 s)
     expect(app.barSpan, (start: 600.0, length: 600.0));
@@ -289,10 +289,16 @@ void main() {
     expect(app.barSpan.start, 1200);
     expect(app.barProgress, 0);
 
+    // Time left in the book, at its speed
+    expect(app.bookLeft, 600);
+    app.setSpeed(2);
+    expect(app.bookLeft, 300);
+
     // Songs keep the whole track
     app.playList([_song('s1')]);
     await _settle();
     expect(app.barSpan, (start: 0.0, length: 180.0));
+    expect(app.bookLeft, 0);
   });
 
   test('reaching the end marks the book finished', () async {
