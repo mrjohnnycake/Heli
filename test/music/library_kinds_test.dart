@@ -86,6 +86,25 @@ void main() {
     expect(SourceInfo.fromJson({'id': 'p', 'name': 'P'}).libraryLabels, {});
   });
 
+  test('libraryLabels sorts keeps the chosen options and their names', () {
+    final info = SourceInfo.fromJson({
+      'id': 'p',
+      'name': 'P',
+      'libraryLabels': {
+        'tracks': {
+          'sorts': {'added': '', 'title': null, 'album': ' Country '},
+        },
+        'albums': {'title': 'Shows'},
+      },
+    });
+    expect(info.libraryLabels['tracks']!.sorts, {
+      'added': '',
+      'title': '',
+      'album': 'Country',
+    });
+    expect(info.libraryLabels['albums']!.sorts, isNull);
+  });
+
   test('queue defaults to shown and only false hides it', () {
     SourceInfo info(Object? v) =>
         SourceInfo.fromJson({'id': 'p', 'name': 'P', 'queue': v});

@@ -5140,6 +5140,28 @@ class AppState extends ChangeNotifier {
   int shelfSort = 1;
   LibrarySongSort songSort = LibrarySongSort.added;
   bool songSortDescending = false;
+
+  /// The Songs tab's sort options for this source: all of them, unless its
+  /// plugin.json `libraryLabels.tracks.sorts` picks some.
+  List<LibrarySongSort> get songSorts {
+    final pick = libraryLabel('tracks')?.sorts;
+    if (pick == null) return LibrarySongSort.values;
+    final shown = [
+      for (final s in LibrarySongSort.values)
+        if (pick.containsKey(s.name)) s,
+    ];
+    return shown.isEmpty ? LibrarySongSort.values : shown;
+  }
+
+  /// The sort the Songs tab actually uses: [songSort], or this source's first
+  /// option when the source doesn't offer it. The choice itself is kept.
+  LibrarySongSort get songSortShown {
+    final shown = songSorts;
+    return shown.contains(songSort) ? songSort : shown.first;
+  }
+
+  bool get songSortDescendingShown =>
+      songSortShown == songSort && songSortDescending;
   LibraryArtistSort artistSort = LibraryArtistSort.name;
   bool artistSortDescending = false;
 

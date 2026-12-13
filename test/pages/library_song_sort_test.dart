@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yesplaymusic/data.dart';
+import 'package:yesplaymusic/music/models.dart' as m;
 import 'package:yesplaymusic/pages/common.dart';
 import 'package:yesplaymusic/pages/library.dart';
 import 'package:yesplaymusic/state.dart';
@@ -27,6 +28,11 @@ List<String> _titles(List<Track> tracks) => [for (final t in tracks) t.title];
 class _LibraryApp extends AppState {
   @override
   final SourceLibrary library = SourceLibrary();
+
+  m.LibraryLabel? tracksLabel;
+  @override
+  m.LibraryLabel? libraryLabel(String part) =>
+      part == 'tracks' ? tracksLabel : null;
 }
 
 void main() {
@@ -238,6 +244,51 @@ void main() {
     await tester.pumpAndSettle();
     expect(app.songSortDescending, isFalse);
     expectOrder(['安静', '夜曲', '晴天']);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a source can pick and rename its song sorts', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final app = _LibraryApp()
+      ..tracksLabel = const m.LibraryLabel(
+        sorts: {'added': '', 'title': '', 'album': 'Country'},
+      )
+      // A sort this source doesn't offer falls back to its first option
+      ..songSort = LibrarySongSort.artist
+      ..songSortDescending = true;
+    addTearDown(app.dispose);
+    app.library.tracks = [
+      _track('KHUM', artist: 'Rock', album: 'United States'),
+      _track('RFF', artist: 'Free', album: 'Germany'),
+      _track('Soma', artist: 'Covers', album: 'Canada'),
+    ];
+    await tester.pumpWidget(
+      appFor(app, child: const LibraryPage(tab: 'songs')),
+    );
+    await tester.pumpAndSettle();
+
+    expect(app.songSorts, [
+      LibrarySongSort.added,
+      LibrarySongSort.title,
+      LibrarySongSort.album,
+    ]);
+    expect(app.songSortShown, LibrarySongSort.added);
+    expect(find.text('艺人 A-Z'), findsNothing);
+    expect(find.text('专辑 A-Z'), findsNothing);
+
+    double topOf(String text) => tester.getTopLeft(find.text(text).first).dy;
+    await tester.tap(find.text('Country A-Z'));
+    await tester.pumpAndSettle();
+    expect(topOf('Soma'), lessThan(topOf('RFF')));
+    expect(topOf('RFF'), lessThan(topOf('KHUM')));
+
+    await tester.tap(find.text('Country A-Z'));
+    await tester.pumpAndSettle();
+    expect(find.text('Country Z-A'), findsOneWidget);
+    expect(topOf('KHUM'), lessThan(topOf('Soma')));
     expect(tester.takeException(), isNull);
   });
 

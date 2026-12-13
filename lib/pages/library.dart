@@ -35,8 +35,15 @@ class LibraryPage extends StatelessWidget {
     final tab = shown.isEmpty || shown.contains(this.tab)
         ? this.tab
         : shown.first;
-    String alphaLabel(String az, String za, LibrarySongSort sort) =>
-        app.songSort == sort && app.songSortDescending ? za : az;
+    final sortNames = app.libraryLabel('tracks')?.sorts ?? const {};
+    String alphaLabel(String az, String za, LibrarySongSort sort) {
+      final down = app.songSortShown == sort && app.songSortDescendingShown;
+      final own = sortNames[sort.name] ?? '';
+      if (own.isNotEmpty) return down ? '$own Z-A' : '$own A-Z';
+      return down ? za : az;
+    }
+
+    final songSorts = app.songSorts;
     Widget body;
     Widget? right;
     if (app.pendingPluginSource) {
@@ -50,29 +57,37 @@ class LibraryPage extends StatelessWidget {
           body = const _SongsBody();
           right = TextTabs(
             labels: [
-              context.l10n.sortAddedTime,
-              alphaLabel(
-                context.l10n.sortTitleAZ,
-                context.l10n.sortTitleZA,
-                LibrarySongSort.title,
-              ),
-              alphaLabel(
-                context.l10n.sortArtistAZ,
-                context.l10n.sortArtistZA,
-                LibrarySongSort.artist,
-              ),
-              alphaLabel(
-                context.l10n.sortAlbumAZ,
-                context.l10n.sortAlbumZA,
-                LibrarySongSort.album,
-              ),
+              for (final s in songSorts)
+                switch (s) {
+                  LibrarySongSort.added => switch (sortNames['added']) {
+                    final own? when own.isNotEmpty => own,
+                    _ => context.l10n.sortAddedTime,
+                  },
+                  LibrarySongSort.title => alphaLabel(
+                    context.l10n.sortTitleAZ,
+                    context.l10n.sortTitleZA,
+                    s,
+                  ),
+                  LibrarySongSort.artist => alphaLabel(
+                    context.l10n.sortArtistAZ,
+                    context.l10n.sortArtistZA,
+                    s,
+                  ),
+                  LibrarySongSort.album => alphaLabel(
+                    context.l10n.sortAlbumAZ,
+                    context.l10n.sortAlbumZA,
+                    s,
+                  ),
+                },
             ],
-            selected: app.songSort.index,
+            selected: songSorts.indexOf(app.songSortShown),
             onChanged: (i) {
-              final next = LibrarySongSort.values[i];
+              final next = songSorts[i];
               app.update(() {
-                if (next != LibrarySongSort.added && app.songSort == next) {
-                  app.songSortDescending = !app.songSortDescending;
+                if (next != LibrarySongSort.added &&
+                    app.songSortShown == next) {
+                  app.songSortDescending = !app.songSortDescendingShown;
+                  app.songSort = next;
                 } else {
                   app.songSort = next;
                   app.songSortDescending = false;
@@ -1716,8 +1731,8 @@ class _SongsBodyState extends State<_SongsBody> {
     app.sourceId,
     'songs',
     'sort',
-    app.songSort.name,
-    app.songSortDescending ? 'desc' : 'asc',
+    app.songSortShown.name,
+    app.songSortDescendingShown ? 'desc' : 'asc',
     'vertical',
   ]);
 
@@ -1833,12 +1848,12 @@ class _SongsBodyState extends State<_SongsBody> {
       l.libraryNoSongs,
     );
     if (empty != null) return empty;
-    final sort = app.songSort;
+    final sort = app.songSortShown;
     (_scroll as RestoredScrollController).retune(
       _restorationKey(app),
       restoreToken: '${lib.tracks.length}/${lib.loading.contains('tracks')}',
     );
-    final descending = app.songSortDescending;
+    final descending = app.songSortDescendingShown;
     final tracks = _sortedFor(lib.tracks, sort, descending);
     final playable = [
       for (final track in tracks)

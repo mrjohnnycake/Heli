@@ -956,13 +956,29 @@ class SourceInfo {
 
 /// A plugin's wording for one library tab; empty strings keep the app's own.
 class LibraryLabel {
-  const LibraryLabel({this.title = '', this.empty = '', this.hint = ''});
+  const LibraryLabel({
+    this.title = '',
+    this.empty = '',
+    this.hint = '',
+    this.sorts,
+  });
   final String title, empty, hint;
+
+  /// Songs tab only: the sort options to offer (`added`, `title`, `artist`,
+  /// `album`), each mapped to a field name to show instead of the default
+  /// ("Country" makes "Country A-Z"), or '' to keep it. Null offers them all.
+  final Map<String, String>? sorts;
 
   factory LibraryLabel.fromJson(Json j) => LibraryLabel(
     title: _s(j['title']).trim(),
     empty: _s(j['empty']).trim(),
     hint: _s(j['hint']).trim(),
+    sorts: j['sorts'] is Map
+        ? {
+            for (final e in (j['sorts'] as Map).entries)
+              '${e.key}': _s(e.value).trim(),
+          }
+        : null,
   );
 }
 
