@@ -45,6 +45,8 @@ class _UnavailableSource extends Source {
 
 /// Fake playback engine recording open/play/pause/seek calls.
 class _FakeEngine implements PlaybackEngine {
+  @override
+  Future<void> setRate(double rate) async {}
   final opens = <({String key, bool play})>[];
   final seeks = <Duration>[];
   int playCalls = 0;

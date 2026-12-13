@@ -87,6 +87,9 @@ abstract final class Op {
   /// scrobbling.
   static const playback = 'playback';
 
+  /// Listening progress of an audiobook, sent to the book's own source.
+  static const progress = 'progress';
+
   /// The current track's lyrics finished loading or changed. Sent only to
   /// plugins that export it and have the `lyrics` player permission.
   static const lyricsChanged = 'lyricsChanged';
@@ -280,6 +283,18 @@ abstract class Source {
     required bool playing,
     required int positionMs,
   }) async => _no(Op.playback);
+
+  /// Where the user is in audiobook [track] (only its own source is told):
+  /// every 15 seconds while playing, and on pause, seek, switching away and
+  /// finishing. Times are milliseconds.
+  Future<void> progress(
+    Track track, {
+    required int positionMs,
+    required int durationMs,
+    required bool playing,
+    required double speed,
+    required bool finished,
+  }) async => _no(Op.progress);
 
   /// The current lyrics snapshot changed. [snapshot] has the same JSON shape
   /// as `host.player.lyrics()` in the plugin runtime.

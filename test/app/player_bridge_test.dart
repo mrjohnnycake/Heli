@@ -35,6 +35,8 @@ class _Music extends Source {
 
 class _Engine implements PlaybackEngine {
   @override
+  Future<void> setRate(double rate) async {}
+  @override
   void Function(Duration)? onPosition, onDuration;
   @override
   void Function(bool)? onPlaying;

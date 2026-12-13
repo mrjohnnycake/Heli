@@ -13,6 +13,8 @@ import 'package:yesplaymusic/state.dart';
 
 /// Records every opened key; playback never advances by itself.
 class _Engine implements PlaybackEngine {
+  @override
+  Future<void> setRate(double rate) async {}
   final opened = <String>[];
 
   @override

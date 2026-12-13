@@ -156,9 +156,20 @@ class Track {
     this.published = '',
     this.added = '',
     this.genres = const [],
+    this.kind = '',
+    this.chapters = const [],
   });
 
   final String id, name;
+
+  /// What it is when it's not a song: `audiobook` gets a playback speed
+  /// (remembered per book), chapter navigation, resuming and progress reports.
+  final String kind;
+
+  /// An audiobook's chapters, in order.
+  final List<Chapter> chapters;
+
+  bool get isBook => kind == 'audiobook';
 
   /// Genre tags a source attaches (a radio station's genres, from its
   /// directory). Only used by sources that offer the Genre sort.
@@ -203,6 +214,8 @@ class Track {
           published: published,
           added: added,
           genres: genres,
+          kind: kind,
+          chapters: chapters,
         );
 
   factory Track.fromJson(Json j) => Track(
@@ -225,6 +238,8 @@ class Track {
         for (final g in j['genres'] as List)
           if (_s(g).trim().isNotEmpty) _s(g).trim(),
     ],
+    kind: _s(j['kind']),
+    chapters: Chapter.listFromJson(j['chapters']),
   );
 
   Json toJson() => _compact({
@@ -241,7 +256,44 @@ class Track {
     'published': published,
     'added': added,
     'genres': genres,
+    'kind': kind,
+    'chapters': [for (final c in chapters) c.toJson()],
   });
+}
+
+/// A chapter of an audiobook. [start] and [end] are milliseconds into the book.
+class Chapter {
+  const Chapter({required this.title, required this.start, this.end = 0});
+  final String title;
+  final int start, end;
+
+  /// Valid chapters sorted by start; a missing end runs to the next start.
+  static List<Chapter> listFromJson(Object? v) {
+    if (v is! List) return const [];
+    final out = <Chapter>[
+      for (final c in v)
+        if (c is Map && c['start'] is num && (c['start'] as num) >= 0)
+          Chapter(
+            title: _s(c['title']).trim(),
+            start: _i(c['start']),
+            end: _i(c['end']),
+          ),
+    ]..sort((a, b) => a.start.compareTo(b.start));
+    return [
+      for (var i = 0; i < out.length; i++)
+        Chapter(
+          title: out[i].title,
+          start: out[i].start,
+          end: out[i].end > out[i].start
+              ? out[i].end
+              : i + 1 < out.length
+              ? out[i + 1].start
+              : 0,
+        ),
+    ];
+  }
+
+  Json toJson() => {'title': title, 'start': start, 'end': end};
 }
 
 class Playlist {
@@ -764,10 +816,20 @@ class AudioStream {
     this.albumGain = 0,
     this.headers = const {},
     this.live = false,
+    this.start = 0,
+    this.parts = const [],
   });
 
   /// http(s):// or file://.
   final String url;
+
+  /// Where to start, in milliseconds (an audiobook's saved position); 0 for
+  /// the beginning. Wins over the app's own remembered position.
+  final int start;
+
+  /// A book split over several files, played as one: each part's URL and
+  /// length in milliseconds. When given, [url] is ignored.
+  final List<({String url, int duration})> parts;
 
   /// A live stream (internet radio and the like) with no end: never downloaded
   /// into the audio cache or prefetched.
@@ -795,6 +857,13 @@ class AudioStream {
     albumPeak: _d(j['albumPeak']),
     albumGain: _d(j['albumGain']),
     live: j['live'] == true,
+    start: _i(j['start']),
+    parts: [
+      if (j['parts'] case final List l)
+        for (final x in l)
+          if (x is Map && _s(x['url']).isNotEmpty && _i(x['duration']) > 0)
+            (url: _s(x['url']), duration: _i(x['duration'])),
+    ],
     headers: j['headers'] is Map
         ? {
             for (final e in (j['headers'] as Map).entries)

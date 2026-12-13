@@ -9,6 +9,9 @@ import 'package:yesplaymusic/music/models.dart' as m;
 import 'package:yesplaymusic/music/player.dart';
 
 class FakePlaybackEngine implements PlaybackEngine {
+  @override
+  Future<void> setRate(double rate) async {}
+
   /// Every open() call: the track key and whether playback should start.
   final opens = <({String key, bool play, Duration? start})>[];
 

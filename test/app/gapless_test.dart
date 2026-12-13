@@ -38,6 +38,8 @@ class _Local extends Source {
 
 /// Fake engine: records opened / queued tracks; [finish] simulates the current track ending.
 class _Engine implements PlaybackEngine {
+  @override
+  Future<void> setRate(double rate) async {}
   final opened = <String>[];
   final openedRg = <String>[];
   String? current;

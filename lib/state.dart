@@ -2656,7 +2656,12 @@ class AppState extends ChangeNotifier {
     _playerStore.schedule(_playerSnapshot());
   }
 
-  Future<void> flushPlayerState() {
+  Future<void> flushPlayerState() async {
+    // Tell an audiobook's source where the user stopped
+    if (_book != null) {
+      _bookPosMs = _msFromSeconds(position);
+      await _bookFlush();
+    }
     _playerSave?.cancel();
     if (_playerStateDirty) {
       _playerStateDirty = false;
@@ -2945,6 +2950,7 @@ class AppState extends ChangeNotifier {
         if (_engineSeconds <= 0) unawaited(_readGaplessDuration(e, track.key));
       }
       _scrobbler.position(track.ref!, v, playing: playing);
+      _bookPosition(track.ref!, v);
       _reconcileNext();
     };
     e.onDuration = (d) {
@@ -2953,6 +2959,11 @@ class AppState extends ChangeNotifier {
     e.onCompleted = () {
       if (!_engineOnTrack) return;
       _scrobbler.reset();
+      if (track.ref case final r? when r.isBook) {
+        _bookPosition(r, playbackDuration);
+        _bookSend(finished: true);
+        _book = null;
+      }
       // Sleep timer "after this track": stop at the start of the next one
       if (sleepAfterTrack) {
         _clearSleep();
@@ -3068,6 +3079,7 @@ class AppState extends ChangeNotifier {
       final ref = t.ref;
       if (ref == null) continue;
       if (ref.source != 'local' &&
+          !ref.isBook &&
           t.key != current &&
           audio.length < _prefetchAudioCount) {
         final key = '${cacheSpace(ref.source)}/${ref.id}';
@@ -3291,6 +3303,8 @@ class AppState extends ChangeNotifier {
   /// The track that should be queued in mpv now; null when none should.
   Track? get _gaplessNext {
     if (sleepAfterTrack || repeatMode == LoopMode.one) return null;
+    // A book plays at its own speed; what follows opens normally at 1x
+    if (track.ref?.isBook ?? false) return null;
     final n = _nextTrack;
     if (n == null || n.ref == null || n.key == track.key) return null;
     return n;
@@ -3576,11 +3590,16 @@ class AppState extends ChangeNotifier {
     _topUpStation();
     final t = track;
     final ref = t.ref;
+    if (_book != null && _book!.key != t.key) _bookFlush();
     if (ref == null) {
       _stopEngine();
       return;
     }
     if (_loadedKey == t.key) {
+      if (_book?.key == t.key && _bookPlaying != playing) {
+        _bookPlaying = playing;
+        _bookSend();
+      }
       playing ? await _eng.play() : await _eng.pause();
       if (playing) _schedulePrefetch();
       return;
@@ -3629,9 +3648,13 @@ class AppState extends ChangeNotifier {
       final s = cached ?? preloaded ?? await sources.stream(ref);
       // Switched to another song while fetching the URL
       if (_loadedKey != t.key) return;
+      // An audiobook resumes where its source says (you may have listened
+      // elsewhere), at its own speed
+      if (ref.isBook && s.start > 0) position = s.start / 1000;
       final at = position;
       final rg = _rg;
       _engineSeconds = 0;
+      await _eng.setRate(ref.isBook ? speedOf(t.key) : 1.0);
       await _eng.open(
         s,
         key: t.key,
@@ -3660,6 +3683,7 @@ class AppState extends ChangeNotifier {
         if (cached == null &&
             audioKey != null &&
             streamGen == _streamGen(ref.source) &&
+            !ref.isBook &&
             AudioDiskCache.isCacheable(s)) {
           _cachingAudioKey = audioKey;
           audioCache.cache(audioKey, s).ignore();
@@ -3726,6 +3750,154 @@ class AppState extends ChangeNotifier {
     position = frac.clamp(0.0, 1.0) * total;
   }
 
+  // ───── Audiobooks ─────
+  // A track of kind `audiobook` plays at its own speed (remembered per book),
+  // Previous/Next move between its chapters, it resumes where its source
+  // says, and its source hears where the user is (Op.progress).
+
+  /// Speeds offered in the speed menu.
+  static const bookSpeeds = [0.75, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0];
+
+  late final Map<String, double> _bookSpeeds = {
+    if (_prefs()['bookSpeeds'] case final Map m)
+      for (final e in m.entries)
+        if (e.value is num) '${e.key}': (e.value as num).toDouble(),
+  };
+
+  /// The current track is an audiobook.
+  bool get isBook => track.ref?.isBook ?? false;
+
+  /// Book [key]'s speed (1 when never changed).
+  double speedOf(String key) => _bookSpeeds[key] ?? 1.0;
+
+  /// The current playback speed: the book's own, 1 for everything else.
+  double get speed => isBook ? speedOf(track.key) : 1.0;
+
+  void setSpeed(double v) {
+    if (!isBook) return;
+    v = v.clamp(0.5, 3.0).toDouble();
+    if (v == 1.0) {
+      _bookSpeeds.remove(track.key);
+    } else {
+      _bookSpeeds[track.key] = v;
+    }
+    _savePrefs({'bookSpeeds': _bookSpeeds});
+    if (_engineOnTrack) _eng.setRate(v);
+    notifyListeners();
+  }
+
+  /// The current book's chapters (empty for anything else).
+  List<m.Chapter> get chapters => track.ref?.chapters ?? const [];
+
+  /// The chapter playing now; -1 before the first or without chapters.
+  int get chapterIndex => chapterAt(chapters, position);
+
+  /// The chapter at [seconds]. A moment after a chapter's start counts as that
+  /// chapter, so jumping to it never shows the one before.
+  static int chapterAt(List<m.Chapter> cs, double seconds) {
+    final ms = (seconds * 1000).round() + 250;
+    var i = -1;
+    for (var j = 0; j < cs.length && cs[j].start <= ms; j++) {
+      i = j;
+    }
+    return i;
+  }
+
+  /// Jumps to chapter [i] of the current book and plays.
+  void playChapter(int i) {
+    final cs = chapters;
+    if (i < 0 || i >= cs.length) return;
+    seekTo(cs[i].start / 1000);
+    if (!playing) {
+      playing = true;
+      notifyListeners();
+      _sync();
+    }
+  }
+
+  /// Next/Previous inside a book: the next chapter, or the start of this one
+  /// (the one before when within 3 seconds of its start). False when it's a
+  /// move between tracks instead (past the last chapter, before the first).
+  bool _chapterStep(int dir, {required bool play}) {
+    final cs = chapters;
+    if (!isBook || cs.length < 2 || !_engineOnTrack) return false;
+    final i = chapterIndex;
+    final int to;
+    if (dir > 0) {
+      if (i + 1 >= cs.length) return false;
+      to = i + 1;
+    } else {
+      final into = position - (i < 0 ? 0 : cs[i].start / 1000);
+      if (i < 0 || (into <= 3 && i == 0)) return false;
+      to = into > 3 ? i : i - 1;
+    }
+    seekTo(cs[to].start / 1000);
+    if (playing != play) {
+      playing = play;
+      notifyListeners();
+      _sync();
+    }
+    return true;
+  }
+
+  m.Track? _book;
+  int _bookPosMs = 0, _bookDurMs = 0;
+  bool _bookPlaying = false;
+  DateTime _bookSentAt = DateTime(0);
+  String _bookSentSig = '';
+  Timer? _bookSeekTimer;
+
+  /// Records where book [ref] is; sends it every 15 seconds while playing.
+  void _bookPosition(m.Track ref, double seconds, {bool send = true}) {
+    if (!ref.isBook) return;
+    if (_book?.key != ref.key) {
+      _bookFlush();
+      _book = ref;
+    }
+    _bookPosMs = _msFromSeconds(seconds);
+    _bookDurMs = ref.duration > 0
+        ? ref.duration
+        : _msFromSeconds(playbackDuration);
+    _bookPlaying = playing;
+    if (send &&
+        DateTime.now().difference(_bookSentAt) >= const Duration(seconds: 15)) {
+      _bookSend();
+    }
+  }
+
+  Future<void> _bookSend({bool finished = false}) async {
+    final b = _book;
+    if (b == null) return;
+    final s = sources[b.source];
+    if (s == null || !s.can(Op.progress)) return;
+    final pos = finished ? _bookDurMs : _bookPosMs;
+    final on = _bookPlaying && !finished;
+    final sig = '$pos|$on|$finished';
+    if (sig == _bookSentSig) return;
+    _bookSentSig = sig;
+    _bookSentAt = DateTime.now();
+    await s
+        .progress(
+          b,
+          positionMs: pos,
+          durationMs: _bookDurMs,
+          playing: on,
+          speed: speedOf(b.key),
+          finished: finished,
+        )
+        .catchError((Object e) => debugPrint('progress ${b.source}: $e'));
+  }
+
+  /// The book stopped being the one playing: send where it was left.
+  Future<void> _bookFlush() {
+    if (_book == null) return Future.value();
+    _bookSeekTimer?.cancel();
+    _bookPlaying = false;
+    final sent = _bookSend();
+    _book = null;
+    return sent;
+  }
+
   /// Seeks to [frac] (0–1). Called on release when dragging the progress bar.
   void seek(double frac) => seekTo(frac.clamp(0.0, 1.0) * playbackDuration);
 
@@ -3737,6 +3909,12 @@ class AppState extends ChangeNotifier {
     _playbackSoon(force: true);
     if (_engineOnTrack) {
       _seekEngine(Duration(milliseconds: (position * 1000).round()));
+      // Report a book's new place once the user stops jumping around
+      if (track.ref case final r? when r.isBook) {
+        _bookPosition(r, position, send: false);
+        _bookSeekTimer?.cancel();
+        _bookSeekTimer = Timer(const Duration(seconds: 2), _bookSend);
+      }
     }
   }
 
@@ -3787,6 +3965,7 @@ class AppState extends ChangeNotifier {
     // [_next] itself must not reset these or a skip chain would never terminate.
     _skipUnavailableOnLoad = true;
     _unavailableLoadFailures = 0;
+    if (_chapterStep(1, play: play)) return;
     _next(play: play);
   }
 
@@ -3830,6 +4009,7 @@ class AppState extends ChangeNotifier {
     if (queue.isEmpty) return;
     _skipUnavailableOnLoad = true;
     _unavailableLoadFailures = 0;
+    if (_chapterStep(-1, play: play)) return;
     // Pressing prev while paused in the app also starts playing right away;
     // MPRIS passes play=false because its Previous method preserves paused state.
     if (position > 3 || index == 0) {

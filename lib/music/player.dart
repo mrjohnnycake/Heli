@@ -10,6 +10,7 @@
 // appended, so headers and expiring URLs don't matter.
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:math' as math;
@@ -65,6 +66,9 @@ abstract interface class PlaybackEngine {
   Future<void> seek(Duration d);
   Future<void> setVolume(double v);
   Future<void> setFade(double f);
+
+  /// Playback speed (1 = normal); the pitch stays the same.
+  Future<void> setRate(double rate);
   Future<void> stop();
   Future<void> dispose();
 }
@@ -259,9 +263,7 @@ class AudioEngine implements PlaybackEngine {
     required String rg,
     required double gainDb,
   }) {
-    final uri = Uri.parse(s.url);
-    // mpv handles escaping of CJK, spaces etc. in file:// inconsistently; passing the local path directly is safest.
-    final target = uri.scheme == 'file' ? uri.toFilePath() : s.url;
+    final target = s.parts.isNotEmpty ? edlTarget(s.parts) : _target(s.url);
     return mk.Media(
       target,
       httpHeaders: s.headers.isEmpty ? null : s.headers,
@@ -269,6 +271,28 @@ class AudioEngine implements PlaybackEngine {
       extras: {'key': key, 'rg': rg, 'gain': gainDb},
     );
   }
+
+  // mpv handles escaping of CJK, spaces etc. in file:// inconsistently; passing the local path directly is safest.
+  static String _target(String url) {
+    final uri = Uri.parse(url);
+    return uri.scheme == 'file' ? uri.toFilePath() : url;
+  }
+
+  /// A book in several files as one timeline, with mpv's EDL: each part is
+  /// `%bytes%path,start,length` so no character in a URL can break the list,
+  /// and the lengths give the whole duration without opening every file.
+  @visibleForTesting
+  static String edlTarget(List<({String url, int duration})> parts) {
+    final entries = [
+      for (final x in parts)
+        '%${utf8.encode(_target(x.url)).length}%${_target(x.url)},0,'
+            '${(x.duration / 1000).toStringAsFixed(3)}',
+    ];
+    return 'edl://${entries.join(';')}';
+  }
+
+  @override
+  Future<void> setRate(double rate) => _p.setRate(rate);
 
   /// Reads an mpv property, so tests can check a setting took effect.
   @visibleForTesting

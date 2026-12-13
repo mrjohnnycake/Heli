@@ -237,7 +237,7 @@ class PluginSource extends Source {
     Op.renamePlaylist, Op.deletePlaylist, Op.addToPlaylist,
     Op.removeFromPlaylist, Op.movePlaylistTrack, Op.lyrics, Op.stream,
     Op.similar, Op.station, Op.dislike, Op.trackMenu, Op.menuAction,
-    Op.trackEdit, Op.saveTrackEdit,
+    Op.trackEdit, Op.saveTrackEdit, Op.progress,
     Op.comments, Op.postComment, Op.likeComment,
     Op.nowPlaying, Op.scrobble, Op.playback, Op.lyricsChanged,
   };
@@ -757,6 +757,23 @@ class PluginSource extends Source {
   });
 
   @override
+  Future<void> progress(
+    Track track, {
+    required int positionMs,
+    required int durationMs,
+    required bool playing,
+    required double speed,
+    required bool finished,
+  }) => invoke(Op.progress, {
+    'track': track.toJson(),
+    'position': positionMs,
+    'duration': durationMs,
+    'playing': playing,
+    'speed': speed,
+    'finished': finished,
+  });
+
+  @override
   Future<void> lyricsChanged(Map<String, Object?> snapshot) =>
       invoke(Op.lyricsChanged, snapshot);
 
@@ -853,13 +870,19 @@ class PluginSource extends Source {
     final s = AudioStream.fromJson(
       await _obj(Op.stream, {'id': id, 'quality': quality}),
     );
-    final u = Uri.tryParse(s.url);
-    final ok = switch (u?.scheme) {
-      'http' || 'https' => true,
-      // Audio bundled with or downloaded by the plugin is allowed; other local files aren't.
-      'file' => _ownsFile(u!.toFilePath()),
-      _ => false,
-    };
+    bool allowed(String url) {
+      final u = Uri.tryParse(url);
+      return switch (u?.scheme) {
+        'http' || 'https' => true,
+        // Audio bundled with or downloaded by the plugin is allowed; other local files aren't.
+        'file' => _ownsFile(u!.toFilePath()),
+        _ => false,
+      };
+    }
+
+    final ok = s.parts.isNotEmpty
+        ? s.parts.every((x) => allowed(x.url))
+        : allowed(s.url);
     if (!ok) {
       throw SourceError(
         SourceErrorKind.failed,
