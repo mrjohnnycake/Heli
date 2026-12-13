@@ -2396,7 +2396,7 @@ class _RunningCard extends StatelessWidget {
       icon: PluginIcon(id: s.id, name: name, image: pluginIconPath(mf, s.dir)),
       name: name,
       badges: [
-        if (ver.isNotEmpty) UiBadge(ver),
+        if (ver.isNotEmpty && !builtin) UiBadge(ver),
         if (builtin) UiBadge(l.sourceBuiltIn),
         if (isCurrent) UiBadge(l.sourceInUse, accented: true),
         if (update != null) UiBadge(l.pluginHasUpdate, accented: true),
@@ -2501,7 +2501,7 @@ class _DisabledCard extends StatelessWidget {
       name: name,
       dim: true,
       badges: [
-        if (ver.isNotEmpty) UiBadge(ver),
+        if (ver.isNotEmpty && !builtin) UiBadge(ver),
         if (builtin) UiBadge(l.sourceBuiltIn),
         UiBadge(l.pluginDisabledBadge),
       ],

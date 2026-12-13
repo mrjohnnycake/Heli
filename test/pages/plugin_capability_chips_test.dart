@@ -103,7 +103,9 @@ void main() {
     await _closeDialog(t);
   });
 
-  testWidgets('built-in plugin settings have no update section', (t) async {
+  testWidgets('built-in plugin settings have no version or update section', (
+    t,
+  ) async {
     final app = AppState();
     addTearDown(app.dispose);
     final temp = Directory.systemTemp.createTempSync('ypm_builtin_test_');
@@ -121,6 +123,7 @@ void main() {
     showPluginSettings(probe.currentContext!, mf, dir);
     await _frames(t);
     expect(find.text('自动更新'), findsOneWidget);
+    expect(find.text('v1.0.0'), findsOneWidget);
     await _closeDialog(t);
 
     app.builtinPlugins = {mf.id};
@@ -128,6 +131,12 @@ void main() {
     await _frames(t);
     expect(find.text('自动更新'), findsNothing);
     expect(find.text('更新'), findsNothing);
+    expect(
+      find.text('v1.0.0'),
+      findsNothing,
+      reason: 'no version for built-ins',
+    );
+    expect(find.text('内置'), findsOneWidget);
     expect(t.takeException(), isNull);
     await _closeDialog(t);
   });

@@ -339,7 +339,9 @@ class PluginDialogHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final mf = manifest;
     final name = pluginTr(dir, mf.info.name);
-    final ver = versionLabel(mf.info.version);
+    // Built-in plugins change with the app, so their own version means nothing
+    final builtin = context.app.isBuiltinPlugin(mf.id);
+    final ver = builtin ? '' : versionLabel(mf.info.version);
     final sub = subtitle ?? (mf.author.isEmpty ? mf.id : mf.author);
     return Row(
       children: [
@@ -355,6 +357,10 @@ class PluginDialogHeader extends StatelessWidget {
                   if (ver.isNotEmpty) ...[
                     const SizedBox(width: 8),
                     UiBadge(ver),
+                  ],
+                  if (builtin) ...[
+                    const SizedBox(width: 8),
+                    UiBadge(context.l10n.sourceBuiltIn),
                   ],
                   for (final b in badges) ...[const SizedBox(width: 6), b],
                 ],
