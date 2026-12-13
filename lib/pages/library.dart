@@ -165,11 +165,33 @@ class _LibraryHeader extends StatelessWidget {
     final l = context.l10n;
     // Only the tabs the current source fills
     final shown = app.libraryTabs;
+    // A plugin can name a tab itself (plugin.json libraryLabels)
+    String title(String part, String fallback) {
+      final own = app.libraryLabel(part)?.title ?? '';
+      return own.isEmpty ? fallback : own;
+    }
+
     final tabs = [
-      (l.tabArtists, n('artists', lib?.artists.length ?? 0), 'artists'),
-      (l.tabAlbums, n('albums', lib?.albums.length ?? 0), 'albums'),
-      (l.tabSongs, n('tracks', lib?.tracks.length ?? 0), 'songs'),
-      (l.tabPlaylists, n('playlists', lib?.playlists.length ?? 0), 'playlists'),
+      (
+        title('artists', l.tabArtists),
+        n('artists', lib?.artists.length ?? 0),
+        'artists',
+      ),
+      (
+        title('albums', l.tabAlbums),
+        n('albums', lib?.albums.length ?? 0),
+        'albums',
+      ),
+      (
+        title('tracks', l.tabSongs),
+        n('tracks', lib?.tracks.length ?? 0),
+        'songs',
+      ),
+      (
+        title('playlists', l.tabPlaylists),
+        n('playlists', lib?.playlists.length ?? 0),
+        'playlists',
+      ),
     ].where((t) => shown.isEmpty || shown.contains(t.$3)).toList();
     final selected = math.max(0, tabs.indexWhere((t) => t.$3 == active));
     // Same rule as LibraryPage's body: any other tab shows albums
@@ -368,9 +390,12 @@ Widget? _emptyState(
     );
   }
   if (lib.loading.contains(part)) return Notice(l.stateLoading);
+  // A plugin can word its empty tab itself (plugin.json libraryLabels)
+  final own = app.libraryLabel(part);
   return _emptyAt(
     EmptyMessage(
-      title: title,
+      title: own == null || own.empty.isEmpty ? title : own.empty,
+      sub: own == null || own.hint.isEmpty ? null : own.hint,
       actions: [Btn(label: l.actionGoSearch, onTap: () => app.go('/search'))],
     ),
   );

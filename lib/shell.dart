@@ -983,6 +983,7 @@ class _MiniPlayerState extends State<MiniPlayer> {
                 final fit = miniPlayerFit(
                   box.maxWidth,
                   collapse: widget.collapse,
+                  queue: app.canQueue,
                 );
                 return Align(
                   alignment: Alignment.bottomCenter,
@@ -1049,14 +1050,17 @@ class _MiniPlayerState extends State<MiniPlayer> {
                           shadow: true,
                           forceDark: onDark,
                         ),
-                        const SizedBox(width: 6),
-                        _IconSeg(
-                          icon: 'queue',
-                          tip: context.l10n.miniQueue,
-                          color: pal.ink,
-                          onDark: onDark,
-                          onTap: () => app.openNowPlaying(NpTab.queue),
-                        ),
+                        // Hidden for sources without a queue (live radio)
+                        if (app.canQueue) ...[
+                          const SizedBox(width: 6),
+                          _IconSeg(
+                            icon: 'queue',
+                            tip: context.l10n.miniQueue,
+                            color: pal.ink,
+                            onDark: onDark,
+                            onTap: () => app.openNowPlaying(NpTab.queue),
+                          ),
+                        ],
                       ],
                     ],
                   ),
@@ -1074,20 +1078,29 @@ class _MiniPlayerState extends State<MiniPlayer> {
 /// (0 = hidden) and whether shuffle and repeat show. Narrowing the window
 /// first shrinks the lyric section to [_LyricSeg.min], then drops it, then
 /// drops shuffle and repeat; now playing, the controls, volume and queue stay.
+/// Without a queue ([queue] false, e.g. live radio) there's no queue button,
+/// shuffle or repeat at all.
 @visibleForTesting
 ({double lyric, bool toggles}) miniPlayerFit(
   double width, {
   bool collapse = false,
+  bool queue = true,
 }) {
   const gap = 6.0, seg = 52.0, margin = 16.0;
   // Now playing (264), controls (156), volume and queue, plus the gaps between them
   final core =
-      264 + gap + 156 + gap + seg + gap + seg + (collapse ? seg + gap : 0);
-  const toggles = 2 * (seg + gap);
+      264 +
+      gap +
+      156 +
+      gap +
+      seg +
+      (queue ? gap + seg : 0) +
+      (collapse ? seg + gap : 0);
+  final toggles = queue ? 2 * (seg + gap) : 0.0;
   final room = width - 2 * margin - core - toggles;
   final lyric = math.min(_LyricSeg.full, room - gap);
-  if (lyric >= _LyricSeg.min) return (lyric: lyric, toggles: true);
-  return (lyric: 0, toggles: room >= 0);
+  if (lyric >= _LyricSeg.min) return (lyric: lyric, toggles: queue);
+  return (lyric: 0, toggles: queue && room >= 0);
 }
 
 class _IconSeg extends StatelessWidget {

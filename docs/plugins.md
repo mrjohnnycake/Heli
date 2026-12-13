@@ -166,6 +166,8 @@ The plugin data directory contains:
 | `settings` | | Fields shown when Settings is opened from the plugin card. Values are always strings (`"true"` / `""` for `boolean`). Types are `text` (default), `password`, `boolean`, and `select`. `help` is explanatory text and `link` is a link for getting the value. |
 | `searchKinds` | | Supported search categories: `tracks`, `albums`, `artists`, `playlists`. When omitted, inferred from exported functions (always includes `tracks`, plus `album` / `artist` / `playlist` if exported); unsupported categories are hidden on the search page. |
 | `libraryKinds` | | Library tabs to show: `tracks` (Songs), `albums`, `artists`, `playlists`. When omitted, inferred from exported functions: `library` fills Songs, Albums and Artists; `liked` fills Songs; `savedAlbums` fills Albums; Artists is gathered from liked songs and saved albums; `playlists` fills Playlists. A declared list can only narrow that down. When no tab is left and the plugin has `home` or `browse`, the sidebar hides Library. `[]` declares no tabs. |
+| `queue` | | `false` hides the queue (the player bar's Queue button and Now Playing's Queue tab) and the shuffle and repeat buttons while this plugin's track plays, for sources such as live radio where a queue means nothing. Previous and next still step through the list the track was played from. Defaults to `true`. |
+| `libraryLabels` | | Your own wording for library tabs, keyed like `libraryKinds`: `{ "tracks": { "title": "My Stations", "empty": "No stations yet", "hint": "Tap the heart on a station to add it here." } }`. `title` names the tab, `empty` replaces the empty tab's title and `hint` adds a line under it. Leave any of them out to keep the app's wording. |
 
 Patterns for `permissions.network`:
 

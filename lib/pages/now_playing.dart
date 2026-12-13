@@ -33,6 +33,8 @@ class NowPlayingPage extends StatelessWidget {
     if (tab == NpTab.similar && !app.canSimilar) tab = NpTab.queue;
     if (tab == NpTab.comments && !app.canComments) tab = NpTab.queue;
     if (mv && tab == NpTab.lyrics) tab = NpTab.queue;
+    // No queue for this source (live radio): the main view instead
+    if (tab == NpTab.queue && !app.canQueue) tab = NpTab.lyrics;
     final big = tab == NpTab.lyrics && noLyrics;
 
     // Only switch the content below; the song info above isn't part of the switch, so two copies don't overlap and flicker
@@ -408,7 +410,15 @@ class _TopBar extends StatelessWidget {
           children: [
             CoverPill(
               label: context.l10n.npTitle,
-              active: app.npTab == NpTab.lyrics && !t.mv,
+              active:
+                  (app.npTab == NpTab.lyrics ||
+                      // Tabs that would fall back to the queue land here when there's none
+                      (!app.canQueue &&
+                          (app.npTab == NpTab.queue ||
+                              (app.npTab == NpTab.similar && !app.canSimilar) ||
+                              (app.npTab == NpTab.comments &&
+                                  !app.canComments)))) &&
+                  !t.mv,
               enabled: !t.mv,
               onTap: () => app.setNpTab(NpTab.lyrics),
             ),
@@ -420,16 +430,18 @@ class _TopBar extends StatelessWidget {
                 onTap: () => app.setNpTab(NpTab.comments),
               ),
             ],
-            const SizedBox(width: 8),
-            CoverPill(
-              label: context.l10n.miniQueue,
-              active:
-                  t.mv ||
-                  app.npTab == NpTab.queue ||
-                  (app.npTab == NpTab.similar && !app.canSimilar) ||
-                  (app.npTab == NpTab.comments && !app.canComments),
-              onTap: () => app.setNpTab(NpTab.queue),
-            ),
+            if (app.canQueue) ...[
+              const SizedBox(width: 8),
+              CoverPill(
+                label: context.l10n.miniQueue,
+                active:
+                    t.mv ||
+                    app.npTab == NpTab.queue ||
+                    (app.npTab == NpTab.similar && !app.canSimilar) ||
+                    (app.npTab == NpTab.comments && !app.canComments),
+                onTap: () => app.setNpTab(NpTab.queue),
+              ),
+            ],
             if (app.canSimilar) ...[
               const SizedBox(width: 8),
               CoverPill(
@@ -1134,28 +1146,33 @@ class _BottomBar extends StatelessWidget {
         const SizedBox(width: 8),
         // Keep 10 Hz progress repaints inside the small control.
         const Expanded(child: RepaintBoundary(child: _Progress())),
-        const SizedBox(width: 8),
-        _CoverSeg(
-          icon: 'shuffle',
-          tip: context.l10n.actionShuffle,
-          color: app.shuffle ? accent : white,
-          dot: app.shuffle,
-          onTap: app.toggleShuffle,
-        ),
+        // Shuffle and repeat are queue controls: hidden without a queue (live radio)
+        if (app.canQueue) ...[
+          const SizedBox(width: 8),
+          _CoverSeg(
+            icon: 'shuffle',
+            tip: context.l10n.actionShuffle,
+            color: app.shuffle ? accent : white,
+            dot: app.shuffle,
+            onTap: app.toggleShuffle,
+          ),
+        ],
         const SizedBox(width: 8),
         const _WhiteControls(),
-        const SizedBox(width: 8),
-        _CoverSeg(
-          icon: app.repeatMode == LoopMode.one ? 'repeat-one' : 'repeat',
-          tip: switch (app.repeatMode) {
-            LoopMode.all => context.l10n.miniRepeatOn,
-            LoopMode.one => context.l10n.miniRepeatOne,
-            LoopMode.off => context.l10n.miniRepeatOff,
-          },
-          color: app.repeatMode != LoopMode.off ? white : wa(0.5),
-          dot: app.repeatMode != LoopMode.off,
-          onTap: app.toggleRepeat,
-        ),
+        if (app.canQueue) ...[
+          const SizedBox(width: 8),
+          _CoverSeg(
+            icon: app.repeatMode == LoopMode.one ? 'repeat-one' : 'repeat',
+            tip: switch (app.repeatMode) {
+              LoopMode.all => context.l10n.miniRepeatOn,
+              LoopMode.one => context.l10n.miniRepeatOne,
+              LoopMode.off => context.l10n.miniRepeatOff,
+            },
+            color: app.repeatMode != LoopMode.off ? white : wa(0.5),
+            dot: app.repeatMode != LoopMode.off,
+            onTap: app.toggleRepeat,
+          ),
+        ],
         const SizedBox(width: 8),
         _CoverSeg(
           icon: app.isLiked ? 'heart-filled' : 'heart',

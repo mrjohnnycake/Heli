@@ -909,8 +909,14 @@ class SourceInfo {
     this.settings = const [],
     this.searchKinds = const [],
     this.libraryKinds,
+    this.libraryLabels = const {},
+    this.queue = true,
   });
   final String id, name, version;
+
+  /// Whether the queue means anything for this source's tracks. False (plugin.json
+  /// `"queue": false`, e.g. live radio) hides the queue while one of them plays.
+  final bool queue;
   final Playback playback;
   final List<Setting> settings;
 
@@ -922,6 +928,10 @@ class SourceInfo {
   /// hides the library.
   final List<SearchKind>? libraryKinds;
 
+  /// The source's own wording for library tabs (optional), keyed by
+  /// [SearchKind] name: the tab title, the empty-tab title and a hint under it.
+  final Map<String, LibraryLabel> libraryLabels;
+
   factory SourceInfo.fromJson(Json j) => SourceInfo(
     id: _s(j['id']),
     name: _s(j['name']),
@@ -932,6 +942,27 @@ class SourceInfo {
     libraryKinds: j['libraryKinds'] is List
         ? _searchKinds(j['libraryKinds'])
         : null,
+    queue: j['queue'] != false,
+    libraryLabels: {
+      if (j['libraryLabels'] is Map)
+        for (final e in (j['libraryLabels'] as Map).entries)
+          if (e.value is Map && SearchKind.values.any((k) => k.name == e.key))
+            '${e.key}': LibraryLabel.fromJson(
+              Map<String, Object?>.from(e.value as Map),
+            ),
+    },
+  );
+}
+
+/// A plugin's wording for one library tab; empty strings keep the app's own.
+class LibraryLabel {
+  const LibraryLabel({this.title = '', this.empty = '', this.hint = ''});
+  final String title, empty, hint;
+
+  factory LibraryLabel.fromJson(Json j) => LibraryLabel(
+    title: _s(j['title']).trim(),
+    empty: _s(j['empty']).trim(),
+    hint: _s(j['hint']).trim(),
   );
 }
 

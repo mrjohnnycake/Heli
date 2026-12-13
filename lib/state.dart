@@ -294,6 +294,11 @@ class AppState extends ChangeNotifier {
     ];
   }
 
+  /// The current source's wording for a library part (`tracks`, `albums`,
+  /// `artists`, `playlists`) from plugin.json `libraryLabels`; null if none.
+  m.LibraryLabel? libraryLabel(String part) =>
+      pendingPluginSource ? null : sources[sourceId]?.info.libraryLabels[part];
+
   /// The sidebar shows Library: the source fills at least one tab, or there's
   /// no home or Discover to go to instead.
   bool get showLibrary => libraryTabs.isNotEmpty || (!hasHome && !hasDiscover);
@@ -4504,6 +4509,14 @@ class AppState extends ChangeNotifier {
   final Set<String> _similarLoading = {}, _similarFailed = {};
 
   /// Whether the current song's source can give similar songs (local music can't).
+  /// The playing track's source has a queue to show (plugin.json `queue`);
+  /// live radio doesn't, so the player bar and Now Playing hide it along with
+  /// shuffle and repeat.
+  bool get canQueue {
+    final r = track.ref;
+    return r == null || (sources[r.source]?.info.queue ?? true);
+  }
+
   bool get canSimilar {
     final r = track.ref;
     return r != null && (sources[r.source]?.can(Op.similar) ?? false);

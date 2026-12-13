@@ -98,6 +98,11 @@ List<String> _labels(AppLocalizations l) => [
   l.tabArtists,
 ];
 
+extension on String {
+  /// Null when empty, so `??` falls back to the app's own wording.
+  String? get nonEmpty => isEmpty ? null : this;
+}
+
 /// Order the tab pills are shown in (indexes into [_tabs]): Artists, Albums, Songs, Playlists,
 /// matching the library header.
 const _tabOrder = [3, 1, 0, 2];
@@ -603,7 +608,9 @@ class _CoverflowPageState extends State<CoverflowPage>
                                 .indexed) ...[
                           if (k > 0) const SizedBox(width: 8),
                           CoverPill(
-                            label: _labels(l)[i],
+                            label:
+                                app.libraryLabel(_parts[i])?.title.nonEmpty ??
+                                _labels(l)[i],
                             count: count(i),
                             active: _tab == i,
                             onTap: () => _selectTab(i),
@@ -705,7 +712,12 @@ class _CoverflowPageState extends State<CoverflowPage>
         (lib?.loading.contains(_parts[_tab]) ?? false)) {
       return tx(l.stateLoading, 15, w: w600, c: wa(0.6));
     }
-    return EmptyMessage(title: _empty(l)[_tab], onDark: true);
+    final own = app.libraryLabel(_parts[_tab]);
+    return EmptyMessage(
+      title: own?.empty.nonEmpty ?? _empty(l)[_tab],
+      sub: own?.hint.nonEmpty,
+      onDark: true,
+    );
   }
 
   /// A cover image; dark gray with an icon when there's no cover or it fails to load.

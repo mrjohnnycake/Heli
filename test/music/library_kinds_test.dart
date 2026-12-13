@@ -62,6 +62,39 @@ void main() {
     });
   });
 
+  test('libraryLabels keeps known tabs and trims the wording', () {
+    final info = SourceInfo.fromJson({
+      'id': 'p',
+      'name': 'P',
+      'libraryLabels': {
+        'tracks': {
+          'title': ' My Stations ',
+          'empty': 'No stations yet',
+          'hint': 'Tap the heart',
+        },
+        'albums': {'title': 'Shows'},
+        'nonsense': {'title': 'Ignored'},
+        'artists': 'not a map',
+      },
+    });
+    expect(info.libraryLabels.keys, unorderedEquals(['tracks', 'albums']));
+    final tracks = info.libraryLabels['tracks']!;
+    expect(tracks.title, 'My Stations');
+    expect(tracks.empty, 'No stations yet');
+    expect(tracks.hint, 'Tap the heart');
+    expect(info.libraryLabels['albums']!.empty, '');
+    expect(SourceInfo.fromJson({'id': 'p', 'name': 'P'}).libraryLabels, {});
+  });
+
+  test('queue defaults to shown and only false hides it', () {
+    SourceInfo info(Object? v) =>
+        SourceInfo.fromJson({'id': 'p', 'name': 'P', 'queue': v});
+    expect(SourceInfo.fromJson({'id': 'p', 'name': 'P'}).queue, isTrue);
+    expect(info(true).queue, isTrue);
+    expect(info('no').queue, isTrue);
+    expect(info(false).queue, isFalse);
+  });
+
   test('live streams are never cached', () {
     final json = {'url': 'https://radio.example/stream', 'type': 'mp3'};
     expect(AudioDiskCache.isCacheable(AudioStream.fromJson(json)), isTrue);
