@@ -662,5 +662,9 @@
   "editTrackGenresHint": "Klicke auf ein Genre, um es auszublenden, und erneut, um es zurückzuholen.",
   "editTrackNoGenres": "Keine Genres gefunden.",
   "editTrackCustom": "Eigene Genres",
-  "editTrackCustomPlaceholder": "Mit Kommas trennen, z. B. Jazz, Lounge"
+  "editTrackCustomPlaceholder": "Mit Kommas trennen, z. B. Jazz, Lounge",
+
+  "npChapters": "Kapitel",
+  "npSpeed": "Wiedergabegeschwindigkeit",
+  "npChapterUntitled": "Kapitel {n}"
 }

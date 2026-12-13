@@ -674,5 +674,9 @@
   "editTrackGenresHint": "คลิกแนวเพลงเพื่อซ่อน คลิกอีกครั้งเพื่อแสดง",
   "editTrackNoGenres": "ไม่พบแนวเพลง",
   "editTrackCustom": "แนวเพลงของคุณ",
-  "editTrackCustomPlaceholder": "คั่นด้วยจุลภาค เช่น Jazz, Lounge"
+  "editTrackCustomPlaceholder": "คั่นด้วยจุลภาค เช่น Jazz, Lounge",
+
+  "npChapters": "บท",
+  "npSpeed": "ความเร็วในการเล่น",
+  "npChapterUntitled": "บทที่ {n}"
 }

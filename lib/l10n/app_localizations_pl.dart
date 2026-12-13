@@ -2257,4 +2257,15 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get editTrackCustomPlaceholder =>
       'Oddziel przecinkami, np. Jazz, Lounge';
+
+  @override
+  String get npChapters => 'Rozdziały';
+
+  @override
+  String get npSpeed => 'Prędkość odtwarzania';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'Rozdział $n';
+  }
 }

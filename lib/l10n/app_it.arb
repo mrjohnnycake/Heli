@@ -674,5 +674,9 @@
   "editTrackGenresHint": "Fai clic su un genere per nasconderlo, di nuovo per ripristinarlo.",
   "editTrackNoGenres": "Nessun genere trovato.",
   "editTrackCustom": "I tuoi generi",
-  "editTrackCustomPlaceholder": "Separati da virgole, es. Jazz, Lounge"
+  "editTrackCustomPlaceholder": "Separati da virgole, es. Jazz, Lounge",
+
+  "npChapters": "Capitoli",
+  "npSpeed": "Velocità di riproduzione",
+  "npChapterUntitled": "Capitolo {n}"
 }

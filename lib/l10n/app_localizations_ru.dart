@@ -2246,4 +2246,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get editTrackCustomPlaceholder =>
       'Через запятую, например Jazz, Lounge';
+
+  @override
+  String get npChapters => 'Главы';
+
+  @override
+  String get npSpeed => 'Скорость воспроизведения';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'Глава $n';
+  }
 }

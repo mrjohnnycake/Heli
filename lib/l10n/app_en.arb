@@ -662,5 +662,9 @@
   "editTrackGenresHint": "Click a genre to hide it, click again to bring it back.",
   "editTrackNoGenres": "No genres found for this one.",
   "editTrackCustom": "Your genres",
-  "editTrackCustomPlaceholder": "Separate with commas, e.g. Jazz, Lounge"
+  "editTrackCustomPlaceholder": "Separate with commas, e.g. Jazz, Lounge",
+
+  "npChapters": "Chapters",
+  "npSpeed": "Playback speed",
+  "npChapterUntitled": "Chapter {n}"
 }

@@ -674,5 +674,9 @@
   "editTrackGenresHint": "Gizlemek için bir türe tıklayın, geri getirmek için tekrar tıklayın.",
   "editTrackNoGenres": "Tür bulunamadı.",
   "editTrackCustom": "Kendi türleriniz",
-  "editTrackCustomPlaceholder": "Virgülle ayırın, ör. Jazz, Lounge"
+  "editTrackCustomPlaceholder": "Virgülle ayırın, ör. Jazz, Lounge",
+
+  "npChapters": "Bölümler",
+  "npSpeed": "Oynatma hızı",
+  "npChapterUntitled": "Bölüm {n}"
 }

@@ -2236,4 +2236,15 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get editTrackCustomPlaceholder =>
       'Cách nhau bằng dấu phẩy, ví dụ Jazz, Lounge';
+
+  @override
+  String get npChapters => 'Chương';
+
+  @override
+  String get npSpeed => 'Tốc độ phát';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'Chương $n';
+  }
 }

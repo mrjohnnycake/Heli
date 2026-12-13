@@ -2197,4 +2197,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get editTrackCustomPlaceholder => 'カンマ区切り（例: Jazz, Lounge）';
+
+  @override
+  String get npChapters => 'チャプター';
+
+  @override
+  String get npSpeed => '再生速度';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'チャプター $n';
+  }
 }

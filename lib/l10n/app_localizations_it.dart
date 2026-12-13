@@ -2252,4 +2252,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get editTrackCustomPlaceholder =>
       'Separati da virgole, es. Jazz, Lounge';
+
+  @override
+  String get npChapters => 'Capitoli';
+
+  @override
+  String get npSpeed => 'Velocità di riproduzione';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'Capitolo $n';
+  }
 }

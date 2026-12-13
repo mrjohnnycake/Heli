@@ -1576,5 +1576,10 @@
   "editTrackGenresHint": "点击流派可隐藏，再次点击恢复。",
   "editTrackNoGenres": "没有找到流派。",
   "editTrackCustom": "自定义流派",
-  "editTrackCustomPlaceholder": "用逗号分隔，例如 爵士, 沙发音乐"
+  "editTrackCustomPlaceholder": "用逗号分隔，例如 爵士, 沙发音乐",
+
+  "npChapters": "章节",
+  "npSpeed": "播放速度",
+  "npChapterUntitled": "第 {n} 章",
+  "@npChapterUntitled": {"placeholders": {"n": {"type": "int"}}}
 }

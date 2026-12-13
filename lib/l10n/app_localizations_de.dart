@@ -2260,4 +2260,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get editTrackCustomPlaceholder =>
       'Mit Kommas trennen, z. B. Jazz, Lounge';
+
+  @override
+  String get npChapters => 'Kapitel';
+
+  @override
+  String get npSpeed => 'Wiedergabegeschwindigkeit';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'Kapitel $n';
+  }
 }

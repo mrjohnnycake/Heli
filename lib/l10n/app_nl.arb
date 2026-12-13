@@ -674,5 +674,9 @@
   "editTrackGenresHint": "Klik op een genre om het te verbergen, nogmaals om het terug te halen.",
   "editTrackNoGenres": "Geen genres gevonden.",
   "editTrackCustom": "Eigen genres",
-  "editTrackCustomPlaceholder": "Scheiden met komma’s, bijv. Jazz, Lounge"
+  "editTrackCustomPlaceholder": "Scheiden met komma’s, bijv. Jazz, Lounge",
+
+  "npChapters": "Hoofdstukken",
+  "npSpeed": "Afspeelsnelheid",
+  "npChapterUntitled": "Hoofdstuk {n}"
 }

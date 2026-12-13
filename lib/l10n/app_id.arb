@@ -674,5 +674,9 @@
   "editTrackGenresHint": "Klik genre untuk menyembunyikannya, klik lagi untuk memunculkannya.",
   "editTrackNoGenres": "Tidak ada genre.",
   "editTrackCustom": "Genre Anda",
-  "editTrackCustomPlaceholder": "Pisahkan dengan koma, mis. Jazz, Lounge"
+  "editTrackCustomPlaceholder": "Pisahkan dengan koma, mis. Jazz, Lounge",
+
+  "npChapters": "Bab",
+  "npSpeed": "Kecepatan putar",
+  "npChapterUntitled": "Bab {n}"
 }

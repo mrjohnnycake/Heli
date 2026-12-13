@@ -10,6 +10,7 @@ import '../cover_color.dart';
 import '../data.dart';
 import '../l10n/l10n.dart';
 import '../menus.dart';
+import '../music/models.dart' as m;
 import '../shell.dart';
 import '../state.dart';
 import '../theme.dart';
@@ -35,12 +36,20 @@ class NowPlayingPage extends StatelessWidget {
     if (mv && tab == NpTab.lyrics) tab = NpTab.queue;
     // No queue for this source (live radio): the main view instead
     if (tab == NpTab.queue && !app.canQueue) tab = NpTab.lyrics;
-    final big = tab == NpTab.lyrics && noLyrics;
+    // An audiobook's main view is its chapter list
+    final chapters = app.isBook && app.chapters.isNotEmpty;
+    final big = tab == NpTab.lyrics && noLyrics && !chapters;
 
     // Only switch the content below; the song info above isn't part of the switch, so two copies don't overlap and flicker
     final Widget body;
     if (big) {
       body = _BigInfo(key: ValueKey('big-${t.key}'), track: t);
+    } else if (tab == NpTab.lyrics && chapters) {
+      body = Padding(
+        key: ValueKey('chapters-${t.key}'),
+        padding: const EdgeInsets.only(top: 228),
+        child: const _Chapters(),
+      );
     } else if (tab == NpTab.lyrics) {
       body = const Padding(
         key: ValueKey('lyrics'),
@@ -559,6 +568,7 @@ class _TrackInfo extends StatelessWidget {
             const SizedBox(height: 10),
             _OnAir(on, size: 15),
           ],
+          if (app.isBook) const _ChapterNow(size: 15, top: 10),
           const SizedBox(height: 22),
           Container(
             width: 48,
@@ -610,10 +620,227 @@ class _BigInfo extends StatelessWidget {
             const SizedBox(height: 28),
             FadeIn(delay: 180, child: _OnAir(on, size: 26)),
           ],
+          if (context.app.isBook)
+            const FadeIn(delay: 180, child: _ChapterNow(size: 26, top: 28)),
         ],
       ),
     );
   }
+}
+
+/// The chapter playing now, under an audiobook's author.
+class _ChapterNow extends StatelessWidget {
+  const _ChapterNow({required this.size, required this.top});
+  final double size, top;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    return ValueListenableBuilder<double>(
+      valueListenable: app.pos,
+      builder: (context, _, _) {
+        final i = app.chapterIndex;
+        if (i < 0) return const SizedBox.shrink();
+        return Padding(
+          padding: EdgeInsets.only(top: top),
+          child: tx(
+            chapterTitle(context, app.chapters[i], i),
+            size,
+            w: w700,
+            c: white,
+            key: const ValueKey('np-chapter-now'),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// A chapter's title, or "Chapter n" when it has none.
+String chapterTitle(BuildContext context, m.Chapter c, int i) =>
+    c.title.isEmpty ? context.l10n.npChapterUntitled(i + 1) : c.title;
+
+/// An audiobook's chapters: the current one highlighted, click to jump.
+class _Chapters extends StatefulWidget {
+  const _Chapters();
+
+  @override
+  State<_Chapters> createState() => _ChaptersState();
+}
+
+class _ChaptersState extends State<_Chapters> {
+  static const _row = 52.0;
+  late final _scroll = ScrollController(
+    // Open with the current chapter in view, a couple of rows down
+    initialScrollOffset: math.max(0, (context.appRead.chapterIndex - 2) * _row),
+  );
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final cs = app.chapters;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        tx(context.l10n.npChapters, 13, w: w700, f: F.semi, c: wa(0.6)),
+        const SizedBox(height: 14),
+        Expanded(
+          child: Transform.translate(
+            offset: const Offset(-10, 0),
+            child: ScrollEdgeFade(
+              child: ScrollConfiguration(
+                behavior: const NoBars(),
+                child: ValueListenableBuilder<double>(
+                  valueListenable: app.pos,
+                  builder: (context, _, _) {
+                    final now = app.chapterIndex;
+                    return ListView.builder(
+                      controller: _scroll,
+                      padding: const EdgeInsets.only(bottom: 40),
+                      itemExtent: _row,
+                      itemCount: cs.length,
+                      itemBuilder: (context, i) => _ChapterRow(
+                        index: i,
+                        chapter: cs[i],
+                        current: i == now,
+                        bookMs: app.track.ref?.duration ?? 0,
+                        onTap: () => app.playChapter(i),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ChapterRow extends StatelessWidget {
+  const _ChapterRow({
+    required this.index,
+    required this.chapter,
+    required this.current,
+    required this.bookMs,
+    required this.onTap,
+  });
+  final int index;
+  final m.Chapter chapter;
+  final bool current;
+  final int bookMs;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final end = chapter.end > 0 ? chapter.end : bookMs;
+    final ms = math.max(0, end - chapter.start);
+    return Tap(
+      key: ValueKey('np-chapter-$index'),
+      onTap: onTap,
+      selected: current,
+      builder: (_, h, _) => AnimatedContainer(
+        duration: fast,
+        width: 792,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: squircle(
+          14,
+          color: current ? ba(0.22) : (h ? ba(0.16) : ba(0)),
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 36,
+              child: current
+                  ? const Ico('play', size: 16, color: white)
+                  : tx('${index + 1}', 13, w: w700, c: wa(0.5), tnum: true),
+            ),
+            Expanded(
+              child: tx(
+                chapterTitle(context, chapter, index),
+                15,
+                w: current ? w800 : w600,
+                c: current ? white : wa(0.8),
+              ),
+            ),
+            if (ms > 0)
+              tx(fmtTime(ms / 1000), 13, w: w600, c: wa(0.55), tnum: true),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// An audiobook's playback speed; opens a menu of speeds.
+class _SpeedSeg extends StatelessWidget {
+  const _SpeedSeg();
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final v = app.speed;
+    return Builder(
+      builder: (ctx) => Tap(
+        key: const ValueKey('np-speed'),
+        tip: context.l10n.npSpeed,
+        tipOnCover: true,
+        onTap: () {
+          final box = ctx.findRenderObject() as RenderBox;
+          showMenu(
+            ctx,
+            box.localToGlobal(const Offset(0, -6)),
+            MenuSpec(
+              groups: [
+                [
+                  for (final x in AppState.bookSpeeds)
+                    MenuItem(
+                      'music',
+                      fmtSpeed(x),
+                      checked: x == v,
+                      onTap: () => app.setSpeed(x),
+                    ),
+                ],
+              ],
+            ),
+            above: true,
+          );
+        },
+        builder: (_, h, p) => AnimatedContainer(
+          duration: fast,
+          width: 58,
+          height: 72,
+          alignment: Alignment.center,
+          decoration: squircle(24, color: h ? ba(0.42) : ba(0.22)),
+          child: PressScale(
+            pressed: p,
+            down: 0.86,
+            child: tx(
+              fmtSpeed(v),
+              v == 1 ? 15 : 14,
+              w: w800,
+              c: v == 1 ? white : accent,
+              tnum: true,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 1.5 → "1.5×", 1 → "1×".
+String fmtSpeed(double v) {
+  var s = v.toStringAsFixed(2);
+  s = s.replaceFirst(RegExp(r'\.?0+$'), '');
+  return '$s×';
 }
 
 /// The song a live station says is on air (its ICY title), under the station.
@@ -1190,8 +1417,12 @@ class _BottomBar extends StatelessWidget {
         const SizedBox(width: 8),
         // Keep 10 Hz progress repaints inside the small control.
         const Expanded(child: RepaintBoundary(child: _Progress())),
-        // Shuffle and repeat are queue controls: hidden without a queue (live radio)
-        if (app.canQueue) ...[
+        // An audiobook gets its speed where shuffle would be
+        if (app.isBook) ...[
+          const SizedBox(width: 8),
+          const _SpeedSeg(),
+        ] else if (app.canQueue) ...[
+          // Shuffle and repeat are queue controls: hidden without a queue (live radio)
           const SizedBox(width: 8),
           _CoverSeg(
             icon: 'shuffle',
@@ -1449,6 +1680,16 @@ class _Progress extends StatelessWidget {
                       color: ba(0.22),
                       child: Stack(
                         children: [
+                          // An audiobook's chapter starts, as faint ticks
+                          if (duration > 0)
+                            for (final c in app.chapters.skip(1))
+                              Positioned(
+                                left: w * (c.start / 1000 / duration) - 0.5,
+                                top: 26,
+                                bottom: 26,
+                                width: 1,
+                                child: Container(color: wa(0.3)),
+                              ),
                           Positioned(
                             left: 0,
                             top: 0,

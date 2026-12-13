@@ -662,5 +662,9 @@
   "editTrackGenresHint": "クリックで非表示、もう一度クリックで元に戻ります。",
   "editTrackNoGenres": "ジャンルが見つかりません。",
   "editTrackCustom": "独自のジャンル",
-  "editTrackCustomPlaceholder": "カンマ区切り（例: Jazz, Lounge）"
+  "editTrackCustomPlaceholder": "カンマ区切り（例: Jazz, Lounge）",
+
+  "npChapters": "チャプター",
+  "npSpeed": "再生速度",
+  "npChapterUntitled": "チャプター {n}"
 }

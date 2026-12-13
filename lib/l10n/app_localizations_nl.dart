@@ -2254,4 +2254,15 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get editTrackCustomPlaceholder =>
       'Scheiden met komma’s, bijv. Jazz, Lounge';
+
+  @override
+  String get npChapters => 'Hoofdstukken';
+
+  @override
+  String get npSpeed => 'Afspeelsnelheid';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'Hoofdstuk $n';
+  }
 }

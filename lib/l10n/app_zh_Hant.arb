@@ -662,5 +662,9 @@
   "editTrackGenresHint": "點擊曲風可隱藏，再次點擊恢復。",
   "editTrackNoGenres": "沒有找到曲風。",
   "editTrackCustom": "自訂曲風",
-  "editTrackCustomPlaceholder": "以逗號分隔，例如 爵士, 沙發音樂"
+  "editTrackCustomPlaceholder": "以逗號分隔，例如 爵士, 沙發音樂",
+
+  "npChapters": "章節",
+  "npSpeed": "播放速度",
+  "npChapterUntitled": "第 {n} 章"
 }

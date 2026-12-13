@@ -3930,6 +3930,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'用逗号分隔，例如 爵士, 沙发音乐'**
   String get editTrackCustomPlaceholder;
+
+  /// No description provided for @npChapters.
+  ///
+  /// In zh, this message translates to:
+  /// **'章节'**
+  String get npChapters;
+
+  /// No description provided for @npSpeed.
+  ///
+  /// In zh, this message translates to:
+  /// **'播放速度'**
+  String get npSpeed;
+
+  /// No description provided for @npChapterUntitled.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {n} 章'**
+  String npChapterUntitled(int n);
 }
 
 class _AppLocalizationsDelegate

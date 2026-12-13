@@ -2238,4 +2238,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get editTrackCustomPlaceholder => 'Virgülle ayırın, ör. Jazz, Lounge';
+
+  @override
+  String get npChapters => 'Bölümler';
+
+  @override
+  String get npSpeed => 'Oynatma hızı';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'Bölüm $n';
+  }
 }

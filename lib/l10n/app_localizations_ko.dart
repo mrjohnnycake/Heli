@@ -2198,4 +2198,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get editTrackCustomPlaceholder => '쉼표로 구분, 예: Jazz, Lounge';
+
+  @override
+  String get npChapters => '챕터';
+
+  @override
+  String get npSpeed => '재생 속도';
+
+  @override
+  String npChapterUntitled(int n) {
+    return '챕터 $n';
+  }
 }

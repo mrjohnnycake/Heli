@@ -674,5 +674,9 @@
   "editTrackGenresHint": "Nhấn vào thể loại để ẩn, nhấn lần nữa để hiện lại.",
   "editTrackNoGenres": "Không tìm thấy thể loại.",
   "editTrackCustom": "Thể loại của bạn",
-  "editTrackCustomPlaceholder": "Cách nhau bằng dấu phẩy, ví dụ Jazz, Lounge"
+  "editTrackCustomPlaceholder": "Cách nhau bằng dấu phẩy, ví dụ Jazz, Lounge",
+
+  "npChapters": "Chương",
+  "npSpeed": "Tốc độ phát",
+  "npChapterUntitled": "Chương {n}"
 }

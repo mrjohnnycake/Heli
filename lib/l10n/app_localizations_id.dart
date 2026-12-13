@@ -2238,4 +2238,15 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get editTrackCustomPlaceholder =>
       'Pisahkan dengan koma, mis. Jazz, Lounge';
+
+  @override
+  String get npChapters => 'Bab';
+
+  @override
+  String get npSpeed => 'Kecepatan putar';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'Bab $n';
+  }
 }

@@ -2221,4 +2221,15 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get editTrackCustomPlaceholder => 'คั่นด้วยจุลภาค เช่น Jazz, Lounge';
+
+  @override
+  String get npChapters => 'บท';
+
+  @override
+  String get npSpeed => 'ความเร็วในการเล่น';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'บทที่ $n';
+  }
 }

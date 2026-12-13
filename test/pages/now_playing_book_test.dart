@@ -1,0 +1,72 @@
+// Now Playing for an audiobook: its chapter list, the current chapter, and
+// the speed button in place of shuffle.
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:yesplaymusic/data.dart';
+import 'package:yesplaymusic/music/models.dart' as m;
+import 'package:yesplaymusic/pages/now_playing.dart';
+import 'package:yesplaymusic/state.dart';
+
+import 'pages_smoke_test.dart' show appFor, prepareEnv;
+
+void main() {
+  setUpAll(prepareEnv);
+
+  testWidgets('chapters list, current chapter and speed', (t) async {
+    t.view.physicalSize = const Size(1440, 900);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final app = AppState();
+    addTearDown(app.dispose);
+    app.clearQueue();
+    app.playList([
+      Track.of(
+        const m.Track(
+          id: 'b1',
+          name: 'The Book',
+          source: 'nobooks',
+          duration: 3600000,
+          kind: 'audiobook',
+          chapters: [
+            m.Chapter(title: 'Opening', start: 0),
+            m.Chapter(title: '', start: 1200000),
+            m.Chapter(title: 'Ending', start: 2400000),
+          ],
+        ),
+      ),
+    ]);
+    await t.pumpWidget(appFor(app));
+    app.openNowPlaying(NpTab.lyrics);
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(find.text('Opening'), findsWidgets);
+    expect(find.byKey(const ValueKey('np-chapter-2')), findsOneWidget);
+    expect(find.byKey(const ValueKey('np-shuffle')), findsNothing);
+    expect(find.byKey(const ValueKey('np-seg-shuffle')), findsNothing);
+
+    // Untitled chapters get a number; tapping one jumps there
+    await t.tap(find.byKey(const ValueKey('np-chapter-1')));
+    await t.pump(const Duration(milliseconds: 100));
+    expect(app.position, 1200);
+    expect(app.chapterIndex, 1);
+    final now = t.widget<Text>(
+      find.descendant(
+        of: find.byKey(const ValueKey('np-chapter-now')),
+        matching: find.byType(Text),
+      ),
+    );
+    expect(now.data ?? now.textSpan?.toPlainText(), isNot('Opening'));
+
+    await t.tap(find.byKey(const ValueKey('np-speed')));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.text('1.5×').last);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(app.speed, 1.5);
+    expect(find.text('1.5×'), findsOneWidget);
+    expect(fmtSpeed(1), '1×');
+    expect(fmtSpeed(1.25), '1.25×');
+    await t.pump(const Duration(seconds: 2));
+  });
+}

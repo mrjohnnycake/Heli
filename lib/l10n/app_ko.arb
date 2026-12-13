@@ -662,5 +662,9 @@
   "editTrackGenresHint": "장르를 클릭하면 숨기고, 다시 클릭하면 되돌립니다.",
   "editTrackNoGenres": "장르를 찾지 못했습니다.",
   "editTrackCustom": "내 장르",
-  "editTrackCustomPlaceholder": "쉼표로 구분, 예: Jazz, Lounge"
+  "editTrackCustomPlaceholder": "쉼표로 구분, 예: Jazz, Lounge",
+
+  "npChapters": "챕터",
+  "npSpeed": "재생 속도",
+  "npChapterUntitled": "챕터 {n}"
 }

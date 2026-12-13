@@ -2184,6 +2184,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get editTrackCustomPlaceholder => '用逗号分隔，例如 爵士, 沙发音乐';
+
+  @override
+  String get npChapters => '章节';
+
+  @override
+  String get npSpeed => '播放速度';
+
+  @override
+  String npChapterUntitled(int n) {
+    return '第 $n 章';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4365,4 +4376,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get editTrackCustomPlaceholder => '以逗號分隔，例如 爵士, 沙發音樂';
+
+  @override
+  String get npChapters => '章節';
+
+  @override
+  String get npSpeed => '播放速度';
+
+  @override
+  String npChapterUntitled(int n) {
+    return '第 $n 章';
+  }
 }

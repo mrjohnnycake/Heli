@@ -2252,4 +2252,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get editTrackCustomPlaceholder =>
       'Separados por comas, p. ej. Jazz, Lounge';
+
+  @override
+  String get npChapters => 'Capítulos';
+
+  @override
+  String get npSpeed => 'Velocidad de reproducción';
+
+  @override
+  String npChapterUntitled(int n) {
+    return 'Capítulo $n';
+  }
 }
