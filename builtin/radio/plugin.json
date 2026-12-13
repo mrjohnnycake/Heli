@@ -3,7 +3,7 @@
   "name": "Internet Radio",
   "version": "0.2.0",
   "description": "Live internet radio from the Radio Browser directory: popular and trending stations, genres, countries, search and favorites.",
-  "author": "mrjohnnycake",
+  "author": "YesPlayMusic",
   "icon": "icon.png",
   "minAppVersion": "3.1.1",
   "main": "index.js",
