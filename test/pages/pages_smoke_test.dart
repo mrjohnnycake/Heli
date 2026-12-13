@@ -11,17 +11,17 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/data.dart';
-import 'package:yesplaymusic/l10n/l10n.dart';
-import 'package:yesplaymusic/media_session.dart';
-import 'package:yesplaymusic/music/eq.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/pages/settings.dart';
-import 'package:yesplaymusic/shell.dart';
-import 'package:yesplaymusic/state.dart';
-import 'package:yesplaymusic/theme.dart';
-import 'package:yesplaymusic/ui/tap.dart';
-import 'package:yesplaymusic/ui/toggle.dart';
+import 'package:heli/data.dart';
+import 'package:heli/l10n/l10n.dart';
+import 'package:heli/media_session.dart';
+import 'package:heli/music/eq.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/pages/settings.dart';
+import 'package:heli/shell.dart';
+import 'package:heli/state.dart';
+import 'package:heli/theme.dart';
+import 'package:heli/ui/tap.dart';
+import 'package:heli/ui/toggle.dart';
 
 import '../music/local_source_test.dart' show wav;
 

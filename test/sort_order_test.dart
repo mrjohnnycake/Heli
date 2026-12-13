@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/sort_order.dart';
+import 'package:heli/sort_order.dart';
 
 void main() {
   group('Pinyin A–Z sorting', () {

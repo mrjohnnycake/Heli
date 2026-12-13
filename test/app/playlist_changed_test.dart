@@ -5,12 +5,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/data.dart';
-import 'package:yesplaymusic/l10n/l10n.dart';
-import 'package:yesplaymusic/menus.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/data.dart';
+import 'package:heli/l10n/l10n.dart';
+import 'package:heli/menus.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/source.dart';
+import 'package:heli/state.dart';
 
 /// A streaming-style source whose library is liked songs, saved albums and playlists. Counts every fetch.
 class _ListsSource extends Source {

@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/cover_color.dart';
-import 'package:yesplaymusic/l10n/l10n.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/pages/library.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/cover_color.dart';
+import 'package:heli/l10n/l10n.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/pages/library.dart';
+import 'package:heli/state.dart';
 
 import 'pages_smoke_test.dart' show appFor, prepareEnv;
 

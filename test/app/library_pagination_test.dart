@@ -3,12 +3,12 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/cache/requests.dart';
-import 'package:yesplaymusic/library_pagination.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/plugin/plugin_source.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/cache/requests.dart';
+import 'package:heli/library_pagination.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/source.dart';
+import 'package:heli/plugin/plugin_source.dart';
+import 'package:heli/state.dart';
 
 class _PagedSource extends Source {
   @override

@@ -2,10 +2,10 @@
 // the speed button in place of shuffle.
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/data.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/pages/now_playing.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/data.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/pages/now_playing.dart';
+import 'package:heli/state.dart';
 
 import 'pages_smoke_test.dart' show appFor, prepareEnv;
 

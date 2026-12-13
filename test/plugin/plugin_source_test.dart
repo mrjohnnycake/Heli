@@ -2,12 +2,12 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/comments.dart';
-import 'package:yesplaymusic/music/lrc.dart';
-import 'package:yesplaymusic/music/models.dart';
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/plugin/diagnostics.dart';
-import 'package:yesplaymusic/plugin/plugin_source.dart';
+import 'package:heli/comments.dart';
+import 'package:heli/music/lrc.dart';
+import 'package:heli/music/models.dart';
+import 'package:heli/music/source.dart';
+import 'package:heli/plugin/diagnostics.dart';
+import 'package:heli/plugin/plugin_source.dart';
 
 import 'fixture.dart';
 

@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/state.dart';
 
 File _prefsFile() => File(p.join(AppState.supportDir(), 'prefs.json'));
 

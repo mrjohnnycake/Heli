@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/cache/audio_cache.dart';
-import 'package:yesplaymusic/music/models.dart';
-import 'package:yesplaymusic/music/source.dart';
+import 'package:heli/cache/audio_cache.dart';
+import 'package:heli/music/models.dart';
+import 'package:heli/music/source.dart';
 
 class _Plugin extends Source {
   _Plugin(this.ops, [Map<String, Object?> manifest = const {}])

@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/pages/library.dart';
-import 'package:yesplaymusic/pages/profile.dart';
-import 'package:yesplaymusic/pages/remote.dart';
-import 'package:yesplaymusic/pages/settings.dart';
-import 'package:yesplaymusic/shell.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/pages/library.dart';
+import 'package:heli/pages/profile.dart';
+import 'package:heli/pages/remote.dart';
+import 'package:heli/pages/settings.dart';
+import 'package:heli/shell.dart';
+import 'package:heli/state.dart';
 
 import 'pages_smoke_test.dart' show appFor, prepareEnv;
 

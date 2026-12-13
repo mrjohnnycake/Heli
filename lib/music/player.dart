@@ -476,6 +476,6 @@ final class _MpvGuardToken implements Finalizable {}
 
 @Native<Void Function(Pointer<Void>)>(
   symbol: 'ypm_mpv_detach_all',
-  assetId: 'package:yesplaymusic/qjs',
+  assetId: 'package:heli/qjs',
 )
 external void _mpvDetachAll(Pointer<Void> buffer);

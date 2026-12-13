@@ -1,6 +1,6 @@
 // 把 QuickJS（native/quickjs，quickjs-ng 合并源码）和我们的 C 封装层
 // （native/qjs_shim.c）编译成一个动态库，作为本包的原生资源打进应用。
-// Dart 侧用 @Native 按资源 id 'package:yesplaymusic/qjs' 找到它。
+// Dart 侧用 @Native 按资源 id 'package:heli/qjs' 找到它。
 
 import 'dart:io';
 

@@ -2,10 +2,10 @@
 // (plugin.json "greetByName": false, as the built-in Plex does).
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/pages/remote.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/source.dart';
+import 'package:heli/pages/remote.dart';
+import 'package:heli/state.dart';
 
 import 'pages_smoke_test.dart' show appFor, prepareEnv;
 

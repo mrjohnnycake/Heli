@@ -4,9 +4,9 @@
 // tests drive playback state themselves by calling the emitted callbacks
 // (position/duration/playing/completed). Nothing happens on a timer, so tests
 // stay deterministic. Designed so test/ unit tests can converge on it later.
-import 'package:yesplaymusic/music/eq.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/player.dart';
+import 'package:heli/music/eq.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/player.dart';
 
 class FakePlaybackEngine implements PlaybackEngine {
   @override

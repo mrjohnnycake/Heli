@@ -27,12 +27,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:yesplaymusic/shortcuts.dart';
+import 'package:heli/shortcuts.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:yesplaymusic/l10n/l10n.dart';
-import 'package:yesplaymusic/shell.dart';
-import 'package:yesplaymusic/state.dart';
-import 'package:yesplaymusic/theme.dart';
+import 'package:heli/l10n/l10n.dart';
+import 'package:heli/shell.dart';
+import 'package:heli/state.dart';
+import 'package:heli/theme.dart';
 
 import 'fake_engine.dart';
 

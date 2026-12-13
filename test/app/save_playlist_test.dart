@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/pages/common.dart' show RoundBtn;
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/source.dart';
+import 'package:heli/pages/common.dart' show RoundBtn;
+import 'package:heli/state.dart';
 
 import '../pages/pages_smoke_test.dart' show appFor, prepareEnv;
 

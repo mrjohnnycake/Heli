@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/data.dart';
-import 'package:yesplaymusic/mcp/config.dart';
-import 'package:yesplaymusic/mcp/mcp_server.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/state.dart';
-import 'package:yesplaymusic/version.dart';
+import 'package:heli/data.dart';
+import 'package:heli/mcp/config.dart';
+import 'package:heli/mcp/mcp_server.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/source.dart';
+import 'package:heli/state.dart';
+import 'package:heli/version.dart';
 
 class _FakeSource extends Source {
   _FakeSource({required String id, required String name, required this.ops})

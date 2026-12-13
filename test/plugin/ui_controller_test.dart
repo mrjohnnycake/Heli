@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/plugin/ui_controller.dart';
+import 'package:heli/plugin/ui_controller.dart';
 
 PluginDialogRequest activeOf(PluginUiController ui) => ui.active!;
 

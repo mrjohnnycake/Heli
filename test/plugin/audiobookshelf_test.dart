@@ -6,9 +6,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/music/models.dart';
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/plugin/plugin_source.dart';
+import 'package:heli/music/models.dart';
+import 'package:heli/music/source.dart';
+import 'package:heli/plugin/plugin_source.dart';
 
 Map<String, Object?> _item(
   String id,

@@ -4,10 +4,10 @@ import 'dart:io';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/cache/image_cache.dart';
-import 'package:yesplaymusic/cache/swr.dart';
-import 'package:yesplaymusic/cover_color.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/cache/image_cache.dart';
+import 'package:heli/cache/swr.dart';
+import 'package:heli/cover_color.dart';
+import 'package:heli/state.dart';
 
 File _prefsFile() => File(p.join(AppState.supportDir(), 'prefs.json'));
 

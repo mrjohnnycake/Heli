@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/pages/plugin_ui.dart' show shownOfficialPlugins;
-import 'package:yesplaymusic/plugin/manifest.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/pages/plugin_ui.dart' show shownOfficialPlugins;
+import 'package:heli/plugin/manifest.dart';
+import 'package:heli/state.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -3,18 +3,18 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/cache/requests.dart';
-import 'package:yesplaymusic/data.dart';
-import 'package:yesplaymusic/mcp/config.dart';
-import 'package:yesplaymusic/mcp/resources.dart';
-import 'package:yesplaymusic/mcp/tool_registry.dart';
-import 'package:yesplaymusic/mcp/tools_core.dart';
-import 'package:yesplaymusic/music/eq.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/player.dart';
-import 'package:yesplaymusic/music/replay_gain.dart';
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/cache/requests.dart';
+import 'package:heli/data.dart';
+import 'package:heli/mcp/config.dart';
+import 'package:heli/mcp/resources.dart';
+import 'package:heli/mcp/tool_registry.dart';
+import 'package:heli/mcp/tools_core.dart';
+import 'package:heli/music/eq.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/player.dart';
+import 'package:heli/music/replay_gain.dart';
+import 'package:heli/music/source.dart';
+import 'package:heli/state.dart';
 
 import '../music/local_source_test.dart' show wav;
 

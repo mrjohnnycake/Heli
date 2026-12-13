@@ -5,13 +5,13 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/pages/plugin_install.dart';
-import 'package:yesplaymusic/pages/plugin_settings.dart';
-import 'package:yesplaymusic/pages/plugin_ui.dart';
-import 'package:yesplaymusic/plugin/installer.dart';
-import 'package:yesplaymusic/plugin/manifest.dart';
-import 'package:yesplaymusic/state.dart';
-import 'package:yesplaymusic/ui.dart';
+import 'package:heli/pages/plugin_install.dart';
+import 'package:heli/pages/plugin_settings.dart';
+import 'package:heli/pages/plugin_ui.dart';
+import 'package:heli/plugin/installer.dart';
+import 'package:heli/plugin/manifest.dart';
+import 'package:heli/state.dart';
+import 'package:heli/ui.dart';
 
 import 'pages_smoke_test.dart' show appFor, prepareEnv;
 

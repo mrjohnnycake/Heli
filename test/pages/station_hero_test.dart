@@ -1,10 +1,10 @@
 // Home station hero card: play one station, then switch to another; the first stays on the song it was playing (the cover mustn't disappear and the song mustn't change).
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/state.dart';
-import 'package:yesplaymusic/ui.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/source.dart';
+import 'package:heli/state.dart';
+import 'package:heli/ui.dart';
 
 import 'pages_smoke_test.dart' show appFor, prepareEnv;
 

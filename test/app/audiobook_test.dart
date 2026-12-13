@@ -1,12 +1,12 @@
 // Audiobooks: per-book speed, chapter Previous/Next, resuming where the
 // source says, progress reports, and multi-file books as one timeline.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/data.dart';
-import 'package:yesplaymusic/music/eq.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/player.dart';
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/data.dart';
+import 'package:heli/music/eq.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/player.dart';
+import 'package:heli/music/source.dart';
+import 'package:heli/state.dart';
 
 class _Books extends Source {
   @override

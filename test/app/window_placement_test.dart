@@ -19,11 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
     Pointer<Double>,
     Pointer<Double>,
   )
->(
-  symbol: 'ypm_window_place_test',
-  assetId: 'package:yesplaymusic/qjs',
-  isLeaf: true,
-)
+>(symbol: 'ypm_window_place_test', assetId: 'package:heli/qjs', isLeaf: true)
 external int _place(
   Pointer<Double> saved,
   int flags,
@@ -36,7 +32,7 @@ external int _place(
 
 @Native<Int32 Function(Pointer<Utf8>, Pointer<Double>)>(
   symbol: 'ypm_window_parse_test',
-  assetId: 'package:yesplaymusic/qjs',
+  assetId: 'package:heli/qjs',
   isLeaf: true,
 )
 external int _parse(Pointer<Utf8> json, Pointer<Double> out);
@@ -45,7 +41,7 @@ external int _parse(Pointer<Utf8> json, Pointer<Double> out);
   Int32 Function(Pointer<Double>, Double, Int32, Int32, Pointer<Utf8>, Int32)
 >(
   symbol: 'ypm_window_save_json_test',
-  assetId: 'package:yesplaymusic/qjs',
+  assetId: 'package:heli/qjs',
   isLeaf: true,
 )
 external int _saveJson(

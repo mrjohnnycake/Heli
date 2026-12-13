@@ -2,14 +2,14 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/data.dart';
-import 'package:yesplaymusic/l10n/l10n.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/pages/common.dart';
-import 'package:yesplaymusic/pages/library.dart';
-import 'package:yesplaymusic/state.dart';
-import 'package:yesplaymusic/theme.dart';
-import 'package:yesplaymusic/ui.dart';
+import 'package:heli/data.dart';
+import 'package:heli/l10n/l10n.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/pages/common.dart';
+import 'package:heli/pages/library.dart';
+import 'package:heli/state.dart';
+import 'package:heli/theme.dart';
+import 'package:heli/ui.dart';
 
 import 'pages_smoke_test.dart' show prepareEnv;
 

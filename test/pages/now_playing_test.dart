@@ -7,13 +7,13 @@ import 'package:flutter/rendering.dart' show RenderBox, RenderParagraph;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:yesplaymusic/data.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/source.dart';
-import 'package:yesplaymusic/pages/now_playing.dart';
-import 'package:yesplaymusic/state.dart';
-import 'package:yesplaymusic/theme.dart';
-import 'package:yesplaymusic/ui.dart' show Cover, Ico, Scrubber;
+import 'package:heli/data.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/source.dart';
+import 'package:heli/pages/now_playing.dart';
+import 'package:heli/state.dart';
+import 'package:heli/theme.dart';
+import 'package:heli/ui.dart' show Cover, Ico, Scrubber;
 
 import 'pages_smoke_test.dart' show appFor, prepareEnv;
 

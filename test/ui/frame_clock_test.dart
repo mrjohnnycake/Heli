@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/shell.dart' show miniProgressKey;
-import 'package:yesplaymusic/ui/frame_clock.dart';
+import 'package:heli/shell.dart' show miniProgressKey;
+import 'package:heli/ui/frame_clock.dart';
 
 void main() {
   group('FrameClock', () {

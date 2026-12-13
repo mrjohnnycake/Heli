@@ -2,8 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/l10n/l10n.dart';
-import 'package:yesplaymusic/ui/menu.dart';
+import 'package:heli/l10n/l10n.dart';
+import 'package:heli/ui/menu.dart';
 
 void main() {
   testWidgets('long artist submenu stays within viewport and scrolls', (

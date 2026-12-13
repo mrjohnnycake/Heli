@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yesplaymusic/data.dart';
-import 'package:yesplaymusic/music/eq.dart';
-import 'package:yesplaymusic/music/models.dart' as m;
-import 'package:yesplaymusic/music/replay_gain.dart';
-import 'package:yesplaymusic/state.dart';
+import 'package:heli/data.dart';
+import 'package:heli/music/eq.dart';
+import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/replay_gain.dart';
+import 'package:heli/state.dart';
 
 /// A track with no matching source: _sync fails to get a URL and never creates an engine.
 Track _t(String id) => Track.of(
