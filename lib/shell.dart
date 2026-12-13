@@ -1021,10 +1021,12 @@ class _MiniPlayerState extends State<MiniPlayer> {
             // Align to the bottom: the expanded volume bar (160) is shorter than this area, so centering would lift the whole player bar.
             child: LayoutBuilder(
               builder: (context, box) {
+                final book = app.isBook;
                 final fit = miniPlayerFit(
                   box.maxWidth,
                   collapse: widget.collapse,
                   queue: app.canQueue,
+                  book: book,
                 );
                 return Align(
                   alignment: Alignment.bottomCenter,
@@ -1046,6 +1048,12 @@ class _MiniPlayerState extends State<MiniPlayer> {
                           RepaintBoundary(
                             child: _LyricSeg(onDark: onDark, width: fit.lyric),
                           ),
+                          const SizedBox(width: 6),
+                        ],
+                        // A book shows its time left instead of shuffle,
+                        // repeat and the queue
+                        if (book) ...[
+                          _BookLeftSeg(onDark: onDark),
                           const SizedBox(width: 6),
                         ],
                         if (fit.toggles) ...[
@@ -1092,7 +1100,8 @@ class _MiniPlayerState extends State<MiniPlayer> {
                           forceDark: onDark,
                         ),
                         // Hidden for sources without a queue (live radio)
-                        if (app.canQueue) ...[
+                        // and for books
+                        if (app.canQueue && !book) ...[
                           const SizedBox(width: 6),
                           _IconSeg(
                             icon: 'queue',
@@ -1120,14 +1129,30 @@ class _MiniPlayerState extends State<MiniPlayer> {
 /// first shrinks the lyric section to [_LyricSeg.min], then drops it, then
 /// drops shuffle and repeat; now playing, the controls, volume and queue stay.
 /// Without a queue ([queue] false, e.g. live radio) there's no queue button,
-/// shuffle, repeat, previous or next at all.
+/// shuffle, repeat, previous or next at all. A [book] has previous/next (its
+/// chapters) and its time left ([_BookLeftSeg.width]) in place of shuffle,
+/// repeat and the queue button.
 @visibleForTesting
 ({double lyric, bool toggles}) miniPlayerFit(
   double width, {
   bool collapse = false,
   bool queue = true,
+  bool book = false,
 }) {
   const gap = 6.0, seg = 52.0, margin = 16.0;
+  if (book) {
+    final core =
+        264 +
+        gap +
+        156 +
+        gap +
+        _BookLeftSeg.width +
+        gap +
+        seg +
+        (collapse ? seg + gap : 0);
+    final lyric = math.min(_LyricSeg.full, width - 2 * margin - core - gap);
+    return (lyric: lyric >= _LyricSeg.min ? lyric : 0, toggles: false);
+  }
   // Now playing (264), controls (156, or play/pause alone without a queue),
   // volume and queue, plus the gaps between them
   final core =
@@ -1143,6 +1168,39 @@ class _MiniPlayerState extends State<MiniPlayer> {
   final lyric = math.min(_LyricSeg.full, room - gap);
   if (lyric >= _LyricSeg.min) return (lyric: lyric, toggles: queue);
   return (lyric: 0, toggles: queue && room >= 0);
+}
+
+/// Time left in the book at its speed, in the player bar. Not clickable.
+class _BookLeftSeg extends StatelessWidget {
+  const _BookLeftSeg({this.onDark = false});
+  final bool onDark;
+  static const width = 140.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final pal = onDark ? Palette.darkPalette : P;
+    return _Seg(
+      width: width,
+      onDark: onDark,
+      child: ValueListenableBuilder<double>(
+        valueListenable: app.pos,
+        builder: (context, _, _) => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Center(
+            child: tx(
+              bookLeftLabel(context, app.bookLeft),
+              13,
+              w: w700,
+              c: pal.ink,
+              tnum: true,
+              key: const ValueKey('mini-book-left'),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _IconSeg extends StatelessWidget {

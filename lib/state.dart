@@ -5870,3 +5870,12 @@ String barEndLabel(AppState app, double duration) => switch (app.chapterLeft) {
   final left? => '-${fmtTime(left)}',
   null => fmtTime(duration),
 };
+
+/// 18720 s → "5h 12m left" (rounded up to the minute).
+String bookLeftLabel(BuildContext context, double seconds) {
+  final mins = (seconds / 60).ceil();
+  final l = context.l10n;
+  return mins >= 60
+      ? l.npBookLeft(mins ~/ 60, mins % 60)
+      : l.npBookLeftMinutes(mins);
+}

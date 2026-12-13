@@ -178,6 +178,12 @@ void main() {
         lyric: 230.0,
         toggles: false,
       ));
+      // A book: its time left in place of shuffle, repeat and the queue
+      expect(miniPlayerFit(1000 - 72, book: true), (
+        lyric: 260.0,
+        toggles: false,
+      ));
+      expect(miniPlayerFit(860 - 72, book: true), (lyric: 0.0, toggles: false));
     },
   );
 

@@ -36,6 +36,11 @@ void main() {
       ),
     ]);
     await t.pumpWidget(appFor(app));
+    await t.pump(const Duration(milliseconds: 300));
+    // The player bar on the main pages: time left, no shuffle/repeat/queue
+    expect(find.text('剩余 1 小时 0 分'), findsWidgets);
+    expect(find.byKey(const ValueKey('mini-book-left')), findsOneWidget);
+    expect(find.byKey(const ValueKey('mini-seg')), findsNothing);
     app.openNowPlaying(NpTab.lyrics);
     for (var i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
@@ -43,7 +48,7 @@ void main() {
 
     expect(find.text('Opening'), findsWidgets);
     expect(find.byKey(const ValueKey('np-chapter-2')), findsOneWidget);
-    expect(find.text('剩余 1 小时 0 分'), findsOneWidget);
+    expect(find.text('剩余 1 小时 0 分'), findsWidgets);
     expect(find.byKey(const ValueKey('np-shuffle')), findsNothing);
     expect(find.byKey(const ValueKey('np-seg-shuffle')), findsNothing);
 
