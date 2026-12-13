@@ -1810,7 +1810,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return 'Wymaga YesPlayMusic $required lub nowszej (obecna: $current)';
+    return 'Wymaga Heli $required lub nowszej (obecna: $current)';
   }
 
   @override
@@ -1910,7 +1910,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name wymaga YesPlayMusic $version lub nowszej';
+    return '$name wymaga Heli $version lub nowszej';
   }
 
   @override

@@ -3,7 +3,7 @@
   "name": "Audiobookshelf",
   "version": "0.1.0",
   "description": "Audiobooks from your Audiobookshelf server, with chapters, playback speed and listening progress kept in sync. Ebooks and podcasts are left out.",
-  "author": "YesPlayMusic",
+  "author": "Heli",
   "icon": "icon.png",
   "minAppVersion": "3.1.1",
   "main": "index.js",

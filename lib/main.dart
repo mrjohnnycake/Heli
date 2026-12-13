@@ -18,6 +18,7 @@ import 'media_session.dart';
 import 'net/proxy.dart';
 import 'shell.dart';
 import 'shortcuts.dart';
+import 'rename_migration.dart';
 import 'state.dart';
 import 'track_notification.dart';
 import 'updater.dart';
@@ -26,12 +27,17 @@ import 'theme.dart';
 
 Future<void> main() async {
   AppBinding.init();
+  // Heli was YesPlayMusic: bring its data and cache along (first launch only)
+  migrateFromYesPlayMusic(
+    supportDir: AppState.supportDir(),
+    caches: [AppState.resolvedCacheRoot(), AppState.systemCacheDir()],
+  );
   // Open the log first so errors during later initialization are recorded too
   AppLog.init(p.join(AppState.supportDir(), 'logs'));
   AppLog.captureErrors();
   AppLog.write(
     'I',
-    'YesPlayMusic $appVersion starting (${Platform.operatingSystem} '
+    'Heli $appVersion starting (${Platform.operatingSystem} '
         '${Platform.operatingSystemVersion}）',
   );
   // Network covers etc. also use the system proxy (HttpClient doesn't read macOS proxy settings itself).
@@ -51,7 +57,7 @@ Future<void> main() async {
         .where((a) => a.startsWith('assets/covers/') && a.endsWith('.jpg'))
         .map((a) => a.substring('assets/covers/'.length, a.length - 4)),
   );
-  runApp(const YesPlayMusic());
+  runApp(const Heli());
 }
 
 class _AppHttpOverrides extends HttpOverrides {
@@ -62,20 +68,20 @@ class _AppHttpOverrides extends HttpOverrides {
   // User-Agent in the headers only appends to the default value, so replace the client's userAgent instead.
   @override
   HttpClient createHttpClient(SecurityContext? context) {
-    final c = super.createHttpClient(context)..userAgent = 'YesPlayMusic';
+    final c = super.createHttpClient(context)..userAgent = 'Heli';
     if (proxy != null) c.findProxy = proxy!.findProxy;
     return c;
   }
 }
 
-class YesPlayMusic extends StatefulWidget {
-  const YesPlayMusic({super.key});
+class Heli extends StatefulWidget {
+  const Heli({super.key});
 
   @override
-  State<YesPlayMusic> createState() => _YesPlayMusicState();
+  State<Heli> createState() => _HeliState();
 }
 
-class _YesPlayMusicState extends State<YesPlayMusic> {
+class _HeliState extends State<Heli> {
   final state = AppState();
   late int _swatch = state.swatch;
   late String _lang = state.lang;
@@ -147,7 +153,7 @@ class _YesPlayMusicState extends State<YesPlayMusic> {
   @override
   Widget build(BuildContext context) {
     return WidgetsApp(
-      title: 'YesPlayMusic',
+      title: 'Heli',
       color: const Color(0xFF0B0B0D),
       debugShowCheckedModeBanner: false,
       locale: state.locale,

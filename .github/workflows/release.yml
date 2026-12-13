@@ -300,13 +300,13 @@ jobs:
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev liblzma-dev libmpv-dev binutils
       - run: flutter build linux --release --build-name "$VERSION" --build-number "$BUILD"
       - name: Check unwinder order
-        run: scripts/check-linux-unwind.sh "build/linux/${{ matrix.arch }}/release/bundle/yesplaymusic"
+        run: scripts/check-linux-unwind.sh "build/linux/${{ matrix.arch }}/release/bundle/heli"
       - name: Package
         run: |
           mkdir -p dist
-          DIR="YesPlayMusic-$VERSION-linux-${{ matrix.arch }}"
+          DIR="Heli-$VERSION-linux-${{ matrix.arch }}"
           cp -r "build/linux/${{ matrix.arch }}/release/bundle" "$DIR"
-          cp linux/packaging/yesplaymusic.desktop linux/packaging/yesplaymusic.png "$DIR/"
+          cp linux/packaging/heli.desktop linux/packaging/heli.png "$DIR/"
           tar -czf "dist/$DIR.tar.gz" "$DIR"
 
       - uses: actions/upload-artifact@v7

@@ -32,8 +32,8 @@ class TrackNotificationService {
 
   final AppState app;
 
-  static const _defaultChannel = MethodChannel('yesplaymusic/notifications');
-  static const notificationId = 'yesplaymusic.track_change';
+  static const _defaultChannel = MethodChannel('heli/notifications');
+  static const notificationId = 'heli.track_change';
 
   final MethodChannel _channel;
   final Duration debounce;

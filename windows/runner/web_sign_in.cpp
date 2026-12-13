@@ -727,7 +727,7 @@ WebSignInHost::WebSignInHost(flutter::BinaryMessenger* messenger,
                              HWND parent_window)
     : parent_window_(parent_window) {
   channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-      messenger, "yesplaymusic/websignin",
+      messenger, "heli/websignin",
       &flutter::StandardMethodCodec::GetInstance());
   channel_->SetMethodCallHandler(
       [this](const flutter::MethodCall<flutter::EncodableValue>& call,

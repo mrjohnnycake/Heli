@@ -15,7 +15,7 @@ constexpr char kPlayerInterface[] = "org.mpris.MediaPlayer2.Player";
 constexpr char kPropertiesInterface[] = "org.freedesktop.DBus.Properties";
 constexpr char kBusInterface[] = "org.freedesktop.DBus";
 constexpr char kBusPath[] = "/org/freedesktop/DBus";
-constexpr char kBaseBusName[] = "org.mpris.MediaPlayer2.YesPlayMusic";
+constexpr char kBaseBusName[] = "org.mpris.MediaPlayer2.Heli";
 constexpr guint32 kRequestNameDoNotQueue = 4;
 constexpr guint32 kRequestNamePrimaryOwner = 1;
 constexpr guint32 kRequestNameAlreadyOwner = 4;
@@ -142,7 +142,7 @@ MprisMediaSession::MprisMediaSession(FlBinaryMessenger* messenger,
                                      GApplication* application)
     : application_(application) {
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
-  channel_ = fl_method_channel_new(messenger, "yesplaymusic/media",
+  channel_ = fl_method_channel_new(messenger, "heli/media",
                                    FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(
       channel_, ChannelMethodCall, this, nullptr);
@@ -478,10 +478,10 @@ GVariant* MprisMediaSession::RootGetProperty(
     return g_variant_new_boolean(FALSE);
   }
   if (g_strcmp0(property_name, "Identity") == 0) {
-    return g_variant_new_string("YesPlayMusic");
+    return g_variant_new_string("Heli");
   }
   if (g_strcmp0(property_name, "DesktopEntry") == 0) {
-    return g_variant_new_string("yesplaymusic");
+    return g_variant_new_string("heli");
   }
   if (g_strcmp0(property_name, "SupportedUriSchemes") == 0 ||
       g_strcmp0(property_name, "SupportedMimeTypes") == 0) {

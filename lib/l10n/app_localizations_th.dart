@@ -1778,7 +1778,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return 'ต้องใช้ YesPlayMusic $required ขึ้นไป (ปัจจุบัน: $current)';
+    return 'ต้องใช้ Heli $required ขึ้นไป (ปัจจุบัน: $current)';
   }
 
   @override
@@ -1877,7 +1877,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name ต้องใช้ YesPlayMusic $version ขึ้นไป';
+    return '$name ต้องใช้ Heli $version ขึ้นไป';
   }
 
   @override

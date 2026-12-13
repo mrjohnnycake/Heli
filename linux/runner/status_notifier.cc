@@ -428,10 +428,10 @@ GVariant* StatusNotifier::ItemGetProperty(
     return g_variant_new_string("ApplicationStatus");
   }
   if (g_strcmp0(property_name, "Id") == 0) {
-    return g_variant_new_string("YesPlayMusic");
+    return g_variant_new_string("Heli");
   }
   if (g_strcmp0(property_name, "Title") == 0) {
-    return g_variant_new_string("YesPlayMusic");
+    return g_variant_new_string("Heli");
   }
   if (g_strcmp0(property_name, "Status") == 0) {
     return g_variant_new_string("Active");
@@ -440,14 +440,14 @@ GVariant* StatusNotifier::ItemGetProperty(
     return g_variant_new_int32(0);
   }
   if (g_strcmp0(property_name, "IconName") == 0) {
-    return g_variant_new_string("yesplaymusic");
+    return g_variant_new_string("heli");
   }
   if (g_strcmp0(property_name, "IconPixmap") == 0) {
     return self->icon_pixmap_ != nullptr ? g_variant_ref(self->icon_pixmap_)
                                          : EmptyPixmapArray();
   }
   if (g_strcmp0(property_name, "ToolTip") == 0) {
-    std::string text = "YesPlayMusic";
+    std::string text = "Heli";
     if (self->playback_active_ && !self->playback_title_.empty()) {
       text = self->playback_title_;
       if (!self->playback_artist_.empty()) {
@@ -457,7 +457,7 @@ GVariant* StatusNotifier::ItemGetProperty(
     GVariant* pixmap = self->icon_pixmap_ != nullptr
                            ? g_variant_ref(self->icon_pixmap_)
                            : EmptyPixmapArray();
-    return g_variant_new("(s@a(iiay)ss)", "yesplaymusic", pixmap,
+    return g_variant_new("(s@a(iiay)ss)", "heli", pixmap,
                          text.c_str(), "");
   }
   if (g_strcmp0(property_name, "Menu") == 0) {
@@ -712,14 +712,14 @@ void StatusNotifier::EmitNewToolTip() {
 // ── Icon pixmap ──
 
 void StatusNotifier::LoadIcon() {
-  // Same resolution as the window icon: the bundled data/yesplaymusic.png
+  // Same resolution as the window icon: the bundled data/heli.png
   // next to the executable. IconName remains as the themed fallback either
   // way; the pixmap matters for hosts that don't resolve icon names.
   g_autofree gchar* exe = g_file_read_link("/proc/self/exe", nullptr);
   g_autofree gchar* dir = exe != nullptr ? g_path_get_dirname(exe) : nullptr;
   if (dir == nullptr) return;
   g_autofree gchar* path =
-      g_build_filename(dir, "data", "yesplaymusic.png", nullptr);
+      g_build_filename(dir, "data", "heli.png", nullptr);
   g_autoptr(GdkPixbuf) loaded = gdk_pixbuf_new_from_file(path, nullptr);
   if (loaded == nullptr) return;
   GdkPixbuf* source = loaded;

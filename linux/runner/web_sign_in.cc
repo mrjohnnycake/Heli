@@ -22,7 +22,7 @@ using ypm_web_sign_in::kProtocolMagic;
 
 namespace {
 
-constexpr char kHelperName[] = "yesplaymusic-web-sign-in";
+constexpr char kHelperName[] = "heli-web-sign-in";
 constexpr size_t kMaxBufferedOutput =
     ypm_web_sign_in::kMaxNoiseBytes + ypm_web_sign_in::kMaxFrameBytes + 4096;
 
@@ -287,7 +287,7 @@ class WebSignInController::Request {
 
 WebSignInController::WebSignInController(FlBinaryMessenger* messenger) {
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
-  channel_ = fl_method_channel_new(messenger, "yesplaymusic/websignin",
+  channel_ = fl_method_channel_new(messenger, "heli/websignin",
                                    FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(channel_, MethodCall, this,
                                             nullptr);

@@ -35,7 +35,7 @@ std::wstring ReadString(const flutter::EncodableMap& args, const char* key) {
 
 WindowsNotifications::WindowsNotifications(flutter::BinaryMessenger* messenger)
     : channel_(std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          messenger, "yesplaymusic/notifications",
+          messenger, "heli/notifications",
           &flutter::StandardMethodCodec::GetInstance())) {
   channel_->SetMethodCallHandler(
       [this](const flutter::MethodCall<flutter::EncodableValue>& call,

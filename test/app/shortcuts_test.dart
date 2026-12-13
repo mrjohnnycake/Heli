@@ -204,7 +204,7 @@ void main() {
     test(
       'GlobalShortcutService syncs registrations and handles native triggers',
       () async {
-        const channel = MethodChannel('yesplaymusic/hotkeys_test');
+        const channel = MethodChannel('heli/hotkeys_test');
         final calls = <MethodCall>[];
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(channel, (call) async {

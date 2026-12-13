@@ -1754,7 +1754,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return '需要 YesPlayMusic $required 或更新的版本，当前是 $current';
+    return '需要 Heli $required 或更新的版本，当前是 $current';
   }
 
   @override
@@ -1851,7 +1851,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name 需要 YesPlayMusic $version 或更新的版本';
+    return '$name 需要 Heli $version 或更新的版本';
   }
 
   @override
@@ -3956,7 +3956,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return '需要 YesPlayMusic $required 或更新的版本，目前為 $current';
+    return '需要 Heli $required 或更新的版本，目前為 $current';
   }
 
   @override
@@ -4053,7 +4053,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name 需要 YesPlayMusic $version 或更新的版本';
+    return '$name 需要 Heli $version 或更新的版本';
   }
 
   @override

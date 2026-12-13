@@ -44,7 +44,7 @@ function plexHeaders() {
     Accept: "application/json",
     "X-Plex-Token": token(),
     "X-Plex-Client-Identifier": clientId(),
-    "X-Plex-Product": "YesPlayMusic",
+    "X-Plex-Product": "Heli",
     "X-Plex-Version": "0.1.0",
     "X-Plex-Platform": "Desktop",
     // 首页区块的标题由服务器按这个语言给（「更多 Billie Eilish 的作品」）

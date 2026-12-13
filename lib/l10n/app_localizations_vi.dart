@@ -1790,7 +1790,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return 'Yêu cầu YesPlayMusic $required trở lên (hiện tại: $current)';
+    return 'Yêu cầu Heli $required trở lên (hiện tại: $current)';
   }
 
   @override
@@ -1890,7 +1890,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name yêu cầu YesPlayMusic $version trở lên';
+    return '$name yêu cầu Heli $version trở lên';
   }
 
   @override

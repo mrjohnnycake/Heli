@@ -126,7 +126,7 @@ void main() {
     app.setLoopMode(LoopMode.all);
 
     outgoing = [];
-    channel = const MethodChannel('yesplaymusic/media_test');
+    channel = const MethodChannel('heli/media_test');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
           outgoing.add(call);

@@ -76,7 +76,7 @@ class MainFlutterWindow: NSWindow {
       name: NSWindow.didExitFullScreenNotification, object: self)
 
     let channel = FlutterMethodChannel(
-      name: "yesplaymusic/window", binaryMessenger: flutterViewController.engine.binaryMessenger)
+      name: "heli/window", binaryMessenger: flutterViewController.engine.binaryMessenger)
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self = self else { return result(nil) }
       switch call.method {
@@ -100,25 +100,25 @@ class MainFlutterWindow: NSWindow {
     // 系统的「正在播放」和媒体键：见 MediaSession。
     MediaSession.shared.attach(
       FlutterMethodChannel(
-        name: "yesplaymusic/media", binaryMessenger: flutterViewController.engine.binaryMessenger))
+        name: "heli/media", binaryMessenger: flutterViewController.engine.binaryMessenger))
     DynamicIsland.shared.mainWindow = self
 
     // 全局快捷键：见 GlobalHotkeys。
     GlobalHotkeys.shared.mainWindow = self
     GlobalHotkeys.shared.attach(
       FlutterMethodChannel(
-        name: "yesplaymusic/hotkeys", binaryMessenger: flutterViewController.engine.binaryMessenger))
+        name: "heli/hotkeys", binaryMessenger: flutterViewController.engine.binaryMessenger))
 
     // Track change system notifications: see TrackNotifications.
     TrackNotifications.shared.mainWindow = self
     TrackNotifications.shared.attach(
       FlutterMethodChannel(
-        name: "yesplaymusic/notifications",
+        name: "heli/notifications",
         binaryMessenger: flutterViewController.engine.binaryMessenger))
 
     // 插件的网页登录（host.webSignIn）：见 WebSignIn。
     let signIn = FlutterMethodChannel(
-      name: "yesplaymusic/websignin", binaryMessenger: flutterViewController.engine.binaryMessenger)
+      name: "heli/websignin", binaryMessenger: flutterViewController.engine.binaryMessenger)
     signIn.setMethodCallHandler { [weak self] call, result in
       guard call.method == "open", let a = call.arguments as? [String: Any],
         let url = URL(string: a["url"] as? String ?? ""),

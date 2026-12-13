@@ -5,9 +5,9 @@
 
 #include <memory>
 
-// Owns the yesplaymusic/websignin channel and the single active helper
+// Owns the heli/websignin channel and the single active helper
 // process. The helper is separate so the main executable has no WebKitGTK
-// linkage; systems without WebKitGTK can still run YesPlayMusic.
+// linkage; systems without WebKitGTK can still run Heli.
 class WebSignInController {
  public:
   explicit WebSignInController(FlBinaryMessenger* messenger);

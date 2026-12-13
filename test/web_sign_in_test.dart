@@ -5,7 +5,7 @@ import 'package:heli/web_sign_in.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('yesplaymusic/websignin');
+  const channel = MethodChannel('heli/websignin');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 

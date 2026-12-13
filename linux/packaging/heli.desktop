@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Heli
+Comment=Music, internet radio and audiobooks
+Exec=heli %U
+Icon=heli
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+StartupWMClass=io.github.mrjohnnycake.heli

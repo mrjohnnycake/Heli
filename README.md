@@ -1,39 +1,26 @@
 <div align="center">
 
-# YesPlayMusic
+<img src="linux/packaging/heli.png" width="96" alt="" />
 
-**All your music, in one refined player.**
+# Heli
 
-An open-source desktop music player for macOS, Windows, and Linux — with plugin support.
+**Music, internet radio and audiobooks in one player.**
 
-[![Release](https://img.shields.io/github/v/release/qier222/YesPlayMusic?style=flat-square&color=D6B0FA)](https://github.com/qier222/YesPlayMusic/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/qier222/YesPlayMusic/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qier222/YesPlayMusic/actions/workflows/ci.yml)
+*Heli* is Estonian for "sound".
+
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3C0?style=flat-square)](./LICENSE)
-
-English | [简体中文](README.zh-CN.md) | [繁體中文](docs/i18n/README.zh-Hant.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Español](docs/i18n/README.es.md) | [Русский](docs/i18n/README.ru.md) | [Português](docs/i18n/README.pt.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Italiano](docs/i18n/README.it.md) | [Türkçe](docs/i18n/README.tr.md) | [Tiếng Việt](docs/i18n/README.vi.md) | [ไทย](docs/i18n/README.th.md) | [Polski](docs/i18n/README.pl.md) | [Nederlands](docs/i18n/README.nl.md)
-
-[Download](#download) · [Features](#features) · [Screenshots](#screenshots) · [Installing plugins](#installing-plugins) · [Writing plugins](#writing-plugins) · [AI assistants (MCP)](#ai-assistants-mcp) · [Building from source](#building-from-source)
 
 </div>
 
 ## What is this
 
-YesPlayMusic is an open-source, cross-platform desktop music player for macOS, Windows, and Linux. Designed with a clean, carefully crafted interface, it brings your local library and plugin-powered sources together in one place — without the clutter. Whether you're playing personal collections or extending your setup with plugins, YesPlayMusic keeps the focus on your music.
+Heli is a personal desktop media player for Linux, based on [YesPlayMusic](https://github.com/qier222/YesPlayMusic) by qier222 and built with Flutter. It keeps YesPlayMusic's interface and plugin system, and builds in three sources that can each be turned off in Settings → Plugins:
 
-Rewritten from scratch in Flutter (the old Electron version is on the [`1.x` branch](https://github.com/qier222/YesPlayMusic/tree/1.x)), it **ships with no online music service**: it plays local music out of the box, and online catalogs, playlists, lyrics, comments and so on all come from plugins. Plugins run in a sandbox built into the app; their manifests declare which websites, local app channels and programs they can access.
+- **Plex**: music from your Plex Media Server.
+- **Internet Radio**: live stations from the [Radio Browser](https://www.radio-browser.info) directory, with favorites, genre cleanup and per-station edits (your own artwork and genres). See [builtin/radio](builtin/radio/README.md).
+- **Audiobookshelf**: audiobooks from your own [Audiobookshelf](https://www.audiobookshelf.org) server. A book plays as one item with chapters, remembers its playback speed, and syncs progress both ways. See [builtin/audiobookshelf](builtin/audiobookshelf/README.md).
 
-## Download
-
-Download the package for your system from [Releases](https://github.com/qier222/YesPlayMusic/releases/latest):
-
-| System            | File                                          | Notes                                                                                      |
-| ----------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| macOS 12+ (Apple Silicon) | `YesPlayMusic-<version>-macos.dmg` | M-series chips |
-| macOS 12+ (Intel) | `YesPlayMusic-<version>-macos-x64.dmg` | Separate Intel build |
-| Windows 10/11 x64 | `-windows-x64-setup.exe` or `-portable.zip`   | The installer is not code-signed; if SmartScreen warns, click "More info → Run anyway"     |
-| Linux x64 / arm64 | `-linux-x64.tar.gz` or `-linux-arm64.tar.gz`  | Requires libmpv: `sudo apt install libmpv2` (`libmpv1` on older distributions). Plugin `host.webSignIn` also needs `libwebkit2gtk-4.1-0`; the app runs without it, but web sign-in is unavailable. |
-
-The official macOS and Windows builds use Sparkle and WinSparkle for updates. On Linux and in source builds without these updaters, new versions are shown in Settings → About.
+Local music plays out of the box. The sections below describe the features Heli inherits from YesPlayMusic.
 
 ## Features
 
@@ -46,34 +33,6 @@ The official macOS and Windows builds use Sparkle and WinSparkle for updates. On
 - **Multiple music sources**: local music and plugins that provide search or a library are separate music sources; click or right-click the avatar in the bottom-left corner to switch. Home, Explore, Search, albums, artists and playlists all come from the current source.
 - **System integration**: media controls and Now Playing in the macOS Control Center, lock screen and Dynamic Island mini player, Windows system media controls with taskbar thumbnail buttons and a tray icon, and Linux MPRIS; follows the system proxy.
 - **Keyboard control**: common actions have shortcuts, which won't fire while you're typing.
-
-### Screenshots
-
-<table>
-  <tr>
-    <td colspan="2" align="center"><img src="docs/screenshots/en/library_bcb62.webp" alt="Library" width="100%" /><br /><sub>Library: albums on a record shelf, with a release-date timeline below</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/en/coverflow_1d44c.webp" alt="Coverflow" width="100%" /><br /><sub>3D Coverflow</sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/en/album_e416f.webp" alt="Album" width="100%" /><br /><sub>Album: background follows the cover's dominant color</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/en/now-playing_5f60c.webp" alt="Now Playing" width="100%" /><br /><sub>Now Playing: lyrics and translations</sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/en/comments_d4007.webp" alt="Comments" width="100%" /><br /><sub>Now Playing: song comments</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/en/home_1ae93.webp" alt="Home" width="100%" /><br /><sub>Home: provided by the current music source</sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/en/search_85da5.webp" alt="Search" width="100%" /><br /><sub>Search</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/en/playlist_9b24c.webp" alt="Playlist" width="100%" /><br /><sub>Playlist</sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/en/artist_b34af.webp" alt="Artist" width="100%" /><br /><sub>Artist</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/en/settings-general_93a1e.webp" alt="Settings" width="100%" /><br /><sub>Settings: 6 accent colors</sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/en/settings-plugins_db41c.webp" alt="Plugins" width="100%" /><br /><sub>Settings: plugins</sub></td>
-  </tr>
-</table>
 
 ## Installing plugins
 
@@ -105,7 +64,7 @@ The official macOS and Windows builds use Sparkle and WinSparkle for updates. On
 
 A plugin is a `plugin.json` plus a JavaScript module; the app shows whatever features the exported functions provide.
 
-Plugins lay out their own Home and Explore pages: the app has several built-in components (special-mode cards, horizontal card shelves, paged song grids, charts, card grids) that plugins can combine freely. If you need a different kind of component, please [open an issue](https://github.com/qier222/YesPlayMusic/issues/new/choose).
+Plugins lay out their own Home and Explore pages: the app has several built-in components (special-mode cards, horizontal card shelves, paged song grids, charts, card grids) that plugins can combine freely. 
 
 See the [plugin development guide](docs/plugins.md) for the full API.
 
@@ -116,7 +75,7 @@ The app has a built-in MCP server that lets AI agents such as Claude and Cursor 
 ```json
 {
   "mcpServers": {
-    "yesplaymusic": { "url": "http://127.0.0.1:18888/mcp" }
+    "heli": { "url": "http://127.0.0.1:18888/mcp" }
   }
 }
 ```
@@ -128,10 +87,10 @@ Clients that only support stdio can use the `bin/ypm_mcp_bridge.dart` bridge in 
 Requires Flutter 3.50.1 or later (Dart 3.14, which uses Build Hooks to compile the bundled QuickJS).
 
 ```sh
-git clone https://github.com/qier222/YesPlayMusic.git
-cd YesPlayMusic
+git clone https://github.com/mrjohnnycake/YesPlayMusic.git heli
+cd heli
 flutter pub get
-flutter run -d macos      # or windows / linux
+flutter run -d linux
 flutter test
 ```
 
@@ -143,11 +102,6 @@ Additional requirements per platform:
 
 On Linux arm64, install Flutter from its Git tag as [CI does](.github/workflows/ci.yml).
 
-## Feedback
-
-- Report problems and suggestions in [Issues](https://github.com/qier222/YesPlayMusic/issues/new/choose).
-- Report security issues privately; see [SECURITY.md](SECURITY.md).
-
 ## License
 
-[GPL-3.0](LICENSE). Third-party components and their licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); see [CHANGELOG.md](CHANGELOG.md) for version history (in Chinese).
+[GPL-3.0](LICENSE), like YesPlayMusic, which Heli is based on. Third-party components and their licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); see [CHANGELOG.md](CHANGELOG.md) for version history (in Chinese).

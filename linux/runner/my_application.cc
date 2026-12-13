@@ -27,13 +27,13 @@ static constexpr int kLinuxMinWidth = 720;
 struct _MyApplication {
   GtkApplication parent_instance;
   char** dart_entrypoint_arguments;
-  // "yesplaymusic/window": settings the window needs from Dart.
+  // "heli/window": settings the window needs from Dart.
   FlMethodChannel* window_channel;
-  // "yesplaymusic/hotkeys": global hotkey channel (graceful no-op on Linux).
+  // "heli/hotkeys": global hotkey channel (graceful no-op on Linux).
   FlMethodChannel* hotkey_channel;
-  // "yesplaymusic/notifications": freedesktop D-Bus desktop notifications.
+  // "heli/notifications": freedesktop D-Bus desktop notifications.
   FlMethodChannel* notification_channel;
-  // "yesplaymusic/websignin": isolated browser sign-in helper process.
+  // "heli/websignin": isolated browser sign-in helper process.
   WebSignInController* web_sign_in;
   // MPRIS media-session object at /org/mpris/MediaPlayer2.
   MprisMediaSession* media_session;
@@ -342,7 +342,7 @@ static void notification_method_cb(FlMethodChannel* channel, FlMethodCall* call,
   if (title[0] != '\0') {
     const gchar* body = lookup_string(args, "body");
     const gchar* artwork = lookup_string(args, "artworkPath");
-    const gchar* icon = artwork[0] != '\0' ? artwork : "yesplaymusic";
+    const gchar* icon = artwork[0] != '\0' ? artwork : "heli";
     if (self->session_bus == nullptr) {
       self->session_bus = g_bus_get_sync(G_BUS_TYPE_SESSION, nullptr, nullptr);
     }
@@ -361,7 +361,7 @@ static void notification_method_cb(FlMethodChannel* channel, FlMethodCall* call,
           self->session_bus, "org.freedesktop.Notifications",
           "/org/freedesktop/Notifications", "org.freedesktop.Notifications",
           "Notify",
-          g_variant_new("(susss@as@a{sv}i)", "YesPlayMusic",
+          g_variant_new("(susss@as@a{sv}i)", "Heli",
                         self->notification_id, icon, title, body,
                         g_variant_builder_end(&actions),
                         g_variant_builder_end(&hints), -1),
@@ -465,14 +465,14 @@ static void my_application_activate(GApplication* application) {
   // gtk_header_bar_set_show_close_button(header_bar, TRUE);
   // gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
 
-  gtk_window_set_title(window, "YesPlayMusic");
-  // 打包时图标装在 <可执行文件目录>/data/yesplaymusic.png；装进系统的话用主题图标
+  gtk_window_set_title(window, "Heli");
+  // 打包时图标装在 <可执行文件目录>/data/heli.png；装进系统的话用主题图标
   g_autofree gchar* exe = g_file_read_link("/proc/self/exe", nullptr);
   g_autofree gchar* dir = exe ? g_path_get_dirname(exe) : nullptr;
   g_autofree gchar* icon =
-      dir ? g_build_filename(dir, "data", "yesplaymusic.png", nullptr) : nullptr;
+      dir ? g_build_filename(dir, "data", "heli.png", nullptr) : nullptr;
   if (icon == nullptr || !gtk_window_set_icon_from_file(window, icon, nullptr)) {
-    gtk_window_set_icon_name(window, "yesplaymusic");
+    gtk_window_set_icon_name(window, "heli");
   }
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
@@ -502,19 +502,19 @@ static void my_application_activate(GApplication* application) {
   g_clear_object(&self->window_channel);
   self->window_channel = fl_method_channel_new(
       fl_engine_get_binary_messenger(fl_view_get_engine(view)),
-      "yesplaymusic/window", FL_METHOD_CODEC(codec));
+      "heli/window", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(self->window_channel,
                                             window_method_cb, self, nullptr);
   g_clear_object(&self->hotkey_channel);
   self->hotkey_channel = fl_method_channel_new(
       fl_engine_get_binary_messenger(fl_view_get_engine(view)),
-      "yesplaymusic/hotkeys", FL_METHOD_CODEC(codec));
+      "heli/hotkeys", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(self->hotkey_channel,
                                             hotkey_method_cb, self, nullptr);
   g_clear_object(&self->notification_channel);
   self->notification_channel = fl_method_channel_new(
       fl_engine_get_binary_messenger(fl_view_get_engine(view)),
-      "yesplaymusic/notifications", FL_METHOD_CODEC(codec));
+      "heli/notifications", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(
       self->notification_channel, notification_method_cb, self, nullptr);
   if (self->web_sign_in == nullptr) {

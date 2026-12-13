@@ -1,5 +1,5 @@
 // Standalone WebKitGTK sign-in helper. Keeping WebKitGTK linkage here rather
-// than in the main executable lets YesPlayMusic run on systems where the
+// than in the main executable lets Heli run on systems where the
 // optional sign-in runtime is not installed.
 
 #include <gtk/gtk.h>

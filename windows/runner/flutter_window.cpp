@@ -190,7 +190,7 @@ bool FlutterWindow::OnCreate() {
 
   window_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          flutter_controller_->engine()->messenger(), "yesplaymusic/window",
+          flutter_controller_->engine()->messenger(), "heli/window",
           &flutter::StandardMethodCodec::GetInstance());
   window_channel_->SetMethodCallHandler(
       [this](const flutter::MethodCall<flutter::EncodableValue>& call,
@@ -250,7 +250,7 @@ bool FlutterWindow::OnCreate() {
 
   hotkey_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          flutter_controller_->engine()->messenger(), "yesplaymusic/hotkeys",
+          flutter_controller_->engine()->messenger(), "heli/hotkeys",
           &flutter::StandardMethodCodec::GetInstance());
   hotkey_channel_->SetMethodCallHandler(
       [this](const flutter::MethodCall<flutter::EncodableValue>& call,

@@ -6,7 +6,7 @@
 // libraries of books are used (no podcasts), and books without audio
 // (ebooks) are left out everywhere.
 
-const CLIENT = "YesPlayMusic";
+const CLIENT = "Heli";
 const VERSION = "0.1.0";
 const PAGE = 500;
 const CACHE_MS = 5 * 60 * 1000;

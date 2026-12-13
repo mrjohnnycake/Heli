@@ -6,7 +6,7 @@
 // so nothing touches libmpv, the sound card, the network or any account.
 //
 // Deliberately NOT started: global shortcuts, MediaSession, the updater,
-// analytics and MCP. In main() those live in _YesPlayMusicState.initState and
+// analytics and MCP. In main() those live in _HeliState.initState and
 // are app-process singletons; the e2e tree leaves them unattached instead of
 // muting them, which is why no E2E dart-define is needed.
 //
@@ -145,7 +145,7 @@ Future<void> e2eTest(
   });
 }
 
-/// The app root used by the e2e tests: identical to YesPlayMusic.build, minus
+/// The app root used by the e2e tests: identical to Heli.build, minus
 /// the process-level integrations (menu bar, global shortcuts, media session).
 class E2EApp extends StatefulWidget {
   const E2EApp({
@@ -169,7 +169,7 @@ class _E2EAppState extends State<E2EApp> {
     super.initState();
     // In-app shortcuts (⌘[ back, ⌘] forward, Space play/pause…) are pure
     // Dart and part of the shipped UI behavior, so the e2e app attaches them
-    // like _YesPlayMusicState does. Global hotkeys/MediaSession/Updater/MCP
+    // like _HeliState does. Global hotkeys/MediaSession/Updater/MCP
     // stay off: they are process-level integrations, not UI behavior.
     _keys.attach();
   }
@@ -183,7 +183,7 @@ class _E2EAppState extends State<E2EApp> {
   @override
   Widget build(BuildContext context) {
     return WidgetsApp(
-      title: 'YesPlayMusic',
+      title: 'Heli',
       color: const Color(0xFF0B0B0D),
       debugShowCheckedModeBanner: false,
       locale: widget.locale,

@@ -1018,7 +1018,7 @@ class _AboutTab extends StatelessWidget {
           children: [
             Image.asset('assets/app_icon.png', width: 96, height: 96),
             const SizedBox(height: 12),
-            tx('YesPlayMusic', 24, w: w800, f: F.wide),
+            tx('Heli', 24, w: w800, f: F.wide),
             const SizedBox(height: 40),
             const SizedBox(width: 512, child: _About()),
           ],
@@ -2171,7 +2171,7 @@ class _LocalCard extends StatelessWidget {
         if (!on) UiBadge(l.pluginDisabledBadge),
         if (isCurrent) UiBadge(l.sourceInUse, accented: true),
       ],
-      author: 'YesPlayMusic',
+      author: 'Heli',
       description: l.sourceLocalDesc,
       actions: [
         if (!on)

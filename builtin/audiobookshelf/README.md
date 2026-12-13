@@ -1,6 +1,6 @@
 # Audiobookshelf
 
-Built into YesPlayMusic: audiobooks from your own [Audiobookshelf](https://www.audiobookshelf.org) server.
+Built into Heli: audiobooks from your own [Audiobookshelf](https://www.audiobookshelf.org) server.
 
 - **Audiobooks only.** Only libraries of books are used, never podcast libraries, and books with no audio (ebooks) are left out everywhere.
 - **Sign in:** fill in the server address and an API key in the plugin's settings (Audiobookshelf → Settings → API Keys; older servers: the API token on your account page). Pick one library by name or ID, or leave it empty for every audiobook library.

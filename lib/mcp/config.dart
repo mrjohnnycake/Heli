@@ -95,7 +95,7 @@ class McpConfig {
         'headers': {'Authorization': 'Bearer $token'},
     };
     return const JsonEncoder.withIndent('  ').convert({
-      'mcpServers': {'yesplaymusic': server},
+      'mcpServers': {'heli': server},
     });
   }
 
@@ -112,7 +112,7 @@ class McpConfig {
     ];
     return const JsonEncoder.withIndent('  ').convert({
       'mcpServers': {
-        'yesplaymusic': {'command': 'dart', 'args': args},
+        'heli': {'command': 'dart', 'args': args},
       },
     });
   }

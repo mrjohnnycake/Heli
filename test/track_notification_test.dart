@@ -136,7 +136,7 @@ void main() {
     prevFactory = AppState.engineFactory;
     AppState.engineFactory = _StubEngine.new;
     calls = [];
-    channel = const MethodChannel('yesplaymusic/notifications_test');
+    channel = const MethodChannel('heli/notifications_test');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
           calls.add(call);

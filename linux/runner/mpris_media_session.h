@@ -9,7 +9,7 @@
 #include <string>
 
 // org.mpris.MediaPlayer2 bridge for Linux. Dart sends state over
-// "yesplaymusic/media"; D-Bus methods and writable properties are sent back
+// "heli/media"; D-Bus methods and writable properties are sent back
 // over the same channel as media commands.
 class MprisMediaSession {
  public:

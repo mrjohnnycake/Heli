@@ -1,9 +1,9 @@
-// Internet Radio for YesPlayMusic: live stations from the Radio Browser
+// Internet Radio for Heli: live stations from the Radio Browser
 // directory (https://www.radio-browser.info). Each station is a "track" whose
 // stream is the live URL, marked `live` so the app never tries to cache it.
 
 const API = "https://all.api.radio-browser.info";
-const UA = "YesPlayMusic-Radio/0.2";
+const UA = "Heli-Radio/0.2";
 const PAGE = 30;
 
 // Genres shown on the Genres tab and Home. Radio Browser's own tag list is

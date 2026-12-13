@@ -159,7 +159,7 @@ class AudioEngine implements PlaybackEngine {
   static final _mpvGuardToken = _MpvGuardToken();
 
   final mk.Player _p = mk.Player(
-    configuration: const mk.PlayerConfiguration(title: 'YesPlayMusic'),
+    configuration: const mk.PlayerConfiguration(title: 'Heli'),
   );
   late final List<StreamSubscription<Object?>> _subs;
 
