@@ -42,12 +42,14 @@ const listing = (extra = {}) => ({
 
 async function stations(path, { limit = PAGE, offset = 0, ...extra } = {}) {
   const rows = await get(path, listing({ limit, offset, ...extra }));
-  return rows.map(toTrack);
+  const hidden = hiddenTags();
+  return rows.map((st) => toTrack(st, hidden));
 }
 
 // ───── Mapping ─────
 
-const cap = (s) => s.replace(/\b\w/g, (c) => c.toUpperCase());
+// Capitalize each word; letters like "ä" don't start a new word ("Pfälz", not "PfäLz")
+const cap = (s) => s.replace(/(^|[^\p{L}\p{N}'’])(\p{L})/gu, (_, b, c) => b + c.toUpperCase());
 
 // Radio Browser uses official country names; shorten the long ones.
 const SHORT_COUNTRY = {
@@ -68,35 +70,160 @@ function codecLabel(st) {
   return st.bitrate > 0 ? `${st.bitrate} kbps ${codec}` : codec;
 }
 
-// A station's genres: its first few directory tags, as shown on its row.
-function stationGenres(st) {
-  return (st.tags || "")
-    .split(",")
-    .map((t) => t.trim())
-    .filter(Boolean)
-    .slice(0, 3)
-    .map(cap);
+// ───── Genres ─────
+// A station's genres are its directory tags minus the ones that aren't genres:
+// places (its own country, code and state, plus common countries, regions,
+// US states and big cities), stream quality and format, two-letter codes, and
+// anything listed in the "Hidden tags" setting.
+
+// Lowercase, accents and punctuation stripped: "Rheinland-Pfälz" = "rheinlandpfalz"
+const norm = (s) =>
+  String(s || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+
+const PLACES = new Set(
+  [
+    // Countries and common names for them (not "country": that's a genre)
+    "usa", "us", "america", "united states", "united states of america", "uk",
+    "united kingdom", "great britain", "britain", "england", "scotland", "wales",
+    "ireland", "northern ireland", "germany", "deutschland", "france", "italy",
+    "italia", "spain", "espana", "portugal", "netherlands", "holland", "belgium",
+    "switzerland", "schweiz", "austria", "osterreich", "denmark", "sweden",
+    "norway", "finland", "iceland", "poland", "polska", "czech republic",
+    "czechia", "slovakia", "hungary", "romania", "bulgaria", "greece", "turkey",
+    "russia", "ukraine", "serbia", "croatia", "slovenia", "canada", "mexico",
+    "brazil", "brasil", "argentina", "chile", "colombia", "peru", "venezuela",
+    "cuba", "jamaica", "australia", "new zealand", "japan", "china", "korea",
+    "south korea", "india", "indonesia", "philippines", "thailand", "vietnam",
+    "malaysia", "singapore", "israel", "egypt", "morocco", "nigeria", "kenya",
+    "south africa",
+    // Regions
+    "europe", "western europe", "eastern europe", "northern europe",
+    "southern europe", "central europe", "scandinavia", "nordic", "balkans",
+    "benelux", "north america", "south america", "latin america",
+    "central america", "caribbean", "asia", "east asia", "southeast asia",
+    "middle east", "africa", "oceania", "pacific northwest", "new england",
+    "midwest", "west coast", "east coast",
+    // US states
+    "alabama", "alaska", "arizona", "arkansas", "california", "colorado",
+    "connecticut", "delaware", "florida", "georgia", "hawaii", "idaho",
+    "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana", "maine",
+    "maryland", "massachusetts", "michigan", "minnesota", "mississippi",
+    "missouri", "montana", "nebraska", "nevada", "new hampshire", "new jersey",
+    "new mexico", "new york", "north carolina", "north dakota", "ohio",
+    "oklahoma", "oregon", "pennsylvania", "rhode island", "south carolina",
+    "south dakota", "tennessee", "texas", "utah", "vermont", "virginia",
+    "washington", "west virginia", "wisconsin", "wyoming",
+    // German states
+    "baden-wurttemberg", "bayern", "bavaria", "brandenburg", "bremen",
+    "hessen", "hesse", "mecklenburg-vorpommern", "niedersachsen",
+    "lower saxony", "nordrhein-westfalen", "north rhine-westphalia", "nrw",
+    "rheinland-pfalz", "rhineland-palatinate", "saarland", "sachsen", "saxony",
+    "sachsen-anhalt", "schleswig-holstein", "thuringen", "thuringia",
+    // Big cities
+    "london", "paris", "berlin", "hamburg", "munich", "cologne", "vienna",
+    "amsterdam", "brussels", "zurich", "madrid", "barcelona", "rome", "milan",
+    "lisbon", "dublin", "manchester", "liverpool", "glasgow", "stockholm",
+    "oslo", "copenhagen", "helsinki", "warsaw", "prague", "budapest", "moscow",
+    "new york city", "nyc", "los angeles", "san francisco", "seattle",
+    "portland", "chicago", "boston", "philadelphia", "miami", "atlanta",
+    "dallas", "houston", "austin", "denver", "detroit", "nashville",
+    "new orleans", "las vegas", "toronto", "montreal", "vancouver",
+    "mexico city", "sao paulo", "rio de janeiro", "buenos aires", "sydney",
+    "melbourne", "tokyo", "seoul",
+  ].map(norm),
+);
+
+const FORMATS = new Set(
+  [
+    "mp3", "aac", "aac+", "aacp", "he-aac", "heaac", "ogg", "vorbis", "opus",
+    "flac", "wma", "hls", "m3u", "m3u8", "pls", "hd", "hq", "sd", "lossless",
+    "hi-fi", "hifi", "high quality", "low bitrate", "stereo", "mono",
+    "320", "256", "192", "160", "128", "112", "96", "64", "48", "32",
+  ].map(norm),
+);
+
+function hiddenTags() {
+  return new Set(
+    (host.setting("hideTags") || "").split(",").map(norm).filter(Boolean),
+  );
 }
 
-// A station as a Track. The subtitle (shown where an artist would be) is the
-// genres plus the stream quality; the country takes the album's place. `genres`
+// [raw tags, the station's own places] kept with each favorite, so the filter
+// (and the Hidden tags setting) applies again without asking the directory.
+function stationInfo(st) {
+  return {
+    tags: st.tags || "",
+    places: [st.country, st.countrycode, st.state, country(st.country)].filter(Boolean),
+    codec: st.codec || "",
+    bitrate: st.bitrate || 0,
+  };
+}
+
+function isGenre(tag, places, hidden) {
+  const k = norm(tag);
+  if (!k || hidden.has(k) || PLACES.has(k) || places.has(k)) return false;
+  if (FORMATS.has(k)) return false;
+  // Bitrates and sample rates: "64kbps", "128 k", "320kbit", "44.1khz"
+  if (/^\d+(k|kb|kbs|kbps|kbit|kbits|khz)$/.test(k)) return false;
+  // Two-letter tags are almost always country or state codes ("de", "ny")
+  if (/^[a-z]{2}$/.test(k)) return false;
+  return true;
+}
+
+// A station's genres: its first three real genre tags, as shown on its row.
+function genresOf(info, hidden = hiddenTags()) {
+  const places = new Set(info.places.map(norm));
+  const out = [];
+  const seen = new Set();
+  for (const raw of info.tags.split(",")) {
+    const t = raw.trim();
+    if (!isGenre(t, places, hidden) || seen.has(norm(t))) continue;
+    seen.add(norm(t));
+    out.push(cap(t));
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
+const codecOf = (info) => codecLabel({ codec: info.codec, bitrate: info.bitrate });
+
+// The line under the station name (where an artist would be): its genres plus
+// the stream quality.
+const subtitleOf = (genres, info) =>
+  [genres.join(", "), codecOf(info)].filter(Boolean).join(" · ") || "Internet radio";
+
+// A station as a Track. The country takes the album's place, and `genres`
 // feeds the Library's Genres A-Z (a station shows under each of its genres).
-function toTrack(st) {
-  const tags = stationGenres(st);
-  const subtitle = [tags.join(", "), codecLabel(st)].filter(Boolean).join(" · ");
+// `station` keeps what's needed to redo the genres later.
+function toTrack(st, hidden = hiddenTags()) {
+  const info = stationInfo(st);
+  const genres = genresOf(info, hidden);
   const image = (st.favicon || "").trim();
   return {
     id: st.stationuuid,
     name: (st.name || "").trim() || "Unnamed station",
-    artists: [{ id: "", name: subtitle || "Internet radio" }],
+    artists: [{ id: "", name: subtitleOf(genres, info) }],
     album: {
       id: "",
       name: country(st.country) || st.countrycode || "",
       imageUrl: /^https?:\/\//.test(image) ? image : "",
     },
     url: st.homepage || "",
-    genres: tags,
+    genres,
+    station: info,
   };
+}
+
+// A saved favorite with its genres and subtitle worked out again from its
+// stored station info (picks up filter and Hidden tags changes).
+function refreshed(t, hidden) {
+  if (!t.station) return t;
+  const genres = genresOf(t.station, hidden);
+  return { ...t, genres, artists: [{ id: "", name: subtitleOf(genres, t.station) }] };
 }
 
 // ───── Favorites (stored locally) ─────
@@ -105,23 +232,28 @@ const FAV = "favorites";
 const favorites = () => host.storage.get(FAV) || [];
 const saveFavorites = (list) => host.storage.set(FAV, list);
 
-// Favorites saved before genres were stored get them once, in one request.
+// Favorites saved before station info was stored get it once, in one
+// request; then every favorite's genres are worked out from it.
 async function withGenres(favs) {
-  const missing = favs.filter((t) => !Array.isArray(t.genres));
-  if (!missing.length) return favs;
-  try {
-    const rows = await get("/json/stations/byuuid", {
-      uuids: missing.map((t) => t.id).join(","),
-    });
-    const found = new Map(rows.map((st) => [st.stationuuid, stationGenres(st)]));
-    const out = favs.map((t) =>
-      Array.isArray(t.genres) ? t : { ...t, genres: found.get(t.id) || [] },
-    );
-    saveFavorites(out);
-    return out;
-  } catch {
-    return favs; // offline: try again next time
+  const hidden = hiddenTags();
+  const missing = favs.filter((t) => !t.station);
+  if (missing.length) {
+    try {
+      const rows = await get("/json/stations/byuuid", {
+        uuids: missing.map((t) => t.id).join(","),
+      });
+      const found = new Map(rows.map((st) => [st.stationuuid, stationInfo(st)]));
+      favs = favs.map((t) =>
+        t.station
+          ? t
+          : { ...t, station: found.get(t.id) || { tags: "", places: [], codec: "", bitrate: 0 } },
+      );
+      saveFavorites(favs);
+    } catch {
+      // offline: try again next time
+    }
   }
+  return favs.map((t) => refreshed(t, hidden));
 }
 
 // ───── Genres and countries as cards ─────

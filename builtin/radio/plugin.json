@@ -37,6 +37,11 @@
       "key": "country",
       "label": "Your country",
       "help": "Two-letter country code (for example US or GB). Adds a Stations Near You row to Home."
+    },
+    {
+      "key": "hideTags",
+      "label": "Hidden tags",
+      "help": "Comma-separated station tags to leave out of genres, for example a town name the app doesn't recognize. Countries, regions, stream formats and bitrates are already left out."
     }
   ]
 }
