@@ -16,6 +16,7 @@ class _Books extends Source {
   final ops = {Op.stream, Op.progress};
 
   var start = 0;
+  var chapters = const <m.Chapter>[];
   final streams = <String>[];
   final reports =
       <({String id, int pos, bool playing, double speed, bool finished})>[];
@@ -27,6 +28,7 @@ class _Books extends Source {
       url: 'https://books/$id.m4b',
       type: 'm4b',
       start: start,
+      chapters: chapters,
     );
   }
 
@@ -276,6 +278,27 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(books.reports.last.finished, isTrue);
     expect(books.reports.last.pos, 1800000);
+    await _settle();
+  });
+
+  test('chapters that come with the stream are added to the book', () async {
+    books.chapters = _chapters;
+    final plain = Track.of(
+      const m.Track(
+        id: 'b9',
+        name: 'Listed',
+        source: 'books',
+        duration: 1800000,
+        kind: 'audiobook',
+      ),
+    );
+    app.playList([plain, _song('s1'), plain]);
+    await _settle();
+    expect(app.chapters, hasLength(3));
+    expect(app.queue[2].ref!.chapters, hasLength(3));
+    expect(app.queue[1].ref!.chapters, isEmpty);
+    await at(700);
+    expect(app.chapterIndex, 1);
   });
 
   test('a book in several files plays as one mpv timeline', () {

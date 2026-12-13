@@ -818,7 +818,12 @@ class AudioStream {
     this.live = false,
     this.start = 0,
     this.parts = const [],
+    this.chapters = const [],
   });
+
+  /// The book's chapters, when the listing it was played from didn't carry
+  /// them: the app adds them to the playing item.
+  final List<Chapter> chapters;
 
   /// http(s):// or file://.
   final String url;
@@ -858,6 +863,7 @@ class AudioStream {
     albumGain: _d(j['albumGain']),
     live: j['live'] == true,
     start: _i(j['start']),
+    chapters: Chapter.listFromJson(j['chapters']),
     parts: [
       if (j['parts'] case final List l)
         for (final x in l)

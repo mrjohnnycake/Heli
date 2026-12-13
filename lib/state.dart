@@ -3651,6 +3651,9 @@ class AppState extends ChangeNotifier {
       // An audiobook resumes where its source says (you may have listened
       // elsewhere), at its own speed
       if (ref.isBook && s.start > 0) position = s.start / 1000;
+      if (ref.isBook && ref.chapters.isEmpty && s.chapters.isNotEmpty) {
+        _addChapters(t, s.chapters);
+      }
       final at = position;
       final rg = _rg;
       _engineSeconds = 0;
@@ -3838,6 +3841,22 @@ class AppState extends ChangeNotifier {
       _sync();
     }
     return true;
+  }
+
+  /// The stream brought book [t]'s chapters: put them on every copy of it in
+  /// the queue (the listing it came from had none).
+  void _addChapters(Track t, List<m.Chapter> cs) {
+    final ref = t.ref!;
+    final withChapters = Track.of(
+      m.Track.fromJson({
+        ...ref.toJson(),
+        'chapters': [for (final c in cs) c.toJson()],
+      }),
+    );
+    for (var i = 0; i < queue.length; i++) {
+      if (queue[i].key == t.key) queue[i] = withChapters;
+    }
+    notifyListeners();
   }
 
   m.Track? _book;
