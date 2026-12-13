@@ -156,6 +156,7 @@
   "settingsMiniLyric": "Songtekst altijd tonen in minispeler",
   "settingsKeepRunning": "Op de achtergrond blijven draaien na sluiten",
   "settingsTrackChangeNotification": "Melding bij wisselen van nummer",
+  "settingsStationSongNotification": "Melding wanneer het nummer van een zender wisselt",
   "trayShowWindow": "Venster tonen",
   "trayQuit": "Afsluiten",
   "settingsDynamicIsland": "Dynamic Island",

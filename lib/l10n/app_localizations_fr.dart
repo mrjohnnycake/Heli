@@ -461,6 +461,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Notifier au changement de titre';
 
   @override
+  String get settingsStationSongNotification =>
+      'Notifier quand le morceau d\'une station change';
+
+  @override
   String get trayShowWindow => 'Afficher la fenêtre';
 
   @override

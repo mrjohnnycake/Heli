@@ -156,6 +156,7 @@
   "settingsMiniLyric": "Selalu tampilkan lirik di pemutar mini",
   "settingsKeepRunning": "Tetap berjalan di latar belakang saat jendela ditutup",
   "settingsTrackChangeNotification": "Notifikasi saat lagu berganti",
+  "settingsStationSongNotification": "Beri tahu saat lagu stasiun berganti",
   "trayShowWindow": "Tampilkan jendela",
   "trayQuit": "Keluar",
   "settingsDynamicIsland": "Dynamic Island",

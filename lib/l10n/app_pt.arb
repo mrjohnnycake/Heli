@@ -156,6 +156,7 @@
   "settingsMiniLyric": "Sempre mostrar letras no miniplayer",
   "settingsKeepRunning": "Continuar em segundo plano ao fechar a janela",
   "settingsTrackChangeNotification": "Notificar ao trocar de faixa",
+  "settingsStationSongNotification": "Notificar quando a música da estação mudar",
   "trayShowWindow": "Mostrar janela",
   "trayQuit": "Sair",
   "settingsDynamicIsland": "Ilha Dinâmica",

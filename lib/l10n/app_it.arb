@@ -156,6 +156,7 @@
   "settingsMiniLyric": "Mostra sempre il testo nel mini player",
   "settingsKeepRunning": "Continua in background alla chiusura della finestra",
   "settingsTrackChangeNotification": "Notifica al cambio brano",
+  "settingsStationSongNotification": "Notifica quando cambia il brano di una stazione",
   "trayShowWindow": "Mostra finestra",
   "trayQuit": "Esci",
   "settingsDynamicIsland": "Dynamic Island",

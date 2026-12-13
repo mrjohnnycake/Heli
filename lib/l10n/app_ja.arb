@@ -155,6 +155,7 @@
   "settingsMiniLyric": "ミニプレイヤーに常に歌詞を表示",
   "settingsKeepRunning": "ウィンドウを閉じてもバックグラウンドで実行",
   "settingsTrackChangeNotification": "曲の切り替え時にシステム通知を表示",
+  "settingsStationSongNotification": "ラジオ局の曲が変わったら通知",
   "trayShowWindow": "ウィンドウを表示",
   "trayQuit": "終了",
   "settingsDynamicIsland": "ダイナミックアイランド",

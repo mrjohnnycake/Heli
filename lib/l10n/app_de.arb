@@ -155,6 +155,7 @@
   "settingsMiniLyric": "Songtext im Mini-Player immer anzeigen",
   "settingsKeepRunning": "Nach dem Schließen im Hintergrund weiterlaufen",
   "settingsTrackChangeNotification": "Bei Titelwechsel benachrichtigen",
+  "settingsStationSongNotification": "Benachrichtigen, wenn ein Sender den Song wechselt",
   "trayShowWindow": "Fenster anzeigen",
   "trayQuit": "Beenden",
   "settingsDynamicIsland": "Dynamic Island",

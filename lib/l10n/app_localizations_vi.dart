@@ -459,6 +459,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsTrackChangeNotification => 'Thông báo khi chuyển bài';
 
   @override
+  String get settingsStationSongNotification => 'Thông báo khi đài đổi bài hát';
+
+  @override
   String get trayShowWindow => 'Hiện cửa sổ';
 
   @override

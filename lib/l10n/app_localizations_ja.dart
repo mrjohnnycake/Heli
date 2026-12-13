@@ -455,6 +455,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsTrackChangeNotification => '曲の切り替え時にシステム通知を表示';
 
   @override
+  String get settingsStationSongNotification => 'ラジオ局の曲が変わったら通知';
+
+  @override
   String get trayShowWindow => 'ウィンドウを表示';
 
   @override

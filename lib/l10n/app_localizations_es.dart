@@ -460,6 +460,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Notificar al cambiar de canción';
 
   @override
+  String get settingsStationSongNotification =>
+      'Avisar cuando cambie la canción de una emisora';
+
+  @override
   String get trayShowWindow => 'Mostrar ventana';
 
   @override

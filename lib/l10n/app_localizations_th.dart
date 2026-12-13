@@ -457,6 +457,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsTrackChangeNotification => 'แจ้งเตือนเมื่อเปลี่ยนเพลง';
 
   @override
+  String get settingsStationSongNotification =>
+      'แจ้งเตือนเมื่อสถานีเปลี่ยนเพลง';
+
+  @override
   String get trayShowWindow => 'แสดงหน้าต่าง';
 
   @override

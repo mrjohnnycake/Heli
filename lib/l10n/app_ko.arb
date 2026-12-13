@@ -155,6 +155,7 @@
   "settingsMiniLyric": "미니 플레이어에 항상 가사 표시",
   "settingsKeepRunning": "창을 닫아도 백그라운드에서 계속 실행",
   "settingsTrackChangeNotification": "곡 변경 시 시스템 알림 표시",
+  "settingsStationSongNotification": "방송국 곡이 바뀌면 알림",
   "trayShowWindow": "창 표시",
   "trayQuit": "종료",
   "settingsDynamicIsland": "다이내믹 아일랜드",

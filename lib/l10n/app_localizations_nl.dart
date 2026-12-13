@@ -460,6 +460,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Melding bij wisselen van nummer';
 
   @override
+  String get settingsStationSongNotification =>
+      'Melding wanneer het nummer van een zender wisselt';
+
+  @override
   String get trayShowWindow => 'Venster tonen';
 
   @override

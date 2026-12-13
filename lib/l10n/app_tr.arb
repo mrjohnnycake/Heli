@@ -156,6 +156,7 @@
   "settingsMiniLyric": "Mini oynatıcıda şarkı sözlerini her zaman göster",
   "settingsKeepRunning": "Pencere kapatıldığında arka planda çalışmaya devam et",
   "settingsTrackChangeNotification": "Parça değiştiğinde bildirim gönder",
+  "settingsStationSongNotification": "İstasyonun şarkısı değişince bildir",
   "trayShowWindow": "Pencereyi göster",
   "trayQuit": "Çıkış",
   "settingsDynamicIsland": "Dynamic Island",

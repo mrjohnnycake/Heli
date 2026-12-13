@@ -455,6 +455,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsTrackChangeNotification => '곡 변경 시 시스템 알림 표시';
 
   @override
+  String get settingsStationSongNotification => '방송국 곡이 바뀌면 알림';
+
+  @override
   String get trayShowWindow => '창 표시';
 
   @override

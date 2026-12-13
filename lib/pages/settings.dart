@@ -579,6 +579,14 @@ class _Playback extends StatelessWidget {
             onChanged: app.setTrackChangeNotification,
           ),
         ),
+        _row(
+          66,
+          l.settingsStationSongNotification,
+          Toggle(
+            value: app.stationSongNotification,
+            onChanged: app.setStationSongNotification,
+          ),
+        ),
         if (Platform.isMacOS)
           _row(
             66,

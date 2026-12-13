@@ -460,6 +460,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Parça değiştiğinde bildirim gönder';
 
   @override
+  String get settingsStationSongNotification =>
+      'İstasyonun şarkısı değişince bildir';
+
+  @override
   String get trayShowWindow => 'Pencereyi göster';
 
   @override

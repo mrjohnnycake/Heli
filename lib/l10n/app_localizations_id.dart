@@ -459,6 +459,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsTrackChangeNotification => 'Notifikasi saat lagu berganti';
 
   @override
+  String get settingsStationSongNotification =>
+      'Beri tahu saat lagu stasiun berganti';
+
+  @override
   String get trayShowWindow => 'Tampilkan jendela';
 
   @override

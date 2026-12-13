@@ -4976,6 +4976,19 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Show a system notification each time a live station announces a new
+  /// song (its ICY title, see [streamTitle]). On by default.
+  bool _stationSongNotification =
+      _prefs()['stationSongNotification'] as bool? ?? true;
+  bool get stationSongNotification => _stationSongNotification;
+
+  void setStationSongNotification(bool v) {
+    if (_stationSongNotification == v) return;
+    _stationSongNotification = v;
+    _savePrefs({'stationSongNotification': v});
+    notifyListeners();
+  }
+
   /// 灵动岛（只有 macOS）：屏幕顶部刘海处的迷你播放器，默认开。
   bool island = _prefs()['dynamicIsland'] as bool? ?? true;
 

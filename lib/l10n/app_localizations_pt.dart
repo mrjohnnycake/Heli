@@ -459,6 +459,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsTrackChangeNotification => 'Notificar ao trocar de faixa';
 
   @override
+  String get settingsStationSongNotification =>
+      'Notificar quando a música da estação mudar';
+
+  @override
   String get trayShowWindow => 'Mostrar janela';
 
   @override

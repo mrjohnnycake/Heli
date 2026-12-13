@@ -457,6 +457,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsTrackChangeNotification => 'Уведомлять о смене трека';
 
   @override
+  String get settingsStationSongNotification =>
+      'Уведомлять о смене песни на станции';
+
+  @override
   String get trayShowWindow => 'Показать окно';
 
   @override

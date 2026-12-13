@@ -325,6 +325,58 @@ void main() {
     },
   );
 
+  test('notifies each new station song, once, and can be turned off', () async {
+    _StubEngine? engine;
+    AppState.engineFactory = () => engine = _StubEngine();
+    final app = AppState();
+    addTearDown(app.dispose);
+    expect(app.stationSongNotification, isTrue);
+    app.sources.add(_StubSource());
+    final service = TrackNotificationService(
+      app,
+      channel: channel,
+      debounce: Duration.zero,
+      resolveArtwork: (_) async => null,
+      supported: true,
+    );
+    service.attach();
+    addTearDown(service.detach);
+
+    app.playList([_track('1', title: 'KHUM')]);
+    for (var i = 0; i < 50 && engine?.onStreamTitle == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    await pumpEventQueue();
+    calls.clear();
+    final key = app.track.key;
+
+    engine!.onStreamTitle!(key, 'Geese - Trinidad');
+    await pumpEventQueue();
+    expect(calls, hasLength(1));
+    final note = Map<Object?, Object?>.from(calls.single.arguments as Map);
+    expect(note['id'], TrackNotificationService.notificationId);
+    expect(note['title'], 'Geese - Trinidad');
+    expect(note['body'], 'KHUM');
+
+    // The same song again (or pause and resume) doesn't repeat it
+    calls.clear();
+    engine!.onStreamTitle!(key, 'Geese - Trinidad');
+    app.pause();
+    await pumpEventQueue();
+    app.play();
+    await pumpEventQueue();
+    expect(calls, isEmpty);
+
+    // Turned off: later songs stay quiet, and the choice is saved
+    app.setStationSongNotification(false);
+    engine!.onStreamTitle!(key, 'Arcoiris - Horse With No Name');
+    await pumpEventQueue();
+    expect(calls, isEmpty);
+    final raw = jsonDecode(_prefsFile().readAsStringSync()) as Map;
+    expect(raw['stationSongNotification'], isFalse);
+    app.setStationSongNotification(true);
+  });
+
   test('does not fire when disabled and does not fire stale notification when re-enabled', () async {
     final app = AppState();
     addTearDown(app.dispose);

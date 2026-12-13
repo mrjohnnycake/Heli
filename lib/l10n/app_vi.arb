@@ -156,6 +156,7 @@
   "settingsMiniLyric": "Luôn hiện lời bài hát trên trình phát thu gọn",
   "settingsKeepRunning": "Tiếp tục chạy nền khi đóng cửa sổ",
   "settingsTrackChangeNotification": "Thông báo khi chuyển bài",
+  "settingsStationSongNotification": "Thông báo khi đài đổi bài hát",
   "trayShowWindow": "Hiện cửa sổ",
   "trayQuit": "Thoát",
   "settingsDynamicIsland": "Dynamic Island",

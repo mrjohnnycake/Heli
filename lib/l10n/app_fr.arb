@@ -155,6 +155,7 @@
   "settingsMiniLyric": "Toujours afficher les paroles dans le mini-lecteur",
   "settingsKeepRunning": "Continuer en arrière-plan après la fermeture",
   "settingsTrackChangeNotification": "Notifier au changement de titre",
+  "settingsStationSongNotification": "Notifier quand le morceau d'une station change",
   "trayShowWindow": "Afficher la fenêtre",
   "trayQuit": "Quitter",
   "settingsDynamicIsland": "Île dynamique",

@@ -156,6 +156,7 @@
   "settingsMiniLyric": "Zawsze pokazuj tekst w miniodtwarzaczu",
   "settingsKeepRunning": "Działaj w tle po zamknięciu okna",
   "settingsTrackChangeNotification": "Powiadamiaj o zmianie utworu",
+  "settingsStationSongNotification": "Powiadamiaj o zmianie utworu w stacji",
   "trayShowWindow": "Pokaż okno",
   "trayQuit": "Zakończ",
   "settingsDynamicIsland": "Dynamic Island",

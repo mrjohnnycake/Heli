@@ -9,7 +9,9 @@ import 'data.dart';
 import 'playback_artwork.dart';
 import 'state.dart';
 
-/// Sends a desktop system notification when playback switches to another track.
+/// Sends a desktop system notification when playback switches to another track,
+/// and when a live station announces a new song (its ICY title, shown as the
+/// song with the station underneath). Each has its own setting.
 ///
 /// Native handlers live in:
 /// - macOS: `macos/Runner/MainFlutterWindow.swift` (`UNUserNotificationCenter`)
@@ -40,6 +42,9 @@ class TrackNotificationService {
 
   bool _attached = false;
   String? _lastKey;
+
+  /// The station song last seen ("key|title"), so each one notifies once.
+  String? _lastSong;
   Timer? _timer;
   int _revision = 0;
 
@@ -49,6 +54,7 @@ class TrackNotificationService {
     // Capture the restored track so startup state restoration (or resuming that
     // same restored track) does not misfire a track-change notification.
     _lastKey = identical(app.track, Track.none) ? null : app.track.key;
+    _lastSong = _songKey();
     app.addListener(_onStateChanged);
   }
 
@@ -71,8 +77,12 @@ class TrackNotificationService {
       return;
     }
     final key = t.key;
-    if (key == _lastKey) return;
+    if (key == _lastKey) {
+      _onSong(t);
+      return;
+    }
     _lastKey = key;
+    _lastSong = _songKey();
     if (!app.trackChangeNotification) {
       _cancelPending();
       return;
@@ -81,7 +91,26 @@ class TrackNotificationService {
       _cancelPending();
       return;
     }
-    _schedule(t);
+    _schedule(t._asNote, () => app.trackChangeNotification);
+  }
+
+  String? _songKey() {
+    final song = app.streamTitle;
+    return song == null ? null : '${app.track.key}|$song';
+  }
+
+  /// Same track, new on-air song: notify with the song as the title and the
+  /// station as the body. Replaces the station's own notification (same id).
+  void _onSong(Track t) {
+    final key = _songKey();
+    if (key == null || key == _lastSong) return;
+    _lastSong = key;
+    if (!app.stationSongNotification) return;
+    _schedule((
+      title: app.streamTitle!,
+      body: t.title.trim(),
+      cover: t.cover,
+    ), () => app.stationSongNotification);
   }
 
   void _cancelPending() {
@@ -90,44 +119,38 @@ class TrackNotificationService {
     _revision++;
   }
 
-  void _schedule(Track track) {
+  void _schedule(_Note note, bool Function() allowed) {
     _timer?.cancel();
     final rev = ++_revision;
     if (debounce <= Duration.zero) {
-      unawaited(_deliver(track, rev));
+      unawaited(_deliver(note, rev, allowed));
       return;
     }
     _timer = Timer(debounce, () {
       _timer = null;
-      unawaited(_deliver(track, rev));
+      unawaited(_deliver(note, rev, allowed));
     });
   }
 
-  Future<void> _deliver(Track track, int rev) async {
-    if (!_attached ||
-        rev != _revision ||
-        !app.playing ||
-        !app.trackChangeNotification) {
+  Future<void> _deliver(_Note note, int rev, bool Function() allowed) async {
+    if (!_attached || rev != _revision || !app.playing || !allowed()) {
       return;
     }
     String? artworkPath;
-    if (track.cover.isNotEmpty) {
+    if (note.cover.isNotEmpty) {
       try {
-        artworkPath = await _resolveArtwork(track.cover)
+        artworkPath = await _resolveArtwork(note.cover)
             .timeout(const Duration(seconds: 2));
       } catch (_) {
         artworkPath = null;
       }
     }
-    if (!_attached ||
-        rev != _revision ||
-        !app.playing ||
-        !app.trackChangeNotification) {
+    if (!_attached || rev != _revision || !app.playing || !allowed()) {
       return;
     }
-    final title = track.title.trim();
+    final title = note.title.trim();
     if (title.isEmpty) return;
-    final body = track.artist.trim();
+    final body = note.body.trim();
     try {
       await _channel.invokeMethod<void>('show', {
         'id': notificationId,
@@ -173,4 +196,11 @@ class TrackNotificationService {
       bytes[1] == 0x50 &&
       bytes[2] == 0x4E &&
       bytes[3] == 0x47;
+}
+
+/// What a notification says.
+typedef _Note = ({String title, String body, String cover});
+
+extension on Track {
+  _Note get _asNote => (title: title, body: artist, cover: cover);
 }

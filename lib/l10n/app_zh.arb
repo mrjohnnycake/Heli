@@ -198,6 +198,7 @@
     "description": "Settings toggle: closing the window hides it and the app keeps running (macOS: reopen from the Dock; Windows: from the tray icon; Linux: hides to the tray icon when the desktop has one, otherwise the window is minimized)"
   },
   "settingsTrackChangeNotification": "切歌时发送系统通知",
+  "settingsStationSongNotification": "电台换歌时通知",
   "@settingsTrackChangeNotification": {
     "description": "Settings toggle: show a system notification when playback switches to a new track"
   },

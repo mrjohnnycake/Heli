@@ -1009,6 +1009,12 @@ abstract class AppLocalizations {
   /// **'切歌时发送系统通知'**
   String get settingsTrackChangeNotification;
 
+  /// No description provided for @settingsStationSongNotification.
+  ///
+  /// In zh, this message translates to:
+  /// **'电台换歌时通知'**
+  String get settingsStationSongNotification;
+
   /// Windows/Linux tray icon menu item that brings the hidden window back
   ///
   /// In zh, this message translates to:

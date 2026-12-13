@@ -155,6 +155,7 @@
   "settingsMiniLyric": "Mostrar siempre la letra en el minirreproductor",
   "settingsKeepRunning": "Seguir en segundo plano al cerrar la ventana",
   "settingsTrackChangeNotification": "Notificar al cambiar de canción",
+  "settingsStationSongNotification": "Avisar cuando cambie la canción de una emisora",
   "trayShowWindow": "Mostrar ventana",
   "trayQuit": "Salir",
   "settingsDynamicIsland": "Isla dinámica",

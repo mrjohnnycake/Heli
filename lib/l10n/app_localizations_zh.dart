@@ -455,6 +455,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTrackChangeNotification => '切歌时发送系统通知';
 
   @override
+  String get settingsStationSongNotification => '电台换歌时通知';
+
+  @override
   String get trayShowWindow => '显示窗口';
 
   @override
@@ -2598,6 +2601,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsTrackChangeNotification => '切換歌曲時傳送系統通知';
+
+  @override
+  String get settingsStationSongNotification => '電台換歌時通知';
 
   @override
   String get trayShowWindow => '顯示視窗';

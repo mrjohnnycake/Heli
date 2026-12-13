@@ -156,6 +156,7 @@
   "settingsMiniLyric": "แสดงเนื้อเพลงบนมินิเพลเยอร์ตลอดเวลา",
   "settingsKeepRunning": "ทำงานต่อในพื้นหลังเมื่อปิดหน้าต่าง",
   "settingsTrackChangeNotification": "แจ้งเตือนเมื่อเปลี่ยนเพลง",
+  "settingsStationSongNotification": "แจ้งเตือนเมื่อสถานีเปลี่ยนเพลง",
   "trayShowWindow": "แสดงหน้าต่าง",
   "trayQuit": "ออก",
   "settingsDynamicIsland": "Dynamic Island",
