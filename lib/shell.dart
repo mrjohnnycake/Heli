@@ -324,8 +324,8 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
 }
 
 /// Every enabled music source, stacked at the bottom of the sidebar so they're
-/// always one click away. The current one is full strength with an accent
-/// ring; the others are dimmed until hovered. Click switches source;
+/// always one click away. The current one has an accent ring; hovering
+/// another shows a faint ring. Click switches source;
 /// right-click opens the "Music source" menu (status lines, Manage plugins).
 class _Sources extends StatelessWidget {
   const _Sources();
@@ -409,28 +409,24 @@ class _SourceBtn extends StatelessWidget {
                   : const Color(0x00000000),
             ),
           ),
-          child: AnimatedOpacity(
-            duration: fast,
-            opacity: selected || h ? 1 : 0.55,
-            child: SizedBox(
-              width: 36,
-              height: 36,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Positioned.fill(child: content),
-                  if (img.isNotEmpty)
-                    Positioned(
-                      right: -4,
-                      bottom: -4,
-                      child: Container(
-                        padding: const EdgeInsets.all(2),
-                        decoration: squircle(7, color: P.ground),
-                        child: SourceIcon(id: id, name: name, size: 14),
-                      ),
+          child: SizedBox(
+            width: 36,
+            height: 36,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(child: content),
+                if (img.isNotEmpty)
+                  Positioned(
+                    right: -4,
+                    bottom: -4,
+                    child: Container(
+                      padding: const EdgeInsets.all(2),
+                      decoration: squircle(7, color: P.ground),
+                      child: SourceIcon(id: id, name: name, size: 14),
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ),
         ),
