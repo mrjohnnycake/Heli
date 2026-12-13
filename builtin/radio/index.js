@@ -174,8 +174,86 @@ function isGenre(tag, places, hidden) {
   return true;
 }
 
-// A station's genres: its first three real genre tags, as shown on its row.
-function genresOf(info, hidden = hiddenTags()) {
+// ───── Genres from the station name ─────
+// Stations with no usable tags often say what they play in their name
+// ("Comedy Beast Radio", "RADIO BOB! EMO", "Radio 10 80's hits"). Known genres
+// are matched as whole words, longest phrase first ("punk rock" before "punk").
+
+// Spelling as matched (words separated by spaces) -> how it's shown.
+const NAME_GENRES = Object.fromEntries(
+  [
+    "classic rock", "hard rock", "soft rock", "punk rock", "indie rock",
+    "alternative rock", "glam rock", "prog rock", "progressive rock",
+    "rock n roll=Rock'n'Roll", "rocknroll=Rock'n'Roll", "rock", "hair metal",
+    "heavy metal", "death metal", "black metal", "metal", "metalcore",
+    "pop punk", "indie pop", "synthpop", "synth pop=Synthpop", "kpop=K-Pop",
+    "k pop=K-Pop", "pop", "jazz", "smooth jazz", "blues", "soul", "funk",
+    "disco", "house", "deep house", "techno", "trance", "drum and bass",
+    "drum n bass=Drum and Bass", "dnb=Drum and Bass", "dubstep", "edm=EDM",
+    "electronic", "electronica", "electro", "dance", "ambient", "chillout",
+    "chill out=Chillout", "chillhop", "chill", "lofi=Lo-Fi", "lo fi=Lo-Fi",
+    "lounge", "downtempo", "hip hop", "hiphop=Hip Hop", "rap", "rnb=R&B",
+    "r and b=R&B", "reggae", "ska", "dub", "punk", "post punk=Post-Punk",
+    "postpunk=Post-Punk", "emo", "emocore", "hardcore", "grunge", "new wave",
+    "goth", "gothic", "industrial", "folk", "americana", "country", "bluegrass",
+    "classical", "opera", "baroque", "orchestral", "latin", "salsa",
+    "reggaeton", "bossa nova", "world", "gospel", "christian", "christmas",
+    "xmas=Christmas", "oldies", "50s", "60s", "70s", "80s", "90s", "00s",
+    "top 40", "top40=Top 40", "news", "talk", "sports", "comedy", "freeform",
+    "eclectic", "indie", "alternative", "psychedelic", "schlager", "chanson",
+    "swing", "big band", "jungle", "garage", "soundtrack", "soundtracks",
+    "piano", "acoustic", "instrumental",
+  ].map((e) => {
+    const [k, shown] = e.split("=");
+    return [k, shown || cap(k)];
+  }),
+);
+const NAME_MAX_WORDS = 4;
+
+function nameWords(name) {
+  return String(name || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’]s\b/g, "s") // 80's -> 80s
+    .replace(/r\s*&\s*b/g, "rnb")
+    .replace(/&/g, " and ")
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    // A genre stuck to "radio" or "fm": "radiofreeform", "punkradio", "rockfm"
+    .map((w) => {
+      const m = /^(?:radio)?(.+?)(?:radio|fm)?$/.exec(w);
+      const core = m && m[1];
+      return core && core !== w && NAME_GENRES[core] ? core : w;
+    });
+}
+
+function genresFromName(name, hidden) {
+  const words = nameWords(name);
+  const out = [];
+  for (let i = 0; i < words.length && out.length < 3; ) {
+    let hit = 0;
+    for (let n = Math.min(NAME_MAX_WORDS, words.length - i); n > 0; n--) {
+      const shown = NAME_GENRES[words.slice(i, i + n).join(" ")];
+      if (shown) {
+        if (!hidden.has(norm(shown)) && !out.includes(shown)) out.push(shown);
+        hit = n;
+        break;
+      }
+    }
+    i += hit || 1;
+  }
+  return out;
+}
+
+// A station's genres: its first three real genre tags, as shown on its row,
+// or, when it has none, genres named in the station's name.
+function genresOf(info, hidden = hiddenTags(), name = "") {
+  const tagged = tagGenres(info, hidden);
+  return tagged.length ? tagged : genresFromName(name, hidden);
+}
+
+function tagGenres(info, hidden) {
   const places = new Set(info.places.map(norm));
   const out = [];
   const seen = new Set();
@@ -201,7 +279,7 @@ const subtitleOf = (genres, info) =>
 // `station` keeps what's needed to redo the genres later.
 function toTrack(st, hidden = hiddenTags()) {
   const info = stationInfo(st);
-  const genres = genresOf(info, hidden);
+  const genres = genresOf(info, hidden, st.name);
   const image = (st.favicon || "").trim();
   return {
     id: st.stationuuid,
@@ -222,7 +300,7 @@ function toTrack(st, hidden = hiddenTags()) {
 // stored station info (picks up filter and Hidden tags changes).
 function refreshed(t, hidden) {
   if (!t.station) return t;
-  const genres = genresOf(t.station, hidden);
+  const genres = genresOf(t.station, hidden, t.name);
   return { ...t, genres, artists: [{ id: "", name: subtitleOf(genres, t.station) }] };
 }
 
