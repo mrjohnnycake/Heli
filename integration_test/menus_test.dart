@@ -1,6 +1,7 @@
 // Overlay controls e2e: right-click context menus open, items are clickable
 // and take effect; sort tabs switch order; the source switcher pops up;
 // the Now Playing "more" menu opens its sleep-timer entries.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -72,14 +73,19 @@ void main() {
     expect(find.text('标题 Z-A'), findsOneWidget);
   });
 
-  e2eTest('source switcher pops up from the avatar and switches source', (
+  e2eTest('source switcher pops up from a sidebar source and switches source', (
     t,
   ) async {
     final rig = await bootE2E(t);
     final app = rig.app;
 
-    // The avatar at the bottom of the rail opens the panel.
-    await tapAndSettle(t, find.byKey(const Key('sidebar-avatar')));
+    // Right-clicking a source at the bottom of the rail opens the panel.
+    await t.tap(
+      find.byKey(const Key('sidebar-source-local')),
+      buttons: kSecondaryButton,
+      warnIfMissed: false,
+    );
+    await frames(t, 6);
     expect(find.text('音乐来源'), findsOneWidget);
     expect(find.text('本地音乐'), findsOneWidget);
     expect(find.text('管理插件'), findsOneWidget);

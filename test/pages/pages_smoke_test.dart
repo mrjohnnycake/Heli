@@ -586,8 +586,10 @@ void main() {
       expect(find.byKey(const ValueKey('general')), findsOneWidget);
       expect(find.byKey(const ValueKey('plugins')), findsNothing);
 
+      // Right-click a sidebar source for the menu
       await t.tap(
-        find.byWidgetPredicate((w) => w is Tap && w.tip == L.sourceMusicSource),
+        find.byKey(const ValueKey('sidebar-source-local')),
+        buttons: kSecondaryButton,
       );
       await _frames(t);
       await t.tap(find.text(L.actionManagePlugins));

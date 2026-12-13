@@ -323,85 +323,115 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
   }
 }
 
-/// The avatar at the bottom left of the sidebar, showing the current music source:
-/// - plugin signed in with an avatar: the account avatar, with the plugin icon overlaid at the bottom right;
-/// - plugin without an avatar: the plugin icon clipped to a circle;
-/// - local music: the Music icon.
-/// Click (or right-click) opens the "Music source" menu, which also leads to the profile page.
-class _Avatar extends StatelessWidget {
-  const _Avatar();
+/// Every enabled music source, stacked at the bottom of the sidebar so they're
+/// always one click away. The current one is full strength with an accent
+/// ring; the others are dimmed until hovered. Click switches source;
+/// right-click opens the "Music source" menu (status lines, Manage plugins).
+class _Sources extends StatelessWidget {
+  const _Sources();
 
   @override
   Widget build(BuildContext context) {
     final app = context.app;
-    final pending = app.pendingPluginSource;
-    final id = app.sourceId;
-    final plugin = app.plugins.where((x) => x.id == id).firstOrNull;
-    final l = context.l10n;
-    final img = pending || plugin == null
-        ? ''
-        : app.accounts[id]?.imageUrl ?? '';
-    final name = plugin == null ? l.sourceLocal : plugin.tr(plugin.info.name);
-    final content = pending
-        ? SizedBox.square(
-            key: const ValueKey('pending'),
-            dimension: 40,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: P.raised,
+    final list = musicSources(app);
+    // The source in use always shows, even one the list doesn't cover
+    final cur = app.effectiveSourceId;
+    if (!app.pendingPluginSource && !list.any((s) => s.id == cur)) {
+      list.add((id: cur, name: app.sources[cur]?.info.name ?? cur));
+    }
+    if (app.pendingPluginSource) {
+      // The chosen plugin hasn't loaded yet: a placeholder where it will be
+      return SizedBox.square(
+        key: const ValueKey('sidebar-sources-pending'),
+        dimension: 40,
+        child: DecoratedBox(
+          decoration: BoxDecoration(shape: BoxShape.circle, color: P.raised),
+        ),
+      );
+    }
+    return Flexible(
+      child: SingleChildScrollView(
+        key: const ValueKey('sidebar-sources'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (i, s) in list.indexed) ...[
+              if (i > 0) const SizedBox(height: 10),
+              _SourceBtn(
+                id: s.id,
+                name: s.name,
+                selected: app.effectiveSourceId == s.id,
               ),
-            ),
-          )
-        : img.isNotEmpty
-        ? KeyedSubtree(
-            key: ValueKey('avatar:$id:$img'),
-            child: Cover(img, w: 40, h: 40, r: 20),
-          )
-        : SourceIcon(
-            key: ValueKey('icon:$id'),
-            id: id,
-            name: name,
-            size: 40,
-            round: true,
-          );
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SourceBtn extends StatelessWidget {
+  const _SourceBtn({
+    required this.id,
+    required this.name,
+    required this.selected,
+  });
+  final String id, name;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final img = id == 'local' ? '' : app.accounts[id]?.imageUrl ?? '';
+    final content = img.isNotEmpty
+        ? Cover(img, w: 36, h: 36, r: 18)
+        : SourceIcon(id: id, name: name, size: 36, round: true);
     return Tap(
-      key: const ValueKey('sidebar-avatar'),
-      tip: l.sourceMusicSource,
-      onTap: () => showSourceSwitcher(context),
+      key: ValueKey('sidebar-source-$id'),
+      tip: name,
+      onTap: () => useSource(app, id, name),
       onMenu: (_) => showSourceSwitcher(context),
       builder: (_, h, p) => PressScale(
         pressed: p,
-        child: SizedBox(
-          width: 40,
-          height: 40,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Positioned.fill(
-                child: AnimatedSwitcher(duration: fast, child: content),
+        child: AnimatedContainer(
+          duration: fast,
+          width: 44,
+          height: 44,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              width: 2,
+              color: selected
+                  ? accent
+                  : h
+                  ? (P.dark ? wa(0.18) : ba(0.12))
+                  : const Color(0x00000000),
+            ),
+          ),
+          child: AnimatedOpacity(
+            duration: fast,
+            opacity: selected || h ? 1 : 0.55,
+            child: SizedBox(
+              width: 36,
+              height: 36,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned.fill(child: content),
+                  if (img.isNotEmpty)
+                    Positioned(
+                      right: -4,
+                      bottom: -4,
+                      child: Container(
+                        padding: const EdgeInsets.all(2),
+                        decoration: squircle(7, color: P.ground),
+                        child: SourceIcon(id: id, name: name, size: 14),
+                      ),
+                    ),
+                ],
               ),
-              // Slightly brighter on hover
-              Positioned.fill(
-                child: AnimatedContainer(
-                  duration: fast,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: wa(h ? 0.12 : 0),
-                  ),
-                ),
-              ),
-              if (img.isNotEmpty)
-                Positioned(
-                  right: -4,
-                  bottom: -4,
-                  child: Container(
-                    padding: const EdgeInsets.all(2),
-                    decoration: squircle(7, color: P.ground),
-                    child: SourceIcon(id: id, name: name, size: 16),
-                  ),
-                ),
-            ],
+            ),
           ),
         ),
       ),
@@ -819,15 +849,30 @@ class Rail extends StatelessWidget {
                   on('/search'),
                   () => app.goTab(3),
                 ),
-                const Spacer(),
-                _NavBtn(
-                  'gear',
-                  context.l10n.navSettings,
-                  on('/settings'),
-                  () => app.go('/settings'),
+                // Settings and the sources sit at the bottom; with many
+                // sources in a short window, the sources scroll
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      const SizedBox(height: 8),
+                      _NavBtn(
+                        'gear',
+                        context.l10n.navSettings,
+                        on('/settings'),
+                        () => app.go('/settings'),
+                      ),
+                      const SizedBox(height: 14),
+                      Container(
+                        width: 24,
+                        height: 1,
+                        color: P.dark ? wa(0.1) : ba(0.1),
+                      ),
+                      const SizedBox(height: 14),
+                      const _Sources(),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 12),
-                const _Avatar(),
                 const SizedBox(height: 24),
               ],
             ),

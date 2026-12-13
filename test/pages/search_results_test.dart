@@ -410,7 +410,10 @@ void main() {
         final tabsRect = t.getRect(find.byType(LineTabs));
         final fadeAllRect = t.getRect(find.byType(ScrollEdgeFade));
         final scrollAllRect = t.getRect(
-          find.byWidgetPredicate((w) => w is SingleChildScrollView),
+          find.descendant(
+            of: find.byType(ScrollEdgeFade),
+            matching: find.byWidgetPredicate((w) => w is SingleChildScrollView),
+          ),
         );
 
         final allSongFinder = find

@@ -154,7 +154,10 @@ void main() {
     // PageHost is already keyed to the chosen plugin, and HomeSkeleton is shown.
     expect(app.pendingPluginSource, isTrue);
     expect(find.byType(SourceIcon), findsNothing);
-    expect(find.byKey(const ValueKey('pending')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('sidebar-sources-pending')),
+      findsOneWidget,
+    );
     expect(find.byType(HomeSkeleton), findsOneWidget);
     expect(_pageHostSwitcher(t).child.key, const ValueKey('/home#homePlugin'));
 
@@ -168,9 +171,11 @@ void main() {
     expect(_pageHostActivePages(t), 1);
 
     await _frames(t);
-    expect(find.byKey(const ValueKey('pending')), findsNothing);
-    final avatarIcon = t.widget<SourceIcon>(find.byType(SourceIcon));
-    expect(avatarIcon.id, 'homePlugin');
+    expect(find.byKey(const ValueKey('sidebar-sources-pending')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('sidebar-source-homePlugin')),
+      findsOneWidget,
+    );
     expect(find.text('插件首页歌曲'), findsOneWidget);
 
     // User manually switches to local source: PageHost plays the 320ms transition.
@@ -234,7 +239,10 @@ void main() {
     await _frames(t);
     expect(find.text('Plugin Album'), findsOneWidget);
     expect(find.text('Local Album'), findsNothing);
-    expect(t.widget<SourceIcon>(find.byType(SourceIcon)).id, 'libOnly');
+    expect(
+      find.byKey(const ValueKey('sidebar-source-libOnly')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('插件缺失回退本地：加载结束后干净回退到本地音乐库与本地图标', (t) async {
@@ -268,7 +276,7 @@ void main() {
     expect(app.pendingPluginSource, isFalse);
     expect(app.localMode, isTrue);
     expect(_pageHostSwitcher(t).child.key, const ValueKey('/library#local'));
-    expect(t.widget<SourceIcon>(find.byType(SourceIcon)).id, 'local');
+    expect(find.byKey(const ValueKey('sidebar-source-local')), findsOneWidget);
     expect(find.text('Fallback Local Album'), findsOneWidget);
   });
 
@@ -281,8 +289,8 @@ void main() {
 
     expect(app.pluginsLoaded, isFalse);
     expect(app.pendingPluginSource, isFalse);
-    expect(find.byKey(const ValueKey('pending')), findsNothing);
-    expect(t.widget<SourceIcon>(find.byType(SourceIcon)).id, 'local');
+    expect(find.byKey(const ValueKey('sidebar-sources-pending')), findsNothing);
+    expect(find.byKey(const ValueKey('sidebar-source-local')), findsOneWidget);
     expect(_pageHostSwitcher(t).child.key, const ValueKey('/library#local'));
     expect(find.text('音乐库还是空的'), findsOneWidget);
 

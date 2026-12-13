@@ -51,4 +51,32 @@ void main() {
       expect(inactive.color, const Color(0xA8FFFFFF), reason: name);
     }
   });
+
+  testWidgets('music sources sit at the bottom of the rail, below settings', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(1280, 800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(appFor(app, child: const Shell()));
+    await _frames(t);
+
+    final local = find.byKey(const ValueKey('sidebar-source-local'));
+    expect(local, findsOneWidget);
+    expect(find.byKey(const ValueKey('sidebar-avatar')), findsNothing);
+    final rail = t.getRect(find.byType(Rail));
+    final btn = t.getRect(local);
+    expect(rail.bottom - btn.bottom, closeTo(24, 1));
+    expect(
+      btn.top,
+      greaterThan(t.getRect(find.byKey(const ValueKey('nav-gear'))).bottom),
+    );
+
+    // Turned off, local music still shows while it's the source in use
+    app.setLocalEnabled(false);
+    await _frames(t);
+    expect(local, findsOneWidget);
+    app.setLocalEnabled(true);
+    expect(t.takeException(), isNull);
+  });
 }
