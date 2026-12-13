@@ -242,6 +242,7 @@
   "pluginSignedInAs": "Đã đăng nhập với tên {name}",
   "pluginDisabledToast": "Đã tắt \"{name}\"",
   "pluginEnabledToast": "Đã bật \"{name}\"",
+  "pluginBuiltInNoInstall": "\"{name}\" đã được tích hợp sẵn trong ứng dụng",
   "pluginHasUpdate": "Có bản cập nhật",
   "pluginSignInAccount": "Đăng nhập",
   "pluginSettingsEllipsis": "Cài đặt plugin…",

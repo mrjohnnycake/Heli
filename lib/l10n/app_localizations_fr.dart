@@ -779,6 +779,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String pluginBuiltInNoInstall(String name) {
+    return '« $name » est intégré à l\'app';
+  }
+
+  @override
   String get pluginHasUpdate => 'Mise à jour';
 
   @override

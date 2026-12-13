@@ -757,6 +757,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String pluginBuiltInNoInstall(String name) {
+    return '\"$name\" มีอยู่ในแอปแล้ว';
+  }
+
+  @override
   String get pluginHasUpdate => 'มีอัปเดต';
 
   @override

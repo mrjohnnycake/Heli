@@ -184,6 +184,30 @@ void main() {
     expect(failed.keys.map(p.basename), ['a-odd']);
   });
 
+  test('built-in plugins load first and own their ids', () async {
+    final shipped = p.join(p.dirname(plugins), 'builtin');
+    writeFixture(shipped, id: 'radio');
+    // An installed copy with a built-in id is ignored rather than failing
+    writeFixture(plugins, id: 'radio');
+    writeFixture(plugins, id: 'good');
+    final failed = <String, String>{};
+    final builtin = <String>{};
+    final ss = await startPlugins(
+      plugins,
+      dataRoot: data,
+      failed: failed,
+      builtinRoot: shipped,
+      builtin: builtin,
+    );
+    for (final s in ss) {
+      addTearDown(s.close);
+    }
+    expect(ss.map((s) => s.id), ['radio', 'good']);
+    expect(ss.first.dir, p.join(shipped, 'radio'));
+    expect(builtin, {'radio'});
+    expect(failed, isEmpty);
+  });
+
   // Diagnostics tracing covers successes and failures centrally, keeps error stacks, and never stores arguments or return values.
   test('call tracing preserves stacks without values', () async {
     final s = await PluginSource.start(writeFixture(plugins), dataRoot: data);

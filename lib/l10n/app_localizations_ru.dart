@@ -775,6 +775,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String pluginBuiltInNoInstall(String name) {
+    return '«$name» встроен в приложение';
+  }
+
+  @override
   String get pluginHasUpdate => 'Обновление';
 
   @override

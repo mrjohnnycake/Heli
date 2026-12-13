@@ -242,6 +242,7 @@
   "pluginSignedInAs": "Connesso come {name}",
   "pluginDisabledToast": "\"{name}\" disattivato",
   "pluginEnabledToast": "\"{name}\" attivato",
+  "pluginBuiltInNoInstall": "«{name}» è integrato nell'app",
   "pluginHasUpdate": "Aggiornamento",
   "pluginSignInAccount": "Accedi",
   "pluginSettingsEllipsis": "Impostazioni plugin…",

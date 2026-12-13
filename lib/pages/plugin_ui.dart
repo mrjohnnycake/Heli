@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import '../l10n/l10n.dart';
 import '../music/models.dart' as m;
 import '../music/source.dart';
+import '../plugin/builtin.dart';
 import '../plugin/locale.dart';
 import '../plugin/manifest.dart';
 import '../plugin/plugin_source.dart';
@@ -671,6 +672,12 @@ class OfficialPlugin {
     _ => '',
   };
 }
+
+/// The official catalog minus the plugins this app has built in.
+List<OfficialPlugin> get shownOfficialPlugins => [
+  for (final o in officialPlugins)
+    if (!builtinReplacesOfficial.contains(o.id)) o,
+];
 
 const officialPlugins = [
   OfficialPlugin(

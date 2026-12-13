@@ -432,6 +432,12 @@
     }
   },
   "pluginEnabledToast": "已启用「{name}」",
+  "pluginBuiltInNoInstall": "「{name}」已内置在应用中",
+  "@pluginBuiltInNoInstall": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
   "@pluginEnabledToast": {
     "placeholders": {
       "name": { "type": "String" }

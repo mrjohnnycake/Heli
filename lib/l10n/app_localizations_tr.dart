@@ -761,6 +761,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String pluginBuiltInNoInstall(String name) {
+    return '\"$name\" uygulamada yerleşik olarak bulunuyor';
+  }
+
+  @override
   String get pluginHasUpdate => 'Güncelleme';
 
   @override

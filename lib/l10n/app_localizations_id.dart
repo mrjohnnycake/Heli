@@ -761,6 +761,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String pluginBuiltInNoInstall(String name) {
+    return '\"$name\" sudah terpasang bawaan di aplikasi';
+  }
+
+  @override
   String get pluginHasUpdate => 'Ada pembaruan';
 
   @override

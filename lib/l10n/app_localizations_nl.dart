@@ -774,6 +774,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String pluginBuiltInNoInstall(String name) {
+    return '\"$name\" is ingebouwd in de app';
+  }
+
+  @override
   String get pluginHasUpdate => 'Update';
 
   @override

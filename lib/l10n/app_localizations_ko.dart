@@ -753,6 +753,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String pluginBuiltInNoInstall(String name) {
+    return '\"$name\"은(는) 앱에 내장되어 있습니다';
+  }
+
+  @override
   String get pluginHasUpdate => '업데이트';
 
   @override

@@ -241,6 +241,7 @@
   "pluginSignedInAs": "已登入 {name}",
   "pluginDisabledToast": "已停用「{name}」",
   "pluginEnabledToast": "已啟用「{name}」",
+  "pluginBuiltInNoInstall": "「{name}」已內建在應用程式中",
   "pluginHasUpdate": "有更新",
   "pluginSignInAccount": "登入帳號",
   "pluginSettingsEllipsis": "外掛設定…",

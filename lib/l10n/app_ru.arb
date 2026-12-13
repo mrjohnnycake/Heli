@@ -241,6 +241,7 @@
   "pluginSignedInAs": "Вход выполнен: {name}",
   "pluginDisabledToast": "«{name}» отключён",
   "pluginEnabledToast": "«{name}» включён",
+  "pluginBuiltInNoInstall": "«{name}» встроен в приложение",
   "pluginHasUpdate": "Обновление",
   "pluginSignInAccount": "Войти в аккаунт",
   "pluginSettingsEllipsis": "Настройки плагина…",

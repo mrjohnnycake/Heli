@@ -1,0 +1,41 @@
+{
+  "id": "mrjohnnycake.radio",
+  "name": "Internet Radio",
+  "version": "0.2.0",
+  "description": "Live internet radio from the Radio Browser directory: popular and trending stations, genres, countries, search and favorites.",
+  "author": "mrjohnnycake",
+  "icon": "icon.png",
+  "minAppVersion": "3.1.1",
+  "main": "index.js",
+  "permissions": {
+    "network": [
+      "*.api.radio-browser.info"
+    ]
+  },
+  "searchKinds": [
+    "tracks"
+  ],
+  "libraryKinds": [
+    "tracks"
+  ],
+  "libraryLabels": {
+    "tracks": {
+      "title": "My Stations",
+      "empty": "No stations yet",
+      "hint": "Tap the heart on a station to add it here.",
+      "sorts": {
+        "added": "",
+        "title": "",
+        "album": "Country"
+      }
+    }
+  },
+  "queue": false,
+  "settings": [
+    {
+      "key": "country",
+      "label": "Your country",
+      "help": "Two-letter country code (for example US or GB). Adds a Stations Near You row to Home."
+    }
+  ]
+}

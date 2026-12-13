@@ -242,6 +242,7 @@
   "pluginSignedInAs": "Zalogowano jako {name}",
   "pluginDisabledToast": "Wyłączono \"{name}\"",
   "pluginEnabledToast": "Włączono \"{name}\"",
+  "pluginBuiltInNoInstall": "„{name}\" jest wbudowany w aplikację",
   "pluginHasUpdate": "Aktualizacja",
   "pluginSignInAccount": "Zaloguj się",
   "pluginSettingsEllipsis": "Ustawienia wtyczki…",

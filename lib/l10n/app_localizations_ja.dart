@@ -752,6 +752,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String pluginBuiltInNoInstall(String name) {
+    return '「$name」はアプリに内蔵されています';
+  }
+
+  @override
   String get pluginHasUpdate => '更新あり';
 
   @override

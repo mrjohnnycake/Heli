@@ -751,6 +751,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String pluginBuiltInNoInstall(String name) {
+    return '「$name」已内置在应用中';
+  }
+
+  @override
   String get pluginHasUpdate => '有更新';
 
   @override
@@ -2888,6 +2893,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String pluginEnabledToast(String name) {
     return '已啟用「$name」';
+  }
+
+  @override
+  String pluginBuiltInNoInstall(String name) {
+    return '「$name」已內建在應用程式中';
   }
 
   @override

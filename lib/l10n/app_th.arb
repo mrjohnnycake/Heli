@@ -242,6 +242,7 @@
   "pluginSignedInAs": "เข้าสู่ระบบในชื่อ {name}",
   "pluginDisabledToast": "ปิดใช้งาน \"{name}\" แล้ว",
   "pluginEnabledToast": "เปิดใช้งาน \"{name}\" แล้ว",
+  "pluginBuiltInNoInstall": "\"{name}\" มีอยู่ในแอปแล้ว",
   "pluginHasUpdate": "มีอัปเดต",
   "pluginSignInAccount": "เข้าสู่ระบบ",
   "pluginSettingsEllipsis": "ตั้งค่าปลั๊กอิน…",

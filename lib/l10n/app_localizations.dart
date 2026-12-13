@@ -1501,6 +1501,12 @@ abstract class AppLocalizations {
   /// **'已启用「{name}」'**
   String pluginEnabledToast(String name);
 
+  /// No description provided for @pluginBuiltInNoInstall.
+  ///
+  /// In zh, this message translates to:
+  /// **'「{name}」已内置在应用中'**
+  String pluginBuiltInNoInstall(String name);
+
   /// No description provided for @pluginHasUpdate.
   ///
   /// In zh, this message translates to:

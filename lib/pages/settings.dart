@@ -1657,7 +1657,7 @@ class _PluginsTabState extends State<_PluginsTab> {
                 const SizedBox(width: 32),
                 _TextTab(
                   label: context.l10n.pluginTabOfficial,
-                  count: officialPlugins.length,
+                  count: shownOfficialPlugins.length,
                   selected: _official,
                   onTap: () => setState(() => _official = true),
                 ),
@@ -1767,7 +1767,7 @@ class _OfficialGrid extends StatelessWidget {
       for (final m in app.disabledPlugins.values) m.id,
     };
     final cards = <Widget>[
-      for (final o in officialPlugins)
+      for (final o in shownOfficialPlugins)
         _OfficialCard(plugin: o, installed: ids.contains(o.id)),
       const _LinkInstallCard(),
     ];
@@ -2353,6 +2353,7 @@ class _RunningCard extends StatelessWidget {
     final update = app.pluginUpdates[s.id];
     final origin = app.pluginUpdateOrigin(s.id);
     final ver = versionLabel(s.info.version);
+    final builtin = app.isBuiltinPlugin(s.id);
     final missing = missingServer(mf, s.setting);
     final _Status status = update != null
         ? (
@@ -2388,6 +2389,7 @@ class _RunningCard extends StatelessWidget {
       name: name,
       badges: [
         if (ver.isNotEmpty) UiBadge(ver),
+        if (builtin) UiBadge(l.sourceBuiltIn),
         if (isCurrent) UiBadge(l.sourceInUse, accented: true),
         if (update != null) UiBadge(l.pluginHasUpdate, accented: true),
       ],
@@ -2424,19 +2426,21 @@ class _RunningCard extends StatelessWidget {
           ],
           [
             MenuItem('pause', l.pluginDisable, onTap: disable),
-            if (!app.isSymlinkPlugin(s.id) &&
+            if (!builtin &&
+                !app.isSymlinkPlugin(s.id) &&
                 app.pluginLocalSources.containsKey(s.id))
               MenuItem(
                 'refresh',
                 l.pluginSyncLocal,
                 onTap: () => syncLocalPluginFlow(context, s.id, name),
               ),
-            MenuItem(
-              'download',
-              l.pluginCheckUpdate,
-              enabled: app.canCheckPluginUpdate(s.id),
-              onTap: () => _checkPluginUpdate(app, s.id, name),
-            ),
+            if (!builtin)
+              MenuItem(
+                'download',
+                l.pluginCheckUpdate,
+                enabled: app.canCheckPluginUpdate(s.id),
+                onTap: () => _checkPluginUpdate(app, s.id, name),
+              ),
             MenuItem(
               'folder',
               l.sourceShowInFileManager,
@@ -2448,14 +2452,15 @@ class _RunningCard extends StatelessWidget {
               onTap: () => _reloadPlugins(app),
             ),
           ],
-          [
-            MenuItem(
-              'trash',
-              l.pluginUninstallEllipsis,
-              danger: true,
-              onTap: () => _uninstall(context, s.id, name, s.dir),
-            ),
-          ],
+          if (!builtin)
+            [
+              MenuItem(
+                'trash',
+                l.pluginUninstallEllipsis,
+                danger: true,
+                onTap: () => _uninstall(context, s.id, name, s.dir),
+              ),
+            ],
         ],
       ),
     );
@@ -2477,6 +2482,7 @@ class _DisabledCard extends StatelessWidget {
     final update = app.pluginUpdates[mf.id];
     final origin = app.pluginUpdateOrigin(mf.id);
     final ver = versionLabel(mf.info.version);
+    final builtin = app.isBuiltinPlugin(mf.id);
     return _PluginCard(
       icon: PluginIcon(
         id: mf.id,
@@ -2488,6 +2494,7 @@ class _DisabledCard extends StatelessWidget {
       dim: true,
       badges: [
         if (ver.isNotEmpty) UiBadge(ver),
+        if (builtin) UiBadge(l.sourceBuiltIn),
         UiBadge(l.pluginDisabledBadge),
       ],
       author: mf.author.isEmpty ? mf.id : mf.author,
@@ -2524,33 +2531,36 @@ class _DisabledCard extends StatelessWidget {
               l.pluginDiagnostics,
               onTap: () => showPluginDiagnostics(context, dir: dir, name: name),
             ),
-            if (!app.isSymlinkPlugin(mf.id) &&
+            if (!builtin &&
+                !app.isSymlinkPlugin(mf.id) &&
                 app.pluginLocalSources.containsKey(mf.id))
               MenuItem(
                 'refresh',
                 l.pluginSyncLocal,
                 onTap: () => syncLocalPluginFlow(context, mf.id, name),
               ),
-            MenuItem(
-              'download',
-              l.pluginCheckUpdate,
-              enabled: app.canCheckPluginUpdate(mf.id),
-              onTap: () => _checkPluginUpdate(app, mf.id, name),
-            ),
+            if (!builtin)
+              MenuItem(
+                'download',
+                l.pluginCheckUpdate,
+                enabled: app.canCheckPluginUpdate(mf.id),
+                onTap: () => _checkPluginUpdate(app, mf.id, name),
+              ),
             MenuItem(
               'folder',
               l.sourceShowInFileManager,
               onTap: () => openExternal(dir),
             ),
           ],
-          [
-            MenuItem(
-              'trash',
-              l.pluginUninstallEllipsis,
-              danger: true,
-              onTap: () => _uninstall(context, mf.id, name, dir),
-            ),
-          ],
+          if (!builtin)
+            [
+              MenuItem(
+                'trash',
+                l.pluginUninstallEllipsis,
+                danger: true,
+                onTap: () => _uninstall(context, mf.id, name, dir),
+              ),
+            ],
         ],
       ),
     );

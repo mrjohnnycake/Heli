@@ -762,6 +762,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String pluginBuiltInNoInstall(String name) {
+    return '\"$name\" đã được tích hợp sẵn trong ứng dụng';
+  }
+
+  @override
   String get pluginHasUpdate => 'Có bản cập nhật';
 
   @override

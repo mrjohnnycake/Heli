@@ -242,6 +242,7 @@
   "pluginSignedInAs": "{name} olarak giriş yapıldı",
   "pluginDisabledToast": "\"{name}\" devre dışı bırakıldı",
   "pluginEnabledToast": "\"{name}\" etkinleştirildi",
+  "pluginBuiltInNoInstall": "\"{name}\" uygulamada yerleşik olarak bulunuyor",
   "pluginHasUpdate": "Güncelleme",
   "pluginSignInAccount": "Giriş Yap",
   "pluginSettingsEllipsis": "Eklenti Ayarları…",

@@ -912,13 +912,28 @@ Future<List<PluginSource>> startPlugins(
   Set<String> allowPrograms = const {},
   Set<String> disabled = const {},
   Map<String, PluginManifest>? skipped,
+  String? builtinRoot,
+  Set<String>? builtin,
 }) async {
-  final d = Directory(root);
-  if (!d.existsSync()) return [];
+  List<String> dirsIn(String root) {
+    final d = Directory(root);
+    if (!d.existsSync()) return [];
+    return [
+      for (final e in d.listSync())
+        if (e is Directory && !p.basename(e.path).startsWith('.')) e.path,
+    ]..sort();
+  }
+
+  // Built-in plugins first, so they own their ids
+  final shipped = builtinRoot == null ? const <String>[] : dirsIn(builtinRoot);
+  final shippedIds = {for (final dir in shipped) _idIn(dir)};
+  builtin?.addAll(shippedIds);
   final dirs = [
-    for (final e in d.listSync())
-      if (e is Directory && !p.basename(e.path).startsWith('.')) e.path,
-  ]..sort();
+    ...shipped,
+    // An installed copy of a built-in plugin is left alone, not loaded
+    for (final dir in dirsIn(root))
+      if (!shippedIds.contains(_idIn(dir))) dir,
+  ];
   final out = <PluginSource>[];
   final ids = <String>{};
   for (final dir in dirs) {

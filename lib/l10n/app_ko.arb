@@ -241,6 +241,7 @@
   "pluginSignedInAs": "{name}(으)로 로그인됨",
   "pluginDisabledToast": "\"{name}\" 비활성화됨",
   "pluginEnabledToast": "\"{name}\" 활성화됨",
+  "pluginBuiltInNoInstall": "\"{name}\"은(는) 앱에 내장되어 있습니다",
   "pluginHasUpdate": "업데이트",
   "pluginSignInAccount": "계정 로그인",
   "pluginSettingsEllipsis": "플러그인 설정…",

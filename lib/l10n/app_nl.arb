@@ -242,6 +242,7 @@
   "pluginSignedInAs": "Ingelogd als {name}",
   "pluginDisabledToast": "\"{name}\" uitgeschakeld",
   "pluginEnabledToast": "\"{name}\" ingeschakeld",
+  "pluginBuiltInNoInstall": "\"{name}\" is ingebouwd in de app",
   "pluginHasUpdate": "Update",
   "pluginSignInAccount": "Inloggen",
   "pluginSettingsEllipsis": "Plug-ininstellingen…",

@@ -242,6 +242,7 @@
   "pluginSignedInAs": "Masuk sebagai {name}",
   "pluginDisabledToast": "\"{name}\" dinonaktifkan",
   "pluginEnabledToast": "\"{name}\" diaktifkan",
+  "pluginBuiltInNoInstall": "\"{name}\" sudah terpasang bawaan di aplikasi",
   "pluginHasUpdate": "Ada pembaruan",
   "pluginSignInAccount": "Masuk akun",
   "pluginSettingsEllipsis": "Pengaturan plugin…",

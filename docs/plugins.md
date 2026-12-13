@@ -78,6 +78,12 @@ Put the folder in the plugin directory (see the next section; Settings → Plugi
 
 You can symlink the plugin folder into place during development. Folders whose names start with `.` are ignored.
 
+### Built-in plugins
+
+Plex (`plex`) and Internet Radio (`mrjohnnycake.radio`) ship inside the app, in the repo's `builtin/` folder, bundled as assets (each folder is listed under `flutter: assets:` in `pubspec.yaml`). They load before installed plugins and own their ids: an installed plugin with the same id is ignored, and installing one is refused. They can be disabled in Settings like any plugin, but not uninstalled or updated from a link; they change with the app. Their data still lives in `plugin-data/<id>/`.
+
+To add one, put its folder in `builtin/`, list it (and any subfolders) in `pubspec.yaml`, and drop any official catalog entry it replaces into `builtinReplacesOfficial` in `lib/plugin/builtin.dart`.
+
 ## Installing plugins
 
 Under Settings → Plugins → Install Plugin, paste any of these links:

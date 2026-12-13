@@ -241,6 +241,7 @@
   "pluginSignedInAs": "Angemeldet als {name}",
   "pluginDisabledToast": "„{name}“ deaktiviert",
   "pluginEnabledToast": "„{name}“ aktiviert",
+  "pluginBuiltInNoInstall": "„{name}\" ist in die App eingebaut",
   "pluginHasUpdate": "Update",
   "pluginSignInAccount": "Anmelden",
   "pluginSettingsEllipsis": "Plugin-Einstellungen…",

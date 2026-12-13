@@ -241,6 +241,7 @@
   "pluginSignedInAs": "{name} としてログイン中",
   "pluginDisabledToast": "「{name}」を無効化しました",
   "pluginEnabledToast": "「{name}」を有効化しました",
+  "pluginBuiltInNoInstall": "「{name}」はアプリに内蔵されています",
   "pluginHasUpdate": "更新あり",
   "pluginSignInAccount": "アカウントにログイン",
   "pluginSettingsEllipsis": "プラグイン設定…",

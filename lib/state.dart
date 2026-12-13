@@ -32,6 +32,7 @@ import 'music/replay_gain.dart';
 import 'music/scrobble.dart';
 import 'music/source.dart';
 import 'player_state_store.dart';
+import 'plugin/builtin.dart';
 import 'plugin/cache_invalidation.dart';
 import 'plugin/diagnostics.dart';
 import 'plugin/installer.dart';
@@ -828,12 +829,15 @@ class AppState extends ChangeNotifier {
     final failed = <String, String>{};
     final failedDetails = <String, String>{};
     final skipped = <String, PluginManifest>{};
+    final builtin = <String>{};
     final list = await startPlugins(
       pluginsDir(),
       dataRoot: p.join(supportDir(), 'plugin-data'),
       allowPrograms: allowPrograms,
       disabled: _disabledIds,
       skipped: skipped,
+      builtinRoot: builtinPluginsDir(),
+      builtin: builtin,
       failed: failed,
       failedDetails: failedDetails,
       onLog: _pluginConsole,
@@ -861,6 +865,7 @@ class AppState extends ChangeNotifier {
     }
     pluginErrors = failed;
     disabledPlugins = skipped;
+    builtinPlugins = builtin;
     if (!pluginsLoaded) {
       pluginsLoaded = true;
       _pickStart();
@@ -1043,6 +1048,13 @@ class AppState extends ChangeNotifier {
       if ('${e.value}'.isNotEmpty) '${e.key}': p.normalize('${e.value}'),
   };
 
+  /// Ids of the plugins that ship inside the app (see plugin/builtin.dart).
+  Set<String> builtinPlugins = const {};
+
+  /// A plugin that ships with the app: it can be disabled, but not
+  /// uninstalled, updated or replaced.
+  bool isBuiltinPlugin(String id) => builtinPlugins.contains(id);
+
   /// Whether the installed plugin with [id] is a symlinked directory.
   bool isSymlinkPlugin(String id) {
     final dir = _installedDir(id);
@@ -1078,6 +1090,7 @@ class AppState extends ChangeNotifier {
   /// Whether [id] can be checked for updates: installed from a GitHub repo or Release,
   /// or declaring a GitHub repository in plugin.json. When a branch was installed there's no such thing as a "new version".
   bool canCheckPluginUpdate(String id) {
+    if (isBuiltinPlugin(id)) return false;
     final gh = parseGitHub(pluginUpdateOrigin(id) ?? '');
     return gh != null && gh.ref == null;
   }
@@ -1090,6 +1103,7 @@ class AppState extends ChangeNotifier {
   /// Checks one plugin for a new Release. Returns the new version, or null when it's up to date.
   /// Throws [InstallError] when GitHub can't be reached.
   Future<String?> checkPluginUpdate(String id) async {
+    if (isBuiltinPlugin(id)) return null;
     final gh = parseGitHub(pluginUpdateOrigin(id) ?? '');
     final cur = _manifestOf(id)?.info.version;
     if (gh == null || gh.ref != null || cur == null) return null;
@@ -1216,6 +1230,9 @@ class AppState extends ChangeNotifier {
   /// ([pluginIdConflict]) installs it fresh: the old one's settings, sign-in state and granted permissions are cleared.
   Future<void> installPluginPackage(PluginPackage pkg) async {
     final id = pkg.manifest.id;
+    if (isBuiltinPlugin(id)) {
+      throw InstallError(L.pluginBuiltInNoInstall(pkg.manifest.info.name));
+    }
     final old = _installedDir(id);
     final replace = pluginIdConflict(pkg) != null;
     // Stop the old plugin first so its isolate and child processes release any file handles before swapping files.
@@ -1316,6 +1333,7 @@ class AppState extends ChangeNotifier {
 
   /// Uninstalls a plugin: deletes the plugin directory and its data (settings, sign-in state, cache).
   Future<void> uninstallPlugin(String id, String dir) async {
+    if (isBuiltinPlugin(id)) return;
     _closePluginUiForId(id);
     if (_sourceId == id) setSource('local');
     if (id.isNotEmpty) {
