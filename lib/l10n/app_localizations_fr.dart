@@ -604,6 +604,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Lire les fichiers audio stockés sur votre ordinateur';
 
   @override
+  String get sourceLocalDisable => 'Désactiver la musique locale';
+
+  @override
   String get sourceBuiltIn => 'Intégré';
 
   @override

@@ -198,6 +198,7 @@
   "sourceMusicSource": "Musikquelle",
   "sourceLocal": "Lokale Musik",
   "sourceLocalDesc": "Audiodateien auf diesem Computer abspielen",
+  "sourceLocalDisable": "Lokale Musik deaktivieren",
   "sourceBuiltIn": "Integriert",
   "sourceInUse": "Aktiv",
   "sourceScanning": "Wird gescannt…",

@@ -199,6 +199,7 @@
   "sourceMusicSource": "Müzik Kaynağı",
   "sourceLocal": "Yerel Müzik",
   "sourceLocalDesc": "Bilgisayarınızdaki ses dosyalarını çalın",
+  "sourceLocalDisable": "Yerel Müziği Devre Dışı Bırak",
   "sourceBuiltIn": "Yerleşik",
   "sourceInUse": "Etkin",
   "sourceScanning": "Taranıyor…",

@@ -199,6 +199,7 @@
   "sourceMusicSource": "Nguồn nhạc",
   "sourceLocal": "Nhạc trên máy",
   "sourceLocalDesc": "Phát tệp âm thanh lưu trên máy tính của bạn",
+  "sourceLocalDisable": "Tắt nhạc trên máy",
   "sourceBuiltIn": "Tích hợp sẵn",
   "sourceInUse": "Đang dùng",
   "sourceScanning": "Đang quét…",

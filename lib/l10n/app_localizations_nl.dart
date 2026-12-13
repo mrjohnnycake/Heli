@@ -601,6 +601,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sourceLocalDesc => 'Speel audiobestanden op je computer af';
 
   @override
+  String get sourceLocalDisable => 'Lokale muziek uitschakelen';
+
+  @override
   String get sourceBuiltIn => 'Ingebouwd';
 
   @override

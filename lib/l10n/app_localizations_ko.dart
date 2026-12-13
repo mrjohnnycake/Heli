@@ -595,6 +595,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sourceLocalDesc => '컴퓨터에 저장된 음악 파일 재생';
 
   @override
+  String get sourceLocalDisable => '로컬 음악 사용 안 함';
+
+  @override
   String get sourceBuiltIn => '내장';
 
   @override

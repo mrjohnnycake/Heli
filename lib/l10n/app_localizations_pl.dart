@@ -597,6 +597,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sourceLocalDesc => 'Odtwarzaj pliki audio zapisane na komputerze';
 
   @override
+  String get sourceLocalDisable => 'Wyłącz muzykę lokalną';
+
+  @override
   String get sourceBuiltIn => 'Wbudowane';
 
   @override

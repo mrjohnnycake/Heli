@@ -597,6 +597,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get sourceLocalDesc => 'เล่นไฟล์เสียงที่เก็บอยู่ในคอมพิวเตอร์ของคุณ';
 
   @override
+  String get sourceLocalDisable => 'ปิดใช้งานเพลงในเครื่อง';
+
+  @override
   String get sourceBuiltIn => 'ในตัว';
 
   @override

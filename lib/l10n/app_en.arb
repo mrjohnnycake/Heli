@@ -198,6 +198,7 @@
   "sourceMusicSource": "Music Source",
   "sourceLocal": "Local Music",
   "sourceLocalDesc": "Play audio files stored on your computer",
+  "sourceLocalDisable": "Disable Local Music",
   "sourceBuiltIn": "Built-in",
   "sourceInUse": "Active",
   "sourceScanning": "Scanning…",

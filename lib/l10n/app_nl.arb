@@ -199,6 +199,7 @@
   "sourceMusicSource": "Muziekbron",
   "sourceLocal": "Lokale muziek",
   "sourceLocalDesc": "Speel audiobestanden op je computer af",
+  "sourceLocalDisable": "Lokale muziek uitschakelen",
   "sourceBuiltIn": "Ingebouwd",
   "sourceInUse": "Actief",
   "sourceScanning": "Scannen…",

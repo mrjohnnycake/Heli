@@ -600,6 +600,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get sourceLocalDesc => 'Phát tệp âm thanh lưu trên máy tính của bạn';
 
   @override
+  String get sourceLocalDisable => 'Tắt nhạc trên máy';
+
+  @override
   String get sourceBuiltIn => 'Tích hợp sẵn';
 
   @override

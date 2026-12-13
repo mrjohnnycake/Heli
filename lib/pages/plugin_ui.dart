@@ -566,9 +566,11 @@ const errorColor = Color(0xFFFF8589);
 /// Plugins that can be a music source: provide a library or search. Plugins that only add lyrics etc. don't count.
 bool isMusicSource(PluginSource s) => s.can(Op.library) || s.can(Op.search);
 
-/// Selectable music sources: local music first, then running plugins.
+/// Selectable music sources: local music first (unless turned off and not in
+/// use), then running plugins.
 List<({String id, String name})> musicSources(AppState app) => [
-  (id: 'local', name: L.sourceLocal),
+  if (app.localEnabled || app.sourceId == 'local')
+    (id: 'local', name: L.sourceLocal),
   for (final s in app.plugins)
     if (isMusicSource(s) || app.sourceId == s.id)
       (id: s.id, name: s.tr(s.info.name)),

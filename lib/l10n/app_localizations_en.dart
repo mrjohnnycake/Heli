@@ -598,6 +598,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceLocalDesc => 'Play audio files stored on your computer';
 
   @override
+  String get sourceLocalDisable => 'Disable Local Music';
+
+  @override
   String get sourceBuiltIn => 'Built-in';
 
   @override

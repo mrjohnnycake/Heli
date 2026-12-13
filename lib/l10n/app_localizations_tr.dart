@@ -601,6 +601,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sourceLocalDesc => 'Bilgisayarınızdaki ses dosyalarını çalın';
 
   @override
+  String get sourceLocalDisable => 'Yerel Müziği Devre Dışı Bırak';
+
+  @override
   String get sourceBuiltIn => 'Yerleşik';
 
   @override

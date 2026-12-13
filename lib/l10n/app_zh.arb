@@ -325,6 +325,7 @@
   "sourceMusicSource": "音乐来源",
   "sourceLocal": "本地音乐",
   "sourceLocalDesc": "播放电脑上的音乐文件",
+  "sourceLocalDisable": "停用本地音乐",
   "sourceBuiltIn": "内置",
   "sourceInUse": "正在使用",
   "sourceScanning": "正在扫描…",

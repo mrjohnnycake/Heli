@@ -198,6 +198,7 @@
   "sourceMusicSource": "Источник музыки",
   "sourceLocal": "Локальная музыка",
   "sourceLocalDesc": "Воспроизведение аудиофайлов с компьютера",
+  "sourceLocalDisable": "Отключить локальную музыку",
   "sourceBuiltIn": "Встроенный",
   "sourceInUse": "Активен",
   "sourceScanning": "Сканирование…",

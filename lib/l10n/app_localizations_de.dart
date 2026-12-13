@@ -600,6 +600,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sourceLocalDesc => 'Audiodateien auf diesem Computer abspielen';
 
   @override
+  String get sourceLocalDisable => 'Lokale Musik deaktivieren';
+
+  @override
   String get sourceBuiltIn => 'Integriert';
 
   @override

@@ -472,6 +472,11 @@ class AppState extends ChangeNotifier {
   /// Hydrates the local library from disk cache immediately, then runs an incremental scan
   /// only when local mode is active at startup (plugin mode defers disk scanning until needed).
   Future<void> initLocalLibrary() async {
+    if (!localEnabled) {
+      // Turned off: no index, no scan; picking it later still loads on demand
+      _localDeferred = true;
+      return;
+    }
     hydrateLocalLibrary();
     if (localMode) {
       _localDeferred = false;
@@ -984,6 +989,31 @@ class AppState extends ChangeNotifier {
   Set<String> get _disabledIds => {
     for (final x in _prefs()['disabledPlugins'] as List? ?? const []) '$x',
   };
+
+  /// Local music is offered as a source. Off for people who only stream: it
+  /// leaves the source lists and isn't scanned. It still stands in when no
+  /// plugin source is left, since something has to be the source.
+  bool _localEnabled = _prefs()['localMusic'] != false;
+  bool get localEnabled => _localEnabled;
+
+  /// Turns local music on or off. Turning it off while it's the source moves
+  /// to the first plugin music source, if there is one.
+  void setLocalEnabled(bool on) {
+    if (on == _localEnabled) return;
+    _localEnabled = on;
+    _savePrefs({'localMusic': on});
+    if (!on) {
+      cancelScan();
+      if (sourceId == 'local') {
+        final next = sources.all
+            .whereType<PluginSource>()
+            .where((s) => s.can(Op.library) || s.can(Op.search))
+            .firstOrNull;
+        if (next != null) setSource(next.id);
+      }
+    }
+    notifyListeners();
+  }
 
   /// Enables or disables a plugin. Disabling the current music source switches back to local music.
   Future<void> setPluginEnabled(String id, bool on) async {

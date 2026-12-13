@@ -600,6 +600,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get sourceLocalDesc => 'Putar file audio di komputer Anda';
 
   @override
+  String get sourceLocalDisable => 'Nonaktifkan musik lokal';
+
+  @override
   String get sourceBuiltIn => 'Bawaan';
 
   @override

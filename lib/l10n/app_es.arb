@@ -198,6 +198,7 @@
   "sourceMusicSource": "Fuente de música",
   "sourceLocal": "Música local",
   "sourceLocalDesc": "Reproduce archivos de audio de tu ordenador",
+  "sourceLocalDisable": "Desactivar música local",
   "sourceBuiltIn": "Integrado",
   "sourceInUse": "En uso",
   "sourceScanning": "Escaneando…",

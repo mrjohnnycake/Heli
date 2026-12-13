@@ -2139,7 +2139,7 @@ class _PluginCard extends StatelessWidget {
   }
 }
 
-/// Local music: the built-in music source, can't be disabled.
+/// Local music: the built-in music source. Can be turned off like a plugin.
 class _LocalCard extends StatelessWidget {
   const _LocalCard();
 
@@ -2149,41 +2149,76 @@ class _LocalCard extends StatelessWidget {
     final l = context.l10n;
     final isCurrent = app.sourceId == 'local';
     final albums = app.libraryAlbums.length;
+    final on = app.localEnabled;
 
     return _PluginCard(
-      icon: SourceIcon(id: 'local', name: l.sourceLocal, size: 48),
+      icon: Opacity(
+        opacity: on ? 1 : 0.45,
+        child: SourceIcon(id: 'local', name: l.sourceLocal, size: 48),
+      ),
       name: l.sourceLocal,
+      dim: !on,
       badges: [
         UiBadge(l.sourceBuiltIn),
+        if (!on) UiBadge(l.pluginDisabledBadge),
         if (isCurrent) UiBadge(l.sourceInUse, accented: true),
       ],
       author: 'YesPlayMusic',
       description: l.sourceLocalDesc,
-      status: (
-        icon: 'folder',
-        text: app.scanning
-            ? scanningLabel(app)
-            : app.musicFolders.isEmpty
-            ? l.sourceNoFolders
-            : l.sourceFolderAlbums(app.musicFolders.length, albums),
-        color: null,
-      ),
-      onSettings: () => _showLocalSettings(context),
-      menu: () => MenuSpec(
-        groups: [
-          [
-            MenuItem(
-              'plus',
-              l.sourceAddFolderEllipsis,
-              onTap: () => _addFolder(app),
+      actions: [
+        if (!on)
+          Btn(
+            label: l.actionEnable,
+            size: BtnSize.s,
+            onTap: () {
+              app.setLocalEnabled(true);
+              showToast(L.pluginEnabledToast(l.sourceLocal));
+            },
+          ),
+      ],
+      status: !on
+          ? (icon: 'pause', text: l.pluginDisabledBadge, color: null)
+          : (
+              icon: 'folder',
+              text: app.scanning
+                  ? scanningLabel(app)
+                  : app.musicFolders.isEmpty
+                  ? l.sourceNoFolders
+                  : l.sourceFolderAlbums(app.musicFolders.length, albums),
+              color: null,
             ),
-            if (app.scanning)
-              MenuItem('close', l.sourceCancelScan, onTap: app.cancelScan)
-            else
-              MenuItem('repeat', l.sourceRescan, onTap: app.rescanLibrary),
-          ],
-        ],
-      ),
+      onSettings: () => _showLocalSettings(context),
+      menu: !on
+          ? null
+          : () => MenuSpec(
+              groups: [
+                [
+                  MenuItem(
+                    'plus',
+                    l.sourceAddFolderEllipsis,
+                    onTap: () => _addFolder(app),
+                  ),
+                  if (app.scanning)
+                    MenuItem('close', l.sourceCancelScan, onTap: app.cancelScan)
+                  else
+                    MenuItem(
+                      'repeat',
+                      l.sourceRescan,
+                      onTap: app.rescanLibrary,
+                    ),
+                ],
+                [
+                  MenuItem(
+                    'pause',
+                    l.sourceLocalDisable,
+                    onTap: () {
+                      app.setLocalEnabled(false);
+                      showToast(L.pluginDisabledToast(l.sourceLocal));
+                    },
+                  ),
+                ],
+              ],
+            ),
     );
   }
 }

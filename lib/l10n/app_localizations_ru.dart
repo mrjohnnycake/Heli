@@ -598,6 +598,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sourceLocalDesc => 'Воспроизведение аудиофайлов с компьютера';
 
   @override
+  String get sourceLocalDisable => 'Отключить локальную музыку';
+
+  @override
   String get sourceBuiltIn => 'Встроенный';
 
   @override

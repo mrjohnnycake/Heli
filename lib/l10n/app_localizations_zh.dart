@@ -593,6 +593,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sourceLocalDesc => '播放电脑上的音乐文件';
 
   @override
+  String get sourceLocalDisable => '停用本地音乐';
+
+  @override
   String get sourceBuiltIn => '内置';
 
   @override
@@ -2728,6 +2731,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get sourceLocalDesc => '播放電腦上的音樂檔案';
+
+  @override
+  String get sourceLocalDisable => '停用本機音樂';
 
   @override
   String get sourceBuiltIn => '內建';

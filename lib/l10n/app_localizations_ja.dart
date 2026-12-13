@@ -594,6 +594,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sourceLocalDesc => 'PC 内の音楽ファイルを再生';
 
   @override
+  String get sourceLocalDisable => 'ローカル音楽を無効にする';
+
+  @override
   String get sourceBuiltIn => '内蔵';
 
   @override

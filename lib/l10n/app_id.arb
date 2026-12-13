@@ -199,6 +199,7 @@
   "sourceMusicSource": "Sumber musik",
   "sourceLocal": "Musik lokal",
   "sourceLocalDesc": "Putar file audio di komputer Anda",
+  "sourceLocalDisable": "Nonaktifkan musik lokal",
   "sourceBuiltIn": "Bawaan",
   "sourceInUse": "Aktif",
   "sourceScanning": "Memindai…",

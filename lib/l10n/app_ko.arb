@@ -198,6 +198,7 @@
   "sourceMusicSource": "음악 소스",
   "sourceLocal": "로컬 음악",
   "sourceLocalDesc": "컴퓨터에 저장된 음악 파일 재생",
+  "sourceLocalDisable": "로컬 음악 사용 안 함",
   "sourceBuiltIn": "내장",
   "sourceInUse": "사용 중",
   "sourceScanning": "스캔 중…",

@@ -1249,6 +1249,12 @@ abstract class AppLocalizations {
   /// **'播放电脑上的音乐文件'**
   String get sourceLocalDesc;
 
+  /// No description provided for @sourceLocalDisable.
+  ///
+  /// In zh, this message translates to:
+  /// **'停用本地音乐'**
+  String get sourceLocalDisable;
+
   /// No description provided for @sourceBuiltIn.
   ///
   /// In zh, this message translates to:

@@ -198,6 +198,7 @@
   "sourceMusicSource": "音樂來源",
   "sourceLocal": "本機音樂",
   "sourceLocalDesc": "播放電腦上的音樂檔案",
+  "sourceLocalDisable": "停用本機音樂",
   "sourceBuiltIn": "內建",
   "sourceInUse": "使用中",
   "sourceScanning": "正在掃描…",

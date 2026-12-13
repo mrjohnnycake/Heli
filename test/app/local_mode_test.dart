@@ -30,6 +30,37 @@ void main() {
   });
   tearDown(() => app.dispose());
 
+  test(
+    'local music can be turned off and back on, and is remembered',
+    () async {
+      expect(app.localEnabled, isTrue);
+      app.setSource('remote');
+      app.setLocalEnabled(false);
+      expect(app.localEnabled, isFalse);
+      expect(app.sourceId, 'remote', reason: 'a plugin source stays put');
+
+      final again = AppState();
+      addTearDown(again.dispose);
+      expect(again.localEnabled, isFalse);
+      await again.initLocalLibrary();
+      expect(again.local, isNull, reason: 'turned off: no index, no scan');
+
+      app.setLocalEnabled(true);
+      expect(app.localEnabled, isTrue);
+      final back = AppState();
+      addTearDown(back.dispose);
+      expect(back.localEnabled, isTrue);
+    },
+  );
+
+  test('turning local music off while it plays as the source keeps it as the fallback', () {
+    app.setSource('local');
+    // No plugin music source is loaded here, so local stands in
+    app.setLocalEnabled(false);
+    expect(app.sourceId, 'local');
+    app.setLocalEnabled(true);
+  });
+
   test('本地模式：没有首页和发现，⌘1～4 只对应音乐库和搜索', () {
     app.setSource('local');
     expect(app.localMode, isTrue);

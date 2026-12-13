@@ -198,6 +198,7 @@
   "sourceMusicSource": "音楽ソース",
   "sourceLocal": "ローカル音楽",
   "sourceLocalDesc": "PC 内の音楽ファイルを再生",
+  "sourceLocalDisable": "ローカル音楽を無効にする",
   "sourceBuiltIn": "内蔵",
   "sourceInUse": "使用中",
   "sourceScanning": "スキャン中…",

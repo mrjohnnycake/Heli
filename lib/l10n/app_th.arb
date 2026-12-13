@@ -199,6 +199,7 @@
   "sourceMusicSource": "แหล่งเพลง",
   "sourceLocal": "เพลงในเครื่อง",
   "sourceLocalDesc": "เล่นไฟล์เสียงที่เก็บอยู่ในคอมพิวเตอร์ของคุณ",
+  "sourceLocalDisable": "ปิดใช้งานเพลงในเครื่อง",
   "sourceBuiltIn": "ในตัว",
   "sourceInUse": "กำลังใช้งาน",
   "sourceScanning": "กำลังสแกน…",

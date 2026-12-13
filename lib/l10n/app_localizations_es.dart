@@ -601,6 +601,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sourceLocalDesc => 'Reproduce archivos de audio de tu ordenador';
 
   @override
+  String get sourceLocalDisable => 'Desactivar música local';
+
+  @override
   String get sourceBuiltIn => 'Integrado';
 
   @override
