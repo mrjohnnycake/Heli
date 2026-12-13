@@ -8,6 +8,7 @@
   "main": "index.js",
   "icon": "icon.png",
   "playback": "stream",
+  "greetByName": false,
   "permissions": {
     "network": ["{setting:server}"]
   },

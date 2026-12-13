@@ -911,12 +911,18 @@ class SourceInfo {
     this.libraryKinds,
     this.libraryLabels = const {},
     this.queue = true,
+    this.greetByName = true,
   });
   final String id, name, version;
 
   /// Whether the queue means anything for this source's tracks. False (plugin.json
   /// `"queue": false`, e.g. live radio) hides the queue while one of them plays.
   final bool queue;
+
+  /// Whether Home's greeting adds the signed-in account's name ("Good
+  /// evening, Name"). plugin.json `"greetByName": false` keeps it to the
+  /// greeting alone; the name still shows elsewhere, e.g. Settings.
+  final bool greetByName;
   final Playback playback;
   final List<Setting> settings;
 
@@ -943,6 +949,7 @@ class SourceInfo {
         ? _searchKinds(j['libraryKinds'])
         : null,
     queue: j['queue'] != false,
+    greetByName: j['greetByName'] != false,
     libraryLabels: {
       if (j['libraryLabels'] is Map)
         for (final e in (j['libraryLabels'] as Map).entries)

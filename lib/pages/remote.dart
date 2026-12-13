@@ -603,7 +603,9 @@ class RemoteHomePage extends StatelessWidget {
     final l = context.l10n;
     final locale = Localizations.localeOf(context);
     final s = _src(context, source);
-    final name = app.accounts[source]?.name ?? '';
+    final name = s?.info.greetByName == false
+        ? ''
+        : app.accounts[source]?.name ?? '';
     final now = DateTime.now();
     final g = greet(now, l);
     final sep = (locale.languageCode == 'zh' || locale.languageCode == 'ja')
