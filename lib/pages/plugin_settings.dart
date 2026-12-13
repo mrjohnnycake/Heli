@@ -266,6 +266,7 @@ class _PluginSettingsState extends State<_PluginSettings> {
     final l = context.l10n;
     final r = widget.running;
     final isCurrent = app.sourceId == _mf.id;
+    final builtin = app.isBuiltinPlugin(_mf.id);
     final localSource = app.isSymlinkPlugin(_mf.id)
         ? null
         : app.pluginLocalSources[_mf.id];
@@ -355,35 +356,38 @@ class _PluginSettingsState extends State<_PluginSettings> {
                       ),
                     ),
                   ],
-                  const SizedBox(height: 28),
-                  sectionLabel(l.pluginSectionUpdates),
-                  const SizedBox(height: 12),
-                  PermRow(
-                    icon: 'download',
-                    title: l.pluginAutoUpdate,
-                    detail: _updatable
-                        ? l.pluginAutoUpdateDetail
-                        : l.pluginAutoUpdateUnsupported,
-                    trailing: Toggle(
-                      value: _updatable && _autoUpdate,
-                      onChanged: _updatable
-                          ? (v) => setState(() => _autoUpdate = v)
-                          : null,
-                    ),
-                  ),
-                  if (localSource != null) ...[
-                    const SizedBox(height: 16),
+                  // Built-in plugins change with the app: nothing to update or sync
+                  if (!builtin) ...[
+                    const SizedBox(height: 28),
+                    sectionLabel(l.pluginSectionUpdates),
+                    const SizedBox(height: 12),
                     PermRow(
-                      icon: 'folder',
-                      title: l.pluginSyncLocal,
-                      detail: localSource,
-                      trailing: Btn(
-                        label: _syncing ? l.pluginSyncing : l.actionSync,
-                        size: BtnSize.s,
-                        enabled: !_syncing,
-                        onTap: _syncLocal,
+                      icon: 'download',
+                      title: l.pluginAutoUpdate,
+                      detail: _updatable
+                          ? l.pluginAutoUpdateDetail
+                          : l.pluginAutoUpdateUnsupported,
+                      trailing: Toggle(
+                        value: _updatable && _autoUpdate,
+                        onChanged: _updatable
+                            ? (v) => setState(() => _autoUpdate = v)
+                            : null,
                       ),
                     ),
+                    if (localSource != null) ...[
+                      const SizedBox(height: 16),
+                      PermRow(
+                        icon: 'folder',
+                        title: l.pluginSyncLocal,
+                        detail: localSource,
+                        trailing: Btn(
+                          label: _syncing ? l.pluginSyncing : l.actionSync,
+                          size: BtnSize.s,
+                          enabled: !_syncing,
+                          onTap: _syncLocal,
+                        ),
+                      ),
+                    ],
                   ],
                   if (r == null) ...[
                     const SizedBox(height: 20),

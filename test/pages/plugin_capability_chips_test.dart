@@ -103,6 +103,35 @@ void main() {
     await _closeDialog(t);
   });
 
+  testWidgets('built-in plugin settings have no update section', (t) async {
+    final app = AppState();
+    addTearDown(app.dispose);
+    final temp = Directory.systemTemp.createTempSync('ypm_builtin_test_');
+    addTearDown(() {
+      try {
+        temp.deleteSync(recursive: true);
+      } catch (_) {}
+    });
+    final dir = _writeNavPlugin(temp.path);
+    final mf = PluginManifest.parse(
+      File(p.join(dir, 'plugin.json')).readAsStringSync(),
+    );
+    final probe = await _boot(t, app);
+
+    showPluginSettings(probe.currentContext!, mf, dir);
+    await _frames(t);
+    expect(find.text('自动更新'), findsOneWidget);
+    await _closeDialog(t);
+
+    app.builtinPlugins = {mf.id};
+    showPluginSettings(probe.currentContext!, mf, dir);
+    await _frames(t);
+    expect(find.text('自动更新'), findsNothing);
+    expect(find.text('更新'), findsNothing);
+    expect(t.takeException(), isNull);
+    await _closeDialog(t);
+  });
+
   testWidgets('plugin install review ignores legacy navigation entries', (
     t,
   ) async {
