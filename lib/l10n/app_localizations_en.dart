@@ -2210,4 +2210,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Console output, lifecycle events, and call results from this app session will appear here';
+
+  @override
+  String get menuEditTrack => 'Edit';
+
+  @override
+  String get editTrackCover => 'Artwork';
+
+  @override
+  String get editTrackChooseImage => 'Choose Image…';
+
+  @override
+  String get editTrackOriginalImage => 'Use Original';
+
+  @override
+  String get editTrackGenres => 'Genres';
+
+  @override
+  String get editTrackGenresHint =>
+      'Click a genre to hide it, click again to bring it back.';
+
+  @override
+  String get editTrackNoGenres => 'No genres found for this one.';
+
+  @override
+  String get editTrackCustom => 'Your genres';
+
+  @override
+  String get editTrackCustomPlaceholder =>
+      'Separate with commas, e.g. Jazz, Lounge';
 }

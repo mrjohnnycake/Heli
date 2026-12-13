@@ -3876,6 +3876,60 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'本次应用运行期间的控制台输出、生命周期事件和调用结果会显示在这里'**
   String get pluginDiagnosticsEmptySub;
+
+  /// No description provided for @menuEditTrack.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑'**
+  String get menuEditTrack;
+
+  /// No description provided for @editTrackCover.
+  ///
+  /// In zh, this message translates to:
+  /// **'封面'**
+  String get editTrackCover;
+
+  /// No description provided for @editTrackChooseImage.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择图片…'**
+  String get editTrackChooseImage;
+
+  /// No description provided for @editTrackOriginalImage.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用原图'**
+  String get editTrackOriginalImage;
+
+  /// No description provided for @editTrackGenres.
+  ///
+  /// In zh, this message translates to:
+  /// **'流派'**
+  String get editTrackGenres;
+
+  /// No description provided for @editTrackGenresHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'点击流派可隐藏，再次点击恢复。'**
+  String get editTrackGenresHint;
+
+  /// No description provided for @editTrackNoGenres.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有找到流派。'**
+  String get editTrackNoGenres;
+
+  /// No description provided for @editTrackCustom.
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义流派'**
+  String get editTrackCustom;
+
+  /// No description provided for @editTrackCustomPlaceholder.
+  ///
+  /// In zh, this message translates to:
+  /// **'用逗号分隔，例如 爵士, 沙发音乐'**
+  String get editTrackCustomPlaceholder;
 }
 
 class _AppLocalizationsDelegate

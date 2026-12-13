@@ -2209,4 +2209,33 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Output konsol, peristiwa siklus hidup, dan hasil panggilan dari sesi ini akan muncul di sini';
+
+  @override
+  String get menuEditTrack => 'Edit';
+
+  @override
+  String get editTrackCover => 'Sampul';
+
+  @override
+  String get editTrackChooseImage => 'Pilih Gambar…';
+
+  @override
+  String get editTrackOriginalImage => 'Pakai Asli';
+
+  @override
+  String get editTrackGenres => 'Genre';
+
+  @override
+  String get editTrackGenresHint =>
+      'Klik genre untuk menyembunyikannya, klik lagi untuk memunculkannya.';
+
+  @override
+  String get editTrackNoGenres => 'Tidak ada genre.';
+
+  @override
+  String get editTrackCustom => 'Genre Anda';
+
+  @override
+  String get editTrackCustomPlaceholder =>
+      'Pisahkan dengan koma, mis. Jazz, Lounge';
 }

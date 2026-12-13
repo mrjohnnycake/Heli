@@ -652,5 +652,15 @@
   "pluginErrSyncIdMismatch": "Folder contains plugin “{actual}”, expected “{expected}”",
   "pluginDiagnostics": "Diagnostics",
   "pluginDiagnosticsEmpty": "No diagnostics yet",
-  "pluginDiagnosticsEmptySub": "Console output, lifecycle events, and call results from this app session will appear here"
+  "pluginDiagnosticsEmptySub": "Console output, lifecycle events, and call results from this app session will appear here",
+
+  "menuEditTrack": "Edit",
+  "editTrackCover": "Artwork",
+  "editTrackChooseImage": "Choose Image…",
+  "editTrackOriginalImage": "Use Original",
+  "editTrackGenres": "Genres",
+  "editTrackGenresHint": "Click a genre to hide it, click again to bring it back.",
+  "editTrackNoGenres": "No genres found for this one.",
+  "editTrackCustom": "Your genres",
+  "editTrackCustomPlaceholder": "Separate with commas, e.g. Jazz, Lounge"
 }

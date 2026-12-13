@@ -4468,6 +4468,72 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Saves the Edit dialog for [t]. [image] is a newly chosen picture (copied
+  /// into the plugin's data folder), [removeCover] goes back to the source's own
+  /// cover; otherwise the current custom cover is kept as [cover].
+  Future<bool> saveTrackEdit(
+    Track t, {
+    String? image,
+    bool removeCover = false,
+    String cover = '',
+    required List<String> hidden,
+    required List<String> custom,
+  }) async {
+    final r = t.ref;
+    final s = r == null ? null : sources[r.source];
+    if (r == null || s == null) return false;
+    try {
+      // A plugin's own covers live in its data folder (removed with it)
+      final dir = Directory(
+        s is PluginSource
+            ? p.join(s.dataDir, 'covers')
+            : p.join(supportDir(), 'covers', s.id),
+      );
+      final stem = r.id.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
+      var path = removeCover ? '' : cover;
+      if (image != null) {
+        await dir.create(recursive: true);
+        final ext = p.extension(image).toLowerCase();
+        // A new name each time, so the image cache doesn't show the old one
+        path = p.join(
+          dir.path,
+          '$stem-${DateTime.now().millisecondsSinceEpoch}$ext',
+        );
+        await File(image).copy(path);
+      }
+      final updated = await s.saveTrackEdit(
+        r,
+        cover: path,
+        hidden: hidden,
+        custom: custom,
+      );
+      // Old pictures for this song are no longer used
+      if (dir.existsSync()) {
+        for (final f in dir.listSync().whereType<File>()) {
+          final name = p.basename(f.path);
+          if (name.startsWith('$stem-') && f.path != path) {
+            f.deleteSync();
+          }
+        }
+      }
+      if (updated != null) {
+        final fresh = Track.of(updated);
+        var changed = false;
+        for (var i = 0; i < queue.length; i++) {
+          if (queue[i].key == fresh.key) {
+            queue[i] = fresh;
+            changed = true;
+          }
+        }
+        if (changed) notifyListeners();
+      }
+      return true;
+    } catch (err) {
+      showToast(_why(err, L.toastActionFailed(L.menuEditTrack)));
+      return false;
+    }
+  }
+
   void _topUpStation() {
     final st = station;
     if (st == null || _stationBusy || index < queue.length - 2) return;

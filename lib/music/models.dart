@@ -1038,6 +1038,43 @@ class MenuEntry {
   );
 }
 
+/// The editable details of a song (see Source.trackEdit).
+class TrackEdit {
+  const TrackEdit({
+    this.cover = '',
+    this.original = '',
+    this.genres = const [],
+    this.custom = const [],
+  });
+
+  /// The user's own cover (absolute path), empty when using the source's.
+  final String cover;
+
+  /// The source's own cover, shown when [cover] is empty.
+  final String original;
+
+  /// The song's genres; [hidden] ones were turned off by the user.
+  final List<({String name, bool hidden})> genres;
+
+  /// Genres the user added.
+  final List<String> custom;
+
+  factory TrackEdit.fromJson(Json j) => TrackEdit(
+    cover: _s(j['cover']),
+    original: _s(j['original']),
+    genres: [
+      for (final g in _list(j['genres'], (g) => g))
+        if (_s(g['name']).trim().isNotEmpty)
+          (name: _s(g['name']).trim(), hidden: g['hidden'] == true),
+    ],
+    custom: [
+      if (j['custom'] case final List l)
+        for (final g in l)
+          if (g is String && g.trim().isNotEmpty) g.trim(),
+    ],
+  );
+}
+
 /// A plugin's customisation of a song's context menu: items to add and built-in items to hide.
 class TrackMenu {
   const TrackMenu({this.items = const [], this.hide = const {}});

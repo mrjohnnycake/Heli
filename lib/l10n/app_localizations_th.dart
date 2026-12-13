@@ -2193,4 +2193,32 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'ข้อความคอนโซล เหตุการณ์วงจรชีวิต และผลลัพธ์การเรียกใช้งานในเซสชันนี้จะแสดงที่นี่';
+
+  @override
+  String get menuEditTrack => 'แก้ไข';
+
+  @override
+  String get editTrackCover => 'ภาพปก';
+
+  @override
+  String get editTrackChooseImage => 'เลือกรูปภาพ…';
+
+  @override
+  String get editTrackOriginalImage => 'ใช้ภาพเดิม';
+
+  @override
+  String get editTrackGenres => 'แนวเพลง';
+
+  @override
+  String get editTrackGenresHint =>
+      'คลิกแนวเพลงเพื่อซ่อน คลิกอีกครั้งเพื่อแสดง';
+
+  @override
+  String get editTrackNoGenres => 'ไม่พบแนวเพลง';
+
+  @override
+  String get editTrackCustom => 'แนวเพลงของคุณ';
+
+  @override
+  String get editTrackCustomPlaceholder => 'คั่นด้วยจุลภาค เช่น Jazz, Lounge';
 }

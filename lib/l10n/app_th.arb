@@ -664,5 +664,15 @@
 
   "pluginDiagnostics": "บันทึกการวินิจฉัย",
   "pluginDiagnosticsEmpty": "ยังไม่มีบันทึกการวินิจฉัย",
-  "pluginDiagnosticsEmptySub": "ข้อความคอนโซล เหตุการณ์วงจรชีวิต และผลลัพธ์การเรียกใช้งานในเซสชันนี้จะแสดงที่นี่"
+  "pluginDiagnosticsEmptySub": "ข้อความคอนโซล เหตุการณ์วงจรชีวิต และผลลัพธ์การเรียกใช้งานในเซสชันนี้จะแสดงที่นี่",
+
+  "menuEditTrack": "แก้ไข",
+  "editTrackCover": "ภาพปก",
+  "editTrackChooseImage": "เลือกรูปภาพ…",
+  "editTrackOriginalImage": "ใช้ภาพเดิม",
+  "editTrackGenres": "แนวเพลง",
+  "editTrackGenresHint": "คลิกแนวเพลงเพื่อซ่อน คลิกอีกครั้งเพื่อแสดง",
+  "editTrackNoGenres": "ไม่พบแนวเพลง",
+  "editTrackCustom": "แนวเพลงของคุณ",
+  "editTrackCustomPlaceholder": "คั่นด้วยจุลภาค เช่น Jazz, Lounge"
 }

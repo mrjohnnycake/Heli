@@ -664,5 +664,15 @@
 
   "pluginDiagnostics": "Diagnóstico",
   "pluginDiagnosticsEmpty": "Nenhum registro de diagnóstico",
-  "pluginDiagnosticsEmptySub": "Saídas do console, eventos de ciclo de vida e resultados de chamadas desta sessão aparecerão aqui"
+  "pluginDiagnosticsEmptySub": "Saídas do console, eventos de ciclo de vida e resultados de chamadas desta sessão aparecerão aqui",
+
+  "menuEditTrack": "Editar",
+  "editTrackCover": "Capa",
+  "editTrackChooseImage": "Escolher imagem…",
+  "editTrackOriginalImage": "Usar original",
+  "editTrackGenres": "Gêneros",
+  "editTrackGenresHint": "Clique num gênero para ocultá-lo e de novo para restaurá-lo.",
+  "editTrackNoGenres": "Nenhum gênero encontrado.",
+  "editTrackCustom": "Seus gêneros",
+  "editTrackCustomPlaceholder": "Separe com vírgulas, ex. Jazz, Lounge"
 }

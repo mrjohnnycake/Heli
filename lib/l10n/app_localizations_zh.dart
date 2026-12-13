@@ -2157,6 +2157,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pluginDiagnosticsEmptySub => '本次应用运行期间的控制台输出、生命周期事件和调用结果会显示在这里';
+
+  @override
+  String get menuEditTrack => '编辑';
+
+  @override
+  String get editTrackCover => '封面';
+
+  @override
+  String get editTrackChooseImage => '选择图片…';
+
+  @override
+  String get editTrackOriginalImage => '使用原图';
+
+  @override
+  String get editTrackGenres => '流派';
+
+  @override
+  String get editTrackGenresHint => '点击流派可隐藏，再次点击恢复。';
+
+  @override
+  String get editTrackNoGenres => '没有找到流派。';
+
+  @override
+  String get editTrackCustom => '自定义流派';
+
+  @override
+  String get editTrackCustomPlaceholder => '用逗号分隔，例如 爵士, 沙发音乐';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4311,4 +4338,31 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pluginDiagnosticsEmptySub => '本次應用程式執行期間的控制台輸出、生命週期事件和呼叫結果會顯示在這裡';
+
+  @override
+  String get menuEditTrack => '編輯';
+
+  @override
+  String get editTrackCover => '封面';
+
+  @override
+  String get editTrackChooseImage => '選擇圖片…';
+
+  @override
+  String get editTrackOriginalImage => '使用原圖';
+
+  @override
+  String get editTrackGenres => '曲風';
+
+  @override
+  String get editTrackGenresHint => '點擊曲風可隱藏，再次點擊恢復。';
+
+  @override
+  String get editTrackNoGenres => '沒有找到曲風。';
+
+  @override
+  String get editTrackCustom => '自訂曲風';
+
+  @override
+  String get editTrackCustomPlaceholder => '以逗號分隔，例如 爵士, 沙發音樂';
 }

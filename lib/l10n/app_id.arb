@@ -664,5 +664,15 @@
 
   "pluginDiagnostics": "Diagnostik",
   "pluginDiagnosticsEmpty": "Belum ada catatan diagnostik",
-  "pluginDiagnosticsEmptySub": "Output konsol, peristiwa siklus hidup, dan hasil panggilan dari sesi ini akan muncul di sini"
+  "pluginDiagnosticsEmptySub": "Output konsol, peristiwa siklus hidup, dan hasil panggilan dari sesi ini akan muncul di sini",
+
+  "menuEditTrack": "Edit",
+  "editTrackCover": "Sampul",
+  "editTrackChooseImage": "Pilih Gambar…",
+  "editTrackOriginalImage": "Pakai Asli",
+  "editTrackGenres": "Genre",
+  "editTrackGenresHint": "Klik genre untuk menyembunyikannya, klik lagi untuk memunculkannya.",
+  "editTrackNoGenres": "Tidak ada genre.",
+  "editTrackCustom": "Genre Anda",
+  "editTrackCustomPlaceholder": "Pisahkan dengan koma, mis. Jazz, Lounge"
 }

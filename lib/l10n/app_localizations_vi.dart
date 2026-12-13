@@ -2207,4 +2207,33 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Đầu ra bảng điều khiển, sự kiện vòng đời và kết quả gọi hàm trong phiên này sẽ hiển thị tại đây';
+
+  @override
+  String get menuEditTrack => 'Chỉnh sửa';
+
+  @override
+  String get editTrackCover => 'Ảnh bìa';
+
+  @override
+  String get editTrackChooseImage => 'Chọn ảnh…';
+
+  @override
+  String get editTrackOriginalImage => 'Dùng ảnh gốc';
+
+  @override
+  String get editTrackGenres => 'Thể loại';
+
+  @override
+  String get editTrackGenresHint =>
+      'Nhấn vào thể loại để ẩn, nhấn lần nữa để hiện lại.';
+
+  @override
+  String get editTrackNoGenres => 'Không tìm thấy thể loại.';
+
+  @override
+  String get editTrackCustom => 'Thể loại của bạn';
+
+  @override
+  String get editTrackCustomPlaceholder =>
+      'Cách nhau bằng dấu phẩy, ví dụ Jazz, Lounge';
 }

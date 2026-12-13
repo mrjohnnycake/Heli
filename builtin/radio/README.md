@@ -21,3 +21,4 @@ Link this folder into the plugin directory, then click Reload in Settings → Pl
 ln -s "$PWD" ~/.local/share/YesPlayMusic/plugins/mrjohnnycake.radio
 ```
 - **Genres:** a station's genres are its directory tags minus places (countries, regions, US and German states, big cities), stream formats and bitrates, and two-letter codes. Anything else that isn't a genre, such as a small town, can be added to the **Hidden tags** setting. A station with no genre tags gets genres named in its own name instead ("Comedy Beast Radio" is Comedy, "Radiofreeform" is Freeform).
+- **Edit:** right-click a station and choose **Edit** to set your own artwork, click genres to hide them, or type your own genres. Edits are kept per station (storage key `edits`) and apply everywhere the station shows: My Stations, Home, search and browsing. Your artwork is copied into the plugin's data folder (`covers/`).

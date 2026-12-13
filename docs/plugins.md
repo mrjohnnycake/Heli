@@ -486,6 +486,15 @@ For `movePlaylistTrack`, `to` is the final zero-based position of the moved item
 | `trackMenu` | `{ track, playlist }` | `MenuEntry[]` or `{ items: MenuEntry[], hide: string[] }` | Add context menu entries for a track or hide built-in ones. The menu waits up to 2 seconds, so use the track data and don't make network requests. `hide` can contain `play`, `next`, `queue`, `like`, `addToPlaylist`, `album`, `artist`, `similar`, `dislike` or `remove`. |
 | `menuAction` | `{ id, track, playlist }` | `MenuResult` | The user selected an entry you added. |
 
+### Editing a song's details
+
+Export both of these to add **Edit** to the song context menu. The app shows its own dialog: the user can choose their own artwork, click genres to hide them, and type their own genres.
+
+| Function | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| `trackEdit` | `{ track }` | `{ cover?: string, original?: string, genres?: { name: string, hidden?: boolean }[], custom?: string[] }` | The current values. `cover` is the user's own artwork (empty when none), `original` is your own cover (shown when there's no user artwork), `genres` are every genre the song has with the ones the user turned off marked `hidden`, and `custom` are the genres the user added. |
+| `saveTrackEdit` | `{ track, cover, hidden, custom }` | `{ track?: Track }` | Store the user's edits and apply them wherever you return this song. `cover` is an absolute path to an image the app copied into your data folder (`covers/`), or empty to use your own cover again. `hidden` lists genre names to leave out, `custom` the user's genres. Return the updated song so the play queue can show it; call `host.cache.invalidate()` so lists refetch. |
+
 <a name="听歌上报"></a>
 
 ### Scrobbling

@@ -652,5 +652,15 @@
   "pluginErrSyncIdMismatch": "В папке плагин «{actual}», ожидался «{expected}»",
   "pluginDiagnostics": "Диагностика",
   "pluginDiagnosticsEmpty": "Диагностики пока нет",
-  "pluginDiagnosticsEmptySub": "Вывод консоли, события жизненного цикла и результаты вызовов за этот сеанс приложения появятся здесь"
+  "pluginDiagnosticsEmptySub": "Вывод консоли, события жизненного цикла и результаты вызовов за этот сеанс приложения появятся здесь",
+
+  "menuEditTrack": "Изменить",
+  "editTrackCover": "Обложка",
+  "editTrackChooseImage": "Выбрать изображение…",
+  "editTrackOriginalImage": "Исходная",
+  "editTrackGenres": "Жанры",
+  "editTrackGenresHint": "Нажмите на жанр, чтобы скрыть его, и ещё раз, чтобы вернуть.",
+  "editTrackNoGenres": "Жанры не найдены.",
+  "editTrackCustom": "Свои жанры",
+  "editTrackCustomPlaceholder": "Через запятую, например Jazz, Lounge"
 }

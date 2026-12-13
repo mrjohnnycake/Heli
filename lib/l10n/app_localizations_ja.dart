@@ -2170,4 +2170,31 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'このアプリセッションのコンソール出力、ライフサイクルイベント、呼び出し結果がここに表示されます';
+
+  @override
+  String get menuEditTrack => '編集';
+
+  @override
+  String get editTrackCover => 'アートワーク';
+
+  @override
+  String get editTrackChooseImage => '画像を選択…';
+
+  @override
+  String get editTrackOriginalImage => '元に戻す';
+
+  @override
+  String get editTrackGenres => 'ジャンル';
+
+  @override
+  String get editTrackGenresHint => 'クリックで非表示、もう一度クリックで元に戻ります。';
+
+  @override
+  String get editTrackNoGenres => 'ジャンルが見つかりません。';
+
+  @override
+  String get editTrackCustom => '独自のジャンル';
+
+  @override
+  String get editTrackCustomPlaceholder => 'カンマ区切り（例: Jazz, Lounge）';
 }

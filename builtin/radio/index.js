@@ -43,7 +43,8 @@ const listing = (extra = {}) => ({
 async function stations(path, { limit = PAGE, offset = 0, ...extra } = {}) {
   const rows = await get(path, listing({ limit, offset, ...extra }));
   const hidden = hiddenTags();
-  return rows.map((st) => toTrack(st, hidden));
+  const ed = edits();
+  return rows.map((st) => toTrack(st, hidden, ed));
 }
 
 // ───── Mapping ─────
@@ -228,10 +229,10 @@ function nameWords(name) {
     });
 }
 
-function genresFromName(name, hidden) {
+function genresFromName(name, hidden, max = 3) {
   const words = nameWords(name);
   const out = [];
-  for (let i = 0; i < words.length && out.length < 3; ) {
+  for (let i = 0; i < words.length && out.length < max; ) {
     let hit = 0;
     for (let n = Math.min(NAME_MAX_WORDS, words.length - i); n > 0; n--) {
       const shown = NAME_GENRES[words.slice(i, i + n).join(" ")];
@@ -247,13 +248,31 @@ function genresFromName(name, hidden) {
 }
 
 // A station's genres: its first three real genre tags, as shown on its row,
-// or, when it has none, genres named in the station's name.
-function genresOf(info, hidden = hiddenTags(), name = "") {
-  const tagged = tagGenres(info, hidden);
-  return tagged.length ? tagged : genresFromName(name, hidden);
+// or, when it has none, genres named in the station's name. A station the
+// user edited shows their own genres first, then every genre they didn't hide.
+function genresOf(info, hidden = hiddenTags(), name = "", edit = null) {
+  if (!edit || (!(edit.hide || []).length && !(edit.add || []).length)) {
+    const tagged = tagGenres(info, hidden);
+    return tagged.length ? tagged : genresFromName(name, hidden);
+  }
+  const off = new Set(edit.hide || []);
+  const out = [...(edit.add || [])];
+  const have = new Set(out.map(norm));
+  for (const g of allGenres(info, hidden, name)) {
+    if (off.has(norm(g)) || have.has(norm(g))) continue;
+    have.add(norm(g));
+    out.push(g);
+  }
+  return out;
 }
 
-function tagGenres(info, hidden) {
+// Every genre a station has (no limit), as offered in the Edit dialog.
+function allGenres(info, hidden, name) {
+  const tagged = tagGenres(info, hidden, Infinity);
+  return tagged.length ? tagged : genresFromName(name, hidden, Infinity);
+}
+
+function tagGenres(info, hidden, max = 3) {
   const places = new Set(info.places.map(norm));
   const out = [];
   const seen = new Set();
@@ -262,7 +281,7 @@ function tagGenres(info, hidden) {
     if (!isGenre(t, places, hidden) || seen.has(norm(t))) continue;
     seen.add(norm(t));
     out.push(cap(t));
-    if (out.length === 3) break;
+    if (out.length >= max) break;
   }
   return out;
 }
@@ -276,11 +295,13 @@ const subtitleOf = (genres, info) =>
 
 // A station as a Track. The country takes the album's place, and `genres`
 // feeds the Library's Genres A-Z (a station shows under each of its genres).
-// `station` keeps what's needed to redo the genres later.
-function toTrack(st, hidden = hiddenTags()) {
+// `station` keeps what's needed to redo the genres later. [ed] holds the
+// user's edits (see Editing); leave it empty to get the station as listed.
+function toTrack(st, hidden = hiddenTags(), ed = edits()) {
   const info = stationInfo(st);
-  const genres = genresOf(info, hidden, st.name);
-  const image = (st.favicon || "").trim();
+  const edit = ed[st.stationuuid];
+  const genres = genresOf(info, hidden, st.name, edit);
+  const image = (edit && edit.cover) || (st.favicon || "").trim();
   return {
     id: st.stationuuid,
     name: (st.name || "").trim() || "Unnamed station",
@@ -288,7 +309,7 @@ function toTrack(st, hidden = hiddenTags()) {
     album: {
       id: "",
       name: country(st.country) || st.countrycode || "",
-      imageUrl: /^https?:\/\//.test(image) ? image : "",
+      imageUrl: /^https?:\/\//.test(image) || (edit && image === edit.cover) ? image : "",
     },
     url: st.homepage || "",
     genres,
@@ -296,12 +317,75 @@ function toTrack(st, hidden = hiddenTags()) {
   };
 }
 
-// A saved favorite with its genres and subtitle worked out again from its
-// stored station info (picks up filter and Hidden tags changes).
-function refreshed(t, hidden) {
-  if (!t.station) return t;
-  const genres = genresOf(t.station, hidden, t.name);
-  return { ...t, genres, artists: [{ id: "", name: subtitleOf(genres, t.station) }] };
+// A saved favorite with its genres, subtitle and cover worked out again from
+// its stored station info and the user's edits (picks up filter, Hidden tags
+// and Edit changes). The stored favorite itself keeps the directory's values.
+function refreshed(t, hidden, ed = edits()) {
+  const edit = ed[t.id];
+  const cover = edit && edit.cover;
+  const out = cover ? { ...t, album: { ...t.album, imageUrl: cover } } : t;
+  if (!t.station) return out;
+  const genres = genresOf(t.station, hidden, t.name, edit);
+  return { ...out, genres, artists: [{ id: "", name: subtitleOf(genres, t.station) }] };
+}
+
+// ───── Editing (the app's Edit dialog) ─────
+// Per station: { cover: image path the app copied into our data folder,
+// hide: genres turned off (normalized), add: the user's own genres }.
+
+const EDITS = "edits";
+const edits = () => host.storage.get(EDITS) || {};
+
+// The directory's view of a station: its info, name and own cover.
+async function stationFor(id) {
+  const fav = favorites().find((t) => t.id === id);
+  if (fav && fav.station) {
+    return { info: fav.station, name: fav.name, image: fav.album.imageUrl || "" };
+  }
+  const [st] = await get(`/json/stations/byuuid/${encodeURIComponent(id)}`);
+  if (!st) throw new Error("Station not found");
+  const image = (st.favicon || "").trim();
+  return {
+    info: stationInfo(st),
+    name: (st.name || "").trim(),
+    image: /^https?:\/\//.test(image) ? image : "",
+    st,
+  };
+}
+
+export async function trackEdit({ track }) {
+  const { info, name, image } = await stationFor(track.id);
+  const e = edits()[track.id] || {};
+  const off = new Set(e.hide || []);
+  return {
+    cover: e.cover || "",
+    original: image,
+    genres: allGenres(info, hiddenTags(), name).map((g) => ({
+      name: g,
+      hidden: off.has(norm(g)),
+    })),
+    custom: e.add || [],
+  };
+}
+
+export async function saveTrackEdit({ track, cover = "", hidden = [], custom = [] }) {
+  const id = track.id;
+  const e = {};
+  if (cover) e.cover = String(cover);
+  const hide = [...new Set(hidden.map(norm).filter(Boolean))];
+  if (hide.length) e.hide = hide;
+  const add = [...new Set(custom.map((g) => String(g).trim()).filter(Boolean))].slice(0, 20);
+  if (add.length) e.add = add;
+  const ed = edits();
+  if (Object.keys(e).length) ed[id] = e;
+  else delete ed[id];
+  host.storage.set(EDITS, ed);
+  // Every list showing this station has to pick up the change
+  host.cache.invalidate();
+  const fav = favorites().find((t) => t.id === id);
+  if (fav) return { track: refreshed(fav, hiddenTags(), ed) };
+  const { st } = await stationFor(id);
+  return { track: st ? toTrack(st, hiddenTags(), ed) : null };
 }
 
 // ───── Favorites (stored locally) ─────
@@ -331,7 +415,8 @@ async function withGenres(favs) {
       // offline: try again next time
     }
   }
-  return favs.map((t) => refreshed(t, hidden));
+  const ed = edits();
+  return favs.map((t) => refreshed(t, hidden, ed));
 }
 
 // ───── Genres and countries as cards ─────
@@ -468,7 +553,8 @@ export async function like({ id, on }) {
     const [st] = await get(`/json/stations/byuuid/${encodeURIComponent(id)}`);
     if (!st) throw new Error("Station not found");
     // `added` lets the library sort My Stations by Date Added
-    favs.unshift({ ...toTrack(st), added: new Date().toISOString() });
+    // Stored as listed (no edits): edits are applied when it's read back
+    favs.unshift({ ...toTrack(st, hiddenTags(), {}), added: new Date().toISOString() });
   }
   saveFavorites(favs);
   host.cache.invalidate(["home", "library/tracks"]);

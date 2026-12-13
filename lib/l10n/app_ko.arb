@@ -652,5 +652,15 @@
   "pluginErrSyncIdMismatch": "폴더의 플러그인 id가 {actual}입니다({expected} 필요)",
   "pluginDiagnostics": "진단 로그",
   "pluginDiagnosticsEmpty": "아직 진단 기록이 없습니다",
-  "pluginDiagnosticsEmptySub": "이 앱 세션의 콘솔 출력, 수명 주기 이벤트, 호출 결과가 여기에 표시됩니다"
+  "pluginDiagnosticsEmptySub": "이 앱 세션의 콘솔 출력, 수명 주기 이벤트, 호출 결과가 여기에 표시됩니다",
+
+  "menuEditTrack": "편집",
+  "editTrackCover": "아트워크",
+  "editTrackChooseImage": "이미지 선택…",
+  "editTrackOriginalImage": "원래대로",
+  "editTrackGenres": "장르",
+  "editTrackGenresHint": "장르를 클릭하면 숨기고, 다시 클릭하면 되돌립니다.",
+  "editTrackNoGenres": "장르를 찾지 못했습니다.",
+  "editTrackCustom": "내 장르",
+  "editTrackCustomPlaceholder": "쉼표로 구분, 예: Jazz, Lounge"
 }

@@ -2171,4 +2171,31 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       '이 앱 세션의 콘솔 출력, 수명 주기 이벤트, 호출 결과가 여기에 표시됩니다';
+
+  @override
+  String get menuEditTrack => '편집';
+
+  @override
+  String get editTrackCover => '아트워크';
+
+  @override
+  String get editTrackChooseImage => '이미지 선택…';
+
+  @override
+  String get editTrackOriginalImage => '원래대로';
+
+  @override
+  String get editTrackGenres => '장르';
+
+  @override
+  String get editTrackGenresHint => '장르를 클릭하면 숨기고, 다시 클릭하면 되돌립니다.';
+
+  @override
+  String get editTrackNoGenres => '장르를 찾지 못했습니다.';
+
+  @override
+  String get editTrackCustom => '내 장르';
+
+  @override
+  String get editTrackCustomPlaceholder => '쉼표로 구분, 예: Jazz, Lounge';
 }

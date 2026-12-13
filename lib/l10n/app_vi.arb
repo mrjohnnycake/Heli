@@ -664,5 +664,15 @@
 
   "pluginDiagnostics": "Chẩn đoán",
   "pluginDiagnosticsEmpty": "Chưa có bản ghi chẩn đoán",
-  "pluginDiagnosticsEmptySub": "Đầu ra bảng điều khiển, sự kiện vòng đời và kết quả gọi hàm trong phiên này sẽ hiển thị tại đây"
+  "pluginDiagnosticsEmptySub": "Đầu ra bảng điều khiển, sự kiện vòng đời và kết quả gọi hàm trong phiên này sẽ hiển thị tại đây",
+
+  "menuEditTrack": "Chỉnh sửa",
+  "editTrackCover": "Ảnh bìa",
+  "editTrackChooseImage": "Chọn ảnh…",
+  "editTrackOriginalImage": "Dùng ảnh gốc",
+  "editTrackGenres": "Thể loại",
+  "editTrackGenresHint": "Nhấn vào thể loại để ẩn, nhấn lần nữa để hiện lại.",
+  "editTrackNoGenres": "Không tìm thấy thể loại.",
+  "editTrackCustom": "Thể loại của bạn",
+  "editTrackCustomPlaceholder": "Cách nhau bằng dấu phẩy, ví dụ Jazz, Lounge"
 }

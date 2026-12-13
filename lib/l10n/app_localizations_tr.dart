@@ -2210,4 +2210,32 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Bu oturumdaki konsol çıktıları, yaşam döngüsü olayları ve çağrı sonuçları burada görünür';
+
+  @override
+  String get menuEditTrack => 'Düzenle';
+
+  @override
+  String get editTrackCover => 'Kapak';
+
+  @override
+  String get editTrackChooseImage => 'Görsel seç…';
+
+  @override
+  String get editTrackOriginalImage => 'Orijinali kullan';
+
+  @override
+  String get editTrackGenres => 'Türler';
+
+  @override
+  String get editTrackGenresHint =>
+      'Gizlemek için bir türe tıklayın, geri getirmek için tekrar tıklayın.';
+
+  @override
+  String get editTrackNoGenres => 'Tür bulunamadı.';
+
+  @override
+  String get editTrackCustom => 'Kendi türleriniz';
+
+  @override
+  String get editTrackCustomPlaceholder => 'Virgülle ayırın, ör. Jazz, Lounge';
 }

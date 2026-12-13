@@ -652,5 +652,15 @@
   "pluginErrSyncIdMismatch": "Le dossier contient le plugin « {actual} » au lieu de « {expected} »",
   "pluginDiagnostics": "Diagnostic",
   "pluginDiagnosticsEmpty": "Aucun diagnostic pour le moment",
-  "pluginDiagnosticsEmptySub": "Les messages console, événements de cycle de vie et résultats d’appels de cette session apparaîtront ici"
+  "pluginDiagnosticsEmptySub": "Les messages console, événements de cycle de vie et résultats d’appels de cette session apparaîtront ici",
+
+  "menuEditTrack": "Modifier",
+  "editTrackCover": "Pochette",
+  "editTrackChooseImage": "Choisir une image…",
+  "editTrackOriginalImage": "Utiliser l’original",
+  "editTrackGenres": "Genres",
+  "editTrackGenresHint": "Cliquez sur un genre pour le masquer, à nouveau pour le rétablir.",
+  "editTrackNoGenres": "Aucun genre trouvé.",
+  "editTrackCustom": "Vos genres",
+  "editTrackCustomPlaceholder": "Séparés par des virgules, ex. Jazz, Lounge"
 }

@@ -652,5 +652,15 @@
   "pluginErrSyncIdMismatch": "フォルダ内のプラグイン id は {actual} ですが、{expected} が必要です",
   "pluginDiagnostics": "診断ログ",
   "pluginDiagnosticsEmpty": "診断記録はまだありません",
-  "pluginDiagnosticsEmptySub": "このアプリセッションのコンソール出力、ライフサイクルイベント、呼び出し結果がここに表示されます"
+  "pluginDiagnosticsEmptySub": "このアプリセッションのコンソール出力、ライフサイクルイベント、呼び出し結果がここに表示されます",
+
+  "menuEditTrack": "編集",
+  "editTrackCover": "アートワーク",
+  "editTrackChooseImage": "画像を選択…",
+  "editTrackOriginalImage": "元に戻す",
+  "editTrackGenres": "ジャンル",
+  "editTrackGenresHint": "クリックで非表示、もう一度クリックで元に戻ります。",
+  "editTrackNoGenres": "ジャンルが見つかりません。",
+  "editTrackCustom": "独自のジャンル",
+  "editTrackCustomPlaceholder": "カンマ区切り（例: Jazz, Lounge）"
 }

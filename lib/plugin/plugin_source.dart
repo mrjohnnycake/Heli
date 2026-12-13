@@ -237,6 +237,7 @@ class PluginSource extends Source {
     Op.renamePlaylist, Op.deletePlaylist, Op.addToPlaylist,
     Op.removeFromPlaylist, Op.movePlaylistTrack, Op.lyrics, Op.stream,
     Op.similar, Op.station, Op.dislike, Op.trackMenu, Op.menuAction,
+    Op.trackEdit, Op.saveTrackEdit,
     Op.comments, Op.postComment, Op.likeComment,
     Op.nowPlaying, Op.scrobble, Op.playback, Op.lyricsChanged,
   };
@@ -699,6 +700,29 @@ class PluginSource extends Source {
       'playlist': playlist,
     }),
   );
+  @override
+  Future<TrackEdit> trackEdit(Track track) async =>
+      TrackEdit.fromJson(await _obj(Op.trackEdit, {'track': track.toJson()}));
+  @override
+  Future<Track?> saveTrackEdit(
+    Track track, {
+    required String cover,
+    required List<String> hidden,
+    required List<String> custom,
+  }) async {
+    final v = await invoke(Op.saveTrackEdit, {
+      'track': track.toJson(),
+      'cover': cover,
+      'hidden': hidden,
+      'custom': custom,
+    });
+    if (v is Map && v['track'] is Map) {
+      final t = Track.fromJson((v['track'] as Map).cast());
+      if (t.id.isNotEmpty) return t.withSource(id);
+    }
+    return null;
+  }
+
   @override
   Future<void> played(Track track) async {
     if (!can(Op.played)) return;

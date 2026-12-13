@@ -664,5 +664,15 @@
 
   "pluginDiagnostics": "Diagnostiek",
   "pluginDiagnosticsEmpty": "Nog geen diagnostische gegevens",
-  "pluginDiagnosticsEmptySub": "Console-uitvoer, levenscyclusgebeurtenissen en aanroepresultaten van deze sessie verschijnen hier"
+  "pluginDiagnosticsEmptySub": "Console-uitvoer, levenscyclusgebeurtenissen en aanroepresultaten van deze sessie verschijnen hier",
+
+  "menuEditTrack": "Bewerken",
+  "editTrackCover": "Afbeelding",
+  "editTrackChooseImage": "Afbeelding kiezen…",
+  "editTrackOriginalImage": "Origineel gebruiken",
+  "editTrackGenres": "Genres",
+  "editTrackGenresHint": "Klik op een genre om het te verbergen, nogmaals om het terug te halen.",
+  "editTrackNoGenres": "Geen genres gevonden.",
+  "editTrackCustom": "Eigen genres",
+  "editTrackCustomPlaceholder": "Scheiden met komma’s, bijv. Jazz, Lounge"
 }

@@ -652,5 +652,15 @@
   "pluginErrSyncIdMismatch": "Der Ordner enthält das Plugin „{actual}“, erwartet wurde „{expected}“",
   "pluginDiagnostics": "Diagnose",
   "pluginDiagnosticsEmpty": "Noch keine Diagnosen",
-  "pluginDiagnosticsEmptySub": "Konsolenausgaben, Lebenszyklusereignisse und Aufrufergebnisse dieser App-Sitzung erscheinen hier"
+  "pluginDiagnosticsEmptySub": "Konsolenausgaben, Lebenszyklusereignisse und Aufrufergebnisse dieser App-Sitzung erscheinen hier",
+
+  "menuEditTrack": "Bearbeiten",
+  "editTrackCover": "Cover",
+  "editTrackChooseImage": "Bild auswählen…",
+  "editTrackOriginalImage": "Original verwenden",
+  "editTrackGenres": "Genres",
+  "editTrackGenresHint": "Klicke auf ein Genre, um es auszublenden, und erneut, um es zurückzuholen.",
+  "editTrackNoGenres": "Keine Genres gefunden.",
+  "editTrackCustom": "Eigene Genres",
+  "editTrackCustomPlaceholder": "Mit Kommas trennen, z. B. Jazz, Lounge"
 }

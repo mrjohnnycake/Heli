@@ -1566,5 +1566,15 @@
   "pluginDiagnosticsEmpty": "还没有诊断记录",
   "@pluginDiagnosticsEmpty": {"description": "Empty state title in the plugin diagnostics dialog"},
   "pluginDiagnosticsEmptySub": "本次应用运行期间的控制台输出、生命周期事件和调用结果会显示在这里",
-  "@pluginDiagnosticsEmptySub": {"description": "Empty state explanation in the plugin diagnostics dialog"}
+  "@pluginDiagnosticsEmptySub": {"description": "Empty state explanation in the plugin diagnostics dialog"},
+
+  "menuEditTrack": "编辑",
+  "editTrackCover": "封面",
+  "editTrackChooseImage": "选择图片…",
+  "editTrackOriginalImage": "使用原图",
+  "editTrackGenres": "流派",
+  "editTrackGenresHint": "点击流派可隐藏，再次点击恢复。",
+  "editTrackNoGenres": "没有找到流派。",
+  "editTrackCustom": "自定义流派",
+  "editTrackCustomPlaceholder": "用逗号分隔，例如 爵士, 沙发音乐"
 }

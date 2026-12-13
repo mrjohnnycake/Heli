@@ -2228,4 +2228,33 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Wyjście konsoli, zdarzenia cyklu życia i wyniki wywołań z tej sesji pojawią się tutaj';
+
+  @override
+  String get menuEditTrack => 'Edytuj';
+
+  @override
+  String get editTrackCover => 'Okładka';
+
+  @override
+  String get editTrackChooseImage => 'Wybierz obraz…';
+
+  @override
+  String get editTrackOriginalImage => 'Użyj oryginału';
+
+  @override
+  String get editTrackGenres => 'Gatunki';
+
+  @override
+  String get editTrackGenresHint =>
+      'Kliknij gatunek, aby go ukryć, ponownie, aby przywrócić.';
+
+  @override
+  String get editTrackNoGenres => 'Nie znaleziono gatunków.';
+
+  @override
+  String get editTrackCustom => 'Twoje gatunki';
+
+  @override
+  String get editTrackCustomPlaceholder =>
+      'Oddziel przecinkami, np. Jazz, Lounge';
 }

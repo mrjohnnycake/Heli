@@ -2217,4 +2217,33 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Вывод консоли, события жизненного цикла и результаты вызовов за этот сеанс приложения появятся здесь';
+
+  @override
+  String get menuEditTrack => 'Изменить';
+
+  @override
+  String get editTrackCover => 'Обложка';
+
+  @override
+  String get editTrackChooseImage => 'Выбрать изображение…';
+
+  @override
+  String get editTrackOriginalImage => 'Исходная';
+
+  @override
+  String get editTrackGenres => 'Жанры';
+
+  @override
+  String get editTrackGenresHint =>
+      'Нажмите на жанр, чтобы скрыть его, и ещё раз, чтобы вернуть.';
+
+  @override
+  String get editTrackNoGenres => 'Жанры не найдены.';
+
+  @override
+  String get editTrackCustom => 'Свои жанры';
+
+  @override
+  String get editTrackCustomPlaceholder =>
+      'Через запятую, например Jazz, Lounge';
 }

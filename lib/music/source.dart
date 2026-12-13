@@ -73,6 +73,10 @@ abstract final class Op {
   /// Song context menu: plugins add their own items (trackMenu) and run them when clicked (menuAction).
   static const trackMenu = 'trackMenu', menuAction = 'menuAction';
 
+  /// Editing a song's details in the app (cover, genres): trackEdit gives the
+  /// current values, saveTrackEdit stores the user's changes.
+  static const trackEdit = 'trackEdit', saveTrackEdit = 'saveTrackEdit';
+
   /// Scrobbling: for a track from any source, nowPlaying is called when it
   /// starts and scrobble once it has been listened to long enough. Every plugin
   /// that exports them is called, not just the current music source.
@@ -244,6 +248,18 @@ abstract class Source {
     Track track, {
     String playlist = '',
   }) async => _no(Op.menuAction);
+
+  /// What can be edited on this song (its cover and genres), for the Edit dialog.
+  Future<TrackEdit> trackEdit(Track track) async => _no(Op.trackEdit);
+
+  /// Saves the user's edits; returns the song as it now is (null if not given).
+  /// [cover] is an absolute image path, or empty for the source's own cover.
+  Future<Track?> saveTrackEdit(
+    Track track, {
+    required String cover,
+    required List<String> hidden,
+    required List<String> custom,
+  }) async => _no(Op.saveTrackEdit);
 
   /// A track from any source started playing ("now playing" for scrobbling).
   Future<void> nowPlaying(Track track) async => _no(Op.nowPlaying);

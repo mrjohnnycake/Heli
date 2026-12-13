@@ -5,6 +5,7 @@ import 'l10n/l10n.dart';
 import 'music/models.dart' as m;
 import 'music/source.dart' show Op;
 import 'pages/common.dart' show askName, confirmAction;
+import 'pages/track_edit.dart' show showTrackEditor;
 import 'state.dart';
 import 'ui.dart';
 
@@ -128,6 +129,13 @@ MenuSpec trackMenu(
                     onTap: () => app.addToPlaylist(t, p),
                   ),
             ],
+          ),
+        if (can(Op.trackEdit) && can(Op.saveTrackEdit))
+          MenuItem(
+            'edit',
+            l.menuEditTrack,
+            id: 'edit',
+            onTap: () => showTrackEditor(context, t),
           ),
       ],
       [

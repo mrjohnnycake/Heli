@@ -2225,4 +2225,33 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Console-uitvoer, levenscyclusgebeurtenissen en aanroepresultaten van deze sessie verschijnen hier';
+
+  @override
+  String get menuEditTrack => 'Bewerken';
+
+  @override
+  String get editTrackCover => 'Afbeelding';
+
+  @override
+  String get editTrackChooseImage => 'Afbeelding kiezen…';
+
+  @override
+  String get editTrackOriginalImage => 'Origineel gebruiken';
+
+  @override
+  String get editTrackGenres => 'Genres';
+
+  @override
+  String get editTrackGenresHint =>
+      'Klik op een genre om het te verbergen, nogmaals om het terug te halen.';
+
+  @override
+  String get editTrackNoGenres => 'Geen genres gevonden.';
+
+  @override
+  String get editTrackCustom => 'Eigen genres';
+
+  @override
+  String get editTrackCustomPlaceholder =>
+      'Scheiden met komma’s, bijv. Jazz, Lounge';
 }
