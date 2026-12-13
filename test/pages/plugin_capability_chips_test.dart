@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
@@ -61,7 +62,11 @@ Future<void> _closeDialog(WidgetTester t) async {
   await _frames(t);
 }
 
-Future<GlobalKey> _boot(WidgetTester t, AppState app) async {
+Future<GlobalKey> _boot(
+  WidgetTester t,
+  AppState app, {
+  Locale locale = const Locale('zh'),
+}) async {
   t.view.physicalSize = const Size(1280, 800);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -70,7 +75,7 @@ Future<GlobalKey> _boot(WidgetTester t, AppState app) async {
     appFor(
       app,
       child: SizedBox.expand(key: probe),
-      locale: const Locale('zh'),
+      locale: locale,
     ),
   );
   await _frames(t);
@@ -138,6 +143,55 @@ void main() {
     );
     expect(find.text('内置'), findsOneWidget);
     expect(t.takeException(), isNull);
+    await _closeDialog(t);
+  });
+
+  testWidgets('settings footer buttons fit their English labels', (t) async {
+    final app = AppState();
+    addTearDown(app.dispose);
+    final temp = Directory.systemTemp.createTempSync('ypm_footer_test_');
+    addTearDown(() {
+      try {
+        temp.deleteSync(recursive: true);
+      } catch (_) {}
+    });
+    final dir = _writeNavPlugin(temp.path);
+    // A setting, so the footer has Cancel and Save rather than Done
+    final json = File(p.join(dir, 'plugin.json'));
+    json.writeAsStringSync(
+      jsonEncode({
+        ...jsonDecode(json.readAsStringSync()) as Map,
+        'settings': [
+          {'key': 'server', 'label': 'Server'},
+        ],
+      }),
+    );
+    final mf = PluginManifest.parse(
+      File(p.join(dir, 'plugin.json')).readAsStringSync(),
+    );
+    // Larger system text (desktop text scaling) is where "Cancel" got cut off
+    t.platformDispatcher.textScaleFactorTestValue = 1.25;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    final probe = await _boot(t, app, locale: const Locale('en'));
+
+    showPluginSettings(probe.currentContext!, mf, dir);
+    await _frames(t);
+    for (final label in ['Cancel', 'Save']) {
+      final text = t.renderObject<RenderParagraph>(find.text(label));
+      expect(text.didExceedMaxLines, isFalse, reason: label);
+      expect(
+        text.size.width,
+        greaterThanOrEqualTo(text.getMaxIntrinsicWidth(double.infinity) - 0.5),
+        reason: '$label is cut off',
+      );
+    }
+    expect(find.text('Uninstall Plugin'), findsOneWidget);
+
+    await _closeDialog(t);
+    app.builtinPlugins = {mf.id};
+    showPluginSettings(probe.currentContext!, mf, dir);
+    await _frames(t);
+    expect(find.text('Uninstall Plugin'), findsNothing);
     await _closeDialog(t);
   });
 

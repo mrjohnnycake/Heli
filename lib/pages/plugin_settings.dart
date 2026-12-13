@@ -403,42 +403,43 @@ class _PluginSettingsState extends State<_PluginSettings> {
           padding: const EdgeInsets.fromLTRB(14, 24, 32, 32),
           child: Row(
             children: [
-              DangerTextBtn(
-                label: l.pluginUninstallBtn,
-                icon: 'trash',
-                onTap: _uninstall,
-              ),
+              if (!builtin)
+                DangerTextBtn(
+                  label: l.pluginUninstallBtn,
+                  icon: 'trash',
+                  onTap: _uninstall,
+                ),
               const Spacer(),
               if (hasForm) ...[
-                SizedBox(
-                  width: 96,
+                ConstrainedBox(
+                  // At least 96 wide, wider when the label needs it ("Cancel" didn't fit)
+                  constraints: const BoxConstraints(minWidth: 96),
                   child: Btn(
                     label: l.actionCancel,
                     size: BtnSize.l,
-                    expand: true,
                     onTap: widget.onClose,
                   ),
                 ),
                 const SizedBox(width: 8),
-                SizedBox(
-                  width: 96,
+                ConstrainedBox(
+                  // At least 96 wide, wider when the label needs it ("Cancel" didn't fit)
+                  constraints: const BoxConstraints(minWidth: 96),
                   child: Btn(
                     label: _saving ? l.actionSaving : l.actionSave,
                     size: BtnSize.l,
                     kind: BtnKind.primary,
-                    expand: true,
                     enabled: !_saving,
                     onTap: _save,
                   ),
                 ),
               ] else
-                SizedBox(
-                  width: 96,
+                ConstrainedBox(
+                  // At least 96 wide, wider when the label needs it ("Cancel" didn't fit)
+                  constraints: const BoxConstraints(minWidth: 96),
                   child: Btn(
                     label: l.actionDone,
                     size: BtnSize.l,
                     kind: BtnKind.primary,
-                    expand: true,
                     onTap: widget.onClose,
                   ),
                 ),
