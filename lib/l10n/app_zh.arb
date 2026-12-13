@@ -701,6 +701,8 @@
   },
   "sortAlbumAZ": "专辑 A-Z",
   "sortAlbumZA": "专辑 Z-A",
+  "sortGenreAZ": "流派 A-Z",
+  "sortGenreZA": "流派 Z-A",
   "@sortAlbumZA": {
     "description": "Song sort option: order by album name from Z to A"
   },

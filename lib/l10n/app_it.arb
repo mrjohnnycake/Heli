@@ -379,6 +379,8 @@
   "libraryViewShelf": "Vista scaffale",
   "sortAlbumAZ": "Album A-Z",
   "sortAlbumZA": "Album Z-A",
+  "sortGenreAZ": "Genere A-Z",
+  "sortGenreZA": "Genere Z-A",
 
   "libraryEmptyTitle": "La tua libreria è vuota",
   "libraryAddSource": "Aggiungi sorgente musicale",

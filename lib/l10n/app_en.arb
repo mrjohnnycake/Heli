@@ -376,6 +376,8 @@
   "libraryViewShelf": "Shelf View",
   "sortAlbumAZ": "Album A-Z",
   "sortAlbumZA": "Album Z-A",
+  "sortGenreAZ": "Genre A-Z",
+  "sortGenreZA": "Genre Z-A",
   "libraryEmptyTitle": "Your library is empty",
   "libraryAddSource": "Add Music Source",
   "libraryNoAlbums": "No albums yet",

@@ -376,6 +376,8 @@
   "libraryViewShelf": "唱片架檢視",
   "sortAlbumAZ": "專輯 A-Z",
   "sortAlbumZA": "專輯 Z-A",
+  "sortGenreAZ": "曲風 A-Z",
+  "sortGenreZA": "曲風 Z-A",
   "libraryEmptyTitle": "音樂庫還是空的",
   "libraryAddSource": "新增音樂來源",
   "libraryNoAlbums": "還沒有專輯",

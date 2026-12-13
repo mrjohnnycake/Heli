@@ -376,6 +376,8 @@
   "libraryViewShelf": "선반 보기",
   "sortAlbumAZ": "앨범 A-Z",
   "sortAlbumZA": "앨범 Z-A",
+  "sortGenreAZ": "장르 A-Z",
+  "sortGenreZA": "장르 Z-A",
   "libraryEmptyTitle": "보관함이 비어 있습니다",
   "libraryAddSource": "음악 소스 추가",
   "libraryNoAlbums": "아직 앨범이 없습니다",

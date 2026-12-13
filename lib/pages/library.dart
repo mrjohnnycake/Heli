@@ -78,6 +78,11 @@ class LibraryPage extends StatelessWidget {
                     context.l10n.sortAlbumZA,
                     s,
                   ),
+                  LibrarySongSort.genre => alphaLabel(
+                    context.l10n.sortGenreAZ,
+                    context.l10n.sortGenreZA,
+                    s,
+                  ),
                 },
             ],
             selected: songSorts.indexOf(app.songSortShown),
@@ -1719,6 +1724,10 @@ class _SongsBodyState extends State<_SongsBody> {
   LibrarySongSort? _sortedMode;
   bool? _sortedDescending;
   List<Track> _sorted = const [];
+
+  /// Genre sort only: each row's genre, parallel to [_sorted] (a track with
+  /// several genres is in [_sorted] once per genre).
+  List<String>? _sortedGenres;
   List<Track>? _rowsInput;
   LibrarySongSort? _rowsSort;
   bool? _rowsDescending;
@@ -1747,7 +1756,14 @@ class _SongsBodyState extends State<_SongsBody> {
       _sortedInput = input;
       _sortedMode = mode;
       _sortedDescending = descending;
-      _sorted = sortedLibraryTracks(input, mode, descending: descending);
+      if (mode == LibrarySongSort.genre) {
+        final entries = genreEntries(input, descending: descending);
+        _sorted = [for (final e in entries) e.track];
+        _sortedGenres = [for (final e in entries) e.genre];
+      } else {
+        _sorted = sortedLibraryTracks(input, mode, descending: descending);
+        _sortedGenres = null;
+      }
     }
     return _sorted;
   }
@@ -1775,7 +1791,7 @@ class _SongsBodyState extends State<_SongsBody> {
       return cached;
     }
 
-    final sections = _songSections(tracks, l, sort);
+    final sections = _songSections(tracks, l, sort, genres: _sortedGenres);
     // One per row: a section header or a song. There may be thousands of songs, so build on demand.
     final rows = <(_SongSectionData, SongRow?, int)>[];
     final sectionRows = <(int, _SongSectionData)>[];
@@ -1796,7 +1812,7 @@ class _SongsBodyState extends State<_SongsBody> {
         rowEnds.add(y);
       }
     }
-    final seconds = tracks.fold<int>(0, (a, t) => a + t.seconds);
+    final seconds = tracks.toSet().fold<int>(0, (a, t) => a + t.seconds);
     _rowsInput = tracks;
     _rowsSort = sort;
     _rowsDescending = descending;
@@ -1855,9 +1871,11 @@ class _SongsBodyState extends State<_SongsBody> {
     );
     final descending = app.songSortDescendingShown;
     final tracks = _sortedFor(lib.tracks, sort, descending);
+    // The Genre sort lists a track once per genre; play each only once
+    final once = <Track>{};
     final playable = [
       for (final track in tracks)
-        if (!(track.ref?.unavailable ?? false)) track,
+        if (!(track.ref?.unavailable ?? false) && once.add(track)) track,
     ];
     final rowsData = _songRowsDataFor(
       tracks,
@@ -1926,6 +1944,10 @@ class _SongsBodyState extends State<_SongsBody> {
               for (final (i, s) in rowsData.sectionRows) {
                 final label = sort == LibrarySongSort.added
                     ? (s.year == null ? null : '${s.year}')
+                    // Many genres share a letter: the rail shows initials,
+                    // hovering names the genre
+                    : sort == LibrarySongSort.genre
+                    ? sortInitial(s.section.label)
                     : s.section.label;
                 if (label == null || !seenMarks.add(label)) continue;
                 final target = i == 0 ? 0.0 : _songsTopPad + rowStarts[i];
@@ -2065,7 +2087,7 @@ String _alphaKey(Track t, LibrarySongSort sort) => switch (sort) {
   LibrarySongSort.title => t.title,
   LibrarySongSort.artist => t.artist,
   LibrarySongSort.album => t.album,
-  LibrarySongSort.added => '',
+  LibrarySongSort.genre || LibrarySongSort.added => '',
 };
 
 /// Sections in the current song order. Added time is grouped by month;
@@ -2074,8 +2096,9 @@ String _alphaKey(Track t, LibrarySongSort sort) => switch (sort) {
 List<_SongSectionData> _songSections(
   List<Track> ts,
   AppLocalizations l,
-  LibrarySongSort sort,
-) {
+  LibrarySongSort sort, {
+  List<String>? genres,
+}) {
   final out = <_SongSectionData>[];
   var label = '', rows = <SongRow>[];
   int? curYear, curMonth;
@@ -2095,6 +2118,9 @@ List<_SongSectionData> _songSections(
     final d = t.added;
     final lbl = sort == LibrarySongSort.added
         ? (d == null ? l.libraryEarlier : l.dateYearMonth(d.year, d.month))
+        : sort == LibrarySongSort.genre && genres != null
+        // A heading per genre; stations without one go under "#"
+        ? (genres[i].isEmpty ? '#' : genres[i])
         : sortInitial(_alphaKey(t, sort));
     if (lbl != label) {
       flush();

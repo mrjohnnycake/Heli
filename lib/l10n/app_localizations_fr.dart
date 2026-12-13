@@ -1233,6 +1233,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sortAlbumZA => 'Album Z-A';
 
   @override
+  String get sortGenreAZ => 'Genre A-Z';
+
+  @override
+  String get sortGenreZA => 'Genre Z-A';
+
+  @override
   String get libraryEmptyTitle => 'Votre bibliothèque est vide';
 
   @override

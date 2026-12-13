@@ -1215,6 +1215,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sortAlbumZA => 'Albüm Z-A';
 
   @override
+  String get sortGenreAZ => 'Tür A-Z';
+
+  @override
+  String get sortGenreZA => 'Tür Z-A';
+
+  @override
   String get libraryEmptyTitle => 'Kitaplığınız boş';
 
   @override

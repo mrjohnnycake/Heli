@@ -376,6 +376,8 @@
   "libraryViewShelf": "Regalansicht",
   "sortAlbumAZ": "Album A-Z",
   "sortAlbumZA": "Album Z-A",
+  "sortGenreAZ": "Genre A-Z",
+  "sortGenreZA": "Genre Z-A",
   "libraryEmptyTitle": "Ihre Mediathek ist leer",
   "libraryAddSource": "Musikquelle hinzufügen",
   "libraryNoAlbums": "Noch keine Alben",

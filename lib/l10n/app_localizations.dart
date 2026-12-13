@@ -2293,6 +2293,18 @@ abstract class AppLocalizations {
   /// **'专辑 Z-A'**
   String get sortAlbumZA;
 
+  /// No description provided for @sortGenreAZ.
+  ///
+  /// In zh, this message translates to:
+  /// **'流派 A-Z'**
+  String get sortGenreAZ;
+
+  /// No description provided for @sortGenreZA.
+  ///
+  /// In zh, this message translates to:
+  /// **'流派 Z-A'**
+  String get sortGenreZA;
+
   /// No description provided for @libraryEmptyTitle.
   ///
   /// In zh, this message translates to:

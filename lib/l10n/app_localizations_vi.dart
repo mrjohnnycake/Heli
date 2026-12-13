@@ -1214,6 +1214,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get sortAlbumZA => 'Album Z-A';
 
   @override
+  String get sortGenreAZ => 'Thể loại A-Z';
+
+  @override
+  String get sortGenreZA => 'Thể loại Z-A';
+
+  @override
   String get libraryEmptyTitle => 'Thư viện của bạn đang trống';
 
   @override

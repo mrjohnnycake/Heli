@@ -292,6 +292,72 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  Track station(String name, List<String> genres) =>
+      Track.of(m.Track(id: name, name: name, source: 'radio', genres: genres));
+
+  test('genre entries list a station once per genre, genre-less last', () {
+    final a = station('Alpha', ['Rock', '80s']);
+    final b = station('Bravo', ['rock']);
+    final c = station('Charlie', []);
+    final e = genreEntries([c, b, a]);
+    expect(
+      [for (final x in e) '${x.genre}/${x.track.title}'],
+      ['80s/Alpha', 'Rock/Alpha', 'Rock/Bravo', '/Charlie'],
+    );
+    final down = genreEntries([c, b, a], descending: true);
+    expect([for (final x in down) x.genre], ['Rock', 'Rock', '80s', '']);
+  });
+
+  testWidgets('Genres A-Z shows each station under every genre it has', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final app = _LibraryApp()
+      ..tracksLabel = const m.LibraryLabel(
+        sorts: {
+          'added': '',
+          'title': '',
+          'album': 'Country',
+          'genre': 'Genres',
+        },
+      );
+    addTearDown(app.dispose);
+    app.library.tracks = [
+      station('Station One', ['Rock', '80s']),
+      station('Station Two', ['Jazz']),
+    ];
+    await tester.pumpWidget(
+      appFor(app, child: const LibraryPage(tab: 'songs')),
+    );
+    await tester.pumpAndSettle();
+    expect(app.songSorts, contains(LibrarySongSort.genre));
+
+    await tester.tap(find.text('Genres A-Z'));
+    await tester.pumpAndSettle();
+    expect(find.text('Station One'), findsNWidgets(2));
+    expect(find.text('Station Two'), findsOneWidget);
+    double topOf(Finder f) => tester.getTopLeft(f).dy;
+    // Headings in order: 80s, Jazz, Rock
+    expect(
+      topOf(find.text('80s').first),
+      lessThan(topOf(find.text('Jazz').first)),
+    );
+    expect(
+      topOf(find.text('Jazz').first),
+      lessThan(topOf(find.text('Rock').first)),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  test('Local Music and Plex never get the Genre sort', () {
+    final app = _LibraryApp();
+    addTearDown(app.dispose);
+    expect(app.songSorts, isNot(contains(LibrarySongSort.genre)));
+  });
+
   testWidgets('letter rail jumps to the start of an A-Z section', (
     tester,
   ) async {

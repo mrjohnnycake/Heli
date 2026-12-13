@@ -379,6 +379,8 @@
   "libraryViewShelf": "Dạng kệ đĩa",
   "sortAlbumAZ": "Album A-Z",
   "sortAlbumZA": "Album Z-A",
+  "sortGenreAZ": "Thể loại A-Z",
+  "sortGenreZA": "Thể loại Z-A",
 
   "libraryEmptyTitle": "Thư viện của bạn đang trống",
   "libraryAddSource": "Thêm nguồn nhạc",

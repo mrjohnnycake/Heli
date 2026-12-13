@@ -1224,6 +1224,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sortAlbumZA => 'Альбом Я-А';
 
   @override
+  String get sortGenreAZ => 'Жанр А-Я';
+
+  @override
+  String get sortGenreZA => 'Жанр Я-А';
+
+  @override
   String get libraryEmptyTitle => 'Медиатека пуста';
 
   @override

@@ -1186,6 +1186,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sortAlbumZA => '专辑 Z-A';
 
   @override
+  String get sortGenreAZ => '流派 A-Z';
+
+  @override
+  String get sortGenreZA => '流派 Z-A';
+
+  @override
   String get libraryEmptyTitle => '音乐库还是空的';
 
   @override
@@ -3332,6 +3338,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get sortAlbumZA => '專輯 Z-A';
+
+  @override
+  String get sortGenreAZ => '曲風 A-Z';
+
+  @override
+  String get sortGenreZA => '曲風 Z-A';
 
   @override
   String get libraryEmptyTitle => '音樂庫還是空的';

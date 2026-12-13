@@ -155,9 +155,14 @@ class Track {
     this.description = '',
     this.published = '',
     this.added = '',
+    this.genres = const [],
   });
 
   final String id, name;
+
+  /// Genre tags a source attaches (a radio station's genres, from its
+  /// directory). Only used by sources that offer the Genre sort.
+  final List<String> genres;
 
   /// The source id. Sources may leave it out when returning; [Sources] fills it in.
   final String source;
@@ -197,6 +202,7 @@ class Track {
           description: description,
           published: published,
           added: added,
+          genres: genres,
         );
 
   factory Track.fromJson(Json j) => Track(
@@ -214,6 +220,11 @@ class Track {
     description: _s(j['description']),
     published: _s(j['published']),
     added: _s(j['added']),
+    genres: [
+      if (j['genres'] is List)
+        for (final g in j['genres'] as List)
+          if (_s(g).trim().isNotEmpty) _s(g).trim(),
+    ],
   );
 
   Json toJson() => _compact({
@@ -229,6 +240,7 @@ class Track {
     'description': description,
     'published': published,
     'added': added,
+    'genres': genres,
   });
 }
 

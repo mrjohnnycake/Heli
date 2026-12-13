@@ -1207,6 +1207,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get sortAlbumZA => 'อัลบั้ม Z-A';
 
   @override
+  String get sortGenreAZ => 'แนวเพลง A-Z';
+
+  @override
+  String get sortGenreZA => 'แนวเพลง Z-A';
+
+  @override
   String get libraryEmptyTitle => 'คลังเพลงของคุณยังว่างอยู่';
 
   @override

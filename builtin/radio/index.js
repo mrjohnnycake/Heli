@@ -68,15 +68,21 @@ function codecLabel(st) {
   return st.bitrate > 0 ? `${st.bitrate} kbps ${codec}` : codec;
 }
 
-// A station as a Track. The subtitle (shown where an artist would be) is the
-// first few tags plus the stream quality; the country takes the album's place.
-function toTrack(st) {
-  const tags = (st.tags || "")
+// A station's genres: its first few directory tags, as shown on its row.
+function stationGenres(st) {
+  return (st.tags || "")
     .split(",")
     .map((t) => t.trim())
     .filter(Boolean)
     .slice(0, 3)
     .map(cap);
+}
+
+// A station as a Track. The subtitle (shown where an artist would be) is the
+// genres plus the stream quality; the country takes the album's place. `genres`
+// feeds the Library's Genres A-Z (a station shows under each of its genres).
+function toTrack(st) {
+  const tags = stationGenres(st);
   const subtitle = [tags.join(", "), codecLabel(st)].filter(Boolean).join(" · ");
   const image = (st.favicon || "").trim();
   return {
@@ -89,6 +95,7 @@ function toTrack(st) {
       imageUrl: /^https?:\/\//.test(image) ? image : "",
     },
     url: st.homepage || "",
+    genres: tags,
   };
 }
 
@@ -97,6 +104,25 @@ function toTrack(st) {
 const FAV = "favorites";
 const favorites = () => host.storage.get(FAV) || [];
 const saveFavorites = (list) => host.storage.set(FAV, list);
+
+// Favorites saved before genres were stored get them once, in one request.
+async function withGenres(favs) {
+  const missing = favs.filter((t) => !Array.isArray(t.genres));
+  if (!missing.length) return favs;
+  try {
+    const rows = await get("/json/stations/byuuid", {
+      uuids: missing.map((t) => t.id).join(","),
+    });
+    const found = new Map(rows.map((st) => [st.stationuuid, stationGenres(st)]));
+    const out = favs.map((t) =>
+      Array.isArray(t.genres) ? t : { ...t, genres: found.get(t.id) || [] },
+    );
+    saveFavorites(out);
+    return out;
+  } catch {
+    return favs; // offline: try again next time
+  }
+}
 
 // ───── Genres and countries as cards ─────
 
@@ -218,7 +244,7 @@ export async function stream({ id }) {
 }
 
 export async function liked() {
-  return { tracks: favorites(), more: false };
+  return { tracks: await withGenres(favorites()), more: false };
 }
 
 export async function isLiked({ ids }) {

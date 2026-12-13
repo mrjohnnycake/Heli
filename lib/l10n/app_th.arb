@@ -379,6 +379,8 @@
   "libraryViewShelf": "มุมมองชั้นวาง",
   "sortAlbumAZ": "อัลบั้ม A-Z",
   "sortAlbumZA": "อัลบั้ม Z-A",
+  "sortGenreAZ": "แนวเพลง A-Z",
+  "sortGenreZA": "แนวเพลง Z-A",
 
   "libraryEmptyTitle": "คลังเพลงของคุณยังว่างอยู่",
   "libraryAddSource": "เพิ่มแหล่งเพลง",

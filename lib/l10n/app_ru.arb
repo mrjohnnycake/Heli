@@ -376,6 +376,8 @@
   "libraryViewShelf": "Полка",
   "sortAlbumAZ": "Альбом А-Я",
   "sortAlbumZA": "Альбом Я-А",
+  "sortGenreAZ": "Жанр А-Я",
+  "sortGenreZA": "Жанр Я-А",
   "libraryEmptyTitle": "Медиатека пуста",
   "libraryAddSource": "Добавить источник",
   "libraryNoAlbums": "Альбомов пока нет",

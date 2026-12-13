@@ -379,6 +379,8 @@
   "libraryViewShelf": "Plankweergave",
   "sortAlbumAZ": "Album A-Z",
   "sortAlbumZA": "Album Z-A",
+  "sortGenreAZ": "Genre A-Z",
+  "sortGenreZA": "Genre Z-A",
 
   "libraryEmptyTitle": "Je bibliotheek is leeg",
   "libraryAddSource": "Muziekbron toevoegen",

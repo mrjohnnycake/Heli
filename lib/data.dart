@@ -83,7 +83,11 @@ class Track {
 }
 
 /// Sort orders available in the library song list.
-enum LibrarySongSort { added, title, artist, album }
+///
+/// [genre] groups by the genres a source attaches to its tracks (a radio
+/// station's tags); a track with several shows once under each. Sources only
+/// get it by opting in (plugin.json `libraryLabels.tracks.sorts`).
+enum LibrarySongSort { added, title, artist, album, genre }
 
 /// Returns [tracks] in the chosen library song order.
 ///
@@ -121,10 +125,64 @@ List<Track> sortedLibraryTracks(
       sortByPinyin(list, (t) => t.artist, descending: descending);
     case LibrarySongSort.album:
       sortByPinyin(list, (t) => t.album, descending: descending);
+    case LibrarySongSort.genre:
+      return [
+        for (final e in genreEntries(list, descending: descending)) e.track,
+      ];
     case LibrarySongSort.added:
       break;
   }
   return list;
+}
+
+/// One row per (genre, track) for the Genre sort: a track with several genres
+/// appears under each, one with none under '' (shown as "#"). Genres merge
+/// case-insensitively, are ordered A–Z (Z–A when [descending]) with '' always
+/// last, and tracks within a genre are ordered by title.
+List<({String genre, Track track})> genreEntries(
+  Iterable<Track> tracks, {
+  bool descending = false,
+}) {
+  // One spelling per genre, preferring a capitalized one ("Rock" over "rock")
+  final labelOf = <String, String>{};
+  bool capital(String g) => g[0] != g[0].toLowerCase();
+  for (final t in tracks) {
+    for (final raw in t.ref?.genres ?? const <String>[]) {
+      final g = raw.trim();
+      if (g.isEmpty) continue;
+      final k = g.toLowerCase();
+      final had = labelOf[k];
+      if (had == null || (!capital(had) && capital(g))) labelOf[k] = g;
+    }
+  }
+  final out = <({String genre, Track track})>[];
+  for (final t in tracks) {
+    final seen = <String>{};
+    for (final raw in t.ref?.genres ?? const <String>[]) {
+      final k = raw.trim().toLowerCase();
+      if (k.isEmpty || !seen.add(k)) continue;
+      out.add((genre: labelOf[k]!, track: t));
+    }
+    if (seen.isEmpty) out.add((genre: '', track: t));
+  }
+  final keyed = [
+    for (final (i, e) in out.indexed)
+      (
+        e: e,
+        g: PinyinSortKey.of(e.genre),
+        t: PinyinSortKey.of(e.track.title),
+        i: i,
+      ),
+  ];
+  keyed.sort((a, b) {
+    final ae = a.e.genre.isEmpty, be = b.e.genre.isEmpty;
+    if (ae != be) return ae ? 1 : -1;
+    final c = a.g.primary.compareTo(b.g.primary);
+    if (c != 0) return descending ? -c : c;
+    final t = a.t.compareTo(b.t);
+    return t != 0 ? t : a.i.compareTo(b.i);
+  });
+  return [for (final k in keyed) k.e];
 }
 
 String fmtTime(double sec) {

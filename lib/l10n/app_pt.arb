@@ -379,6 +379,8 @@
   "libraryViewShelf": "Vista em estante",
   "sortAlbumAZ": "Álbum A-Z",
   "sortAlbumZA": "Álbum Z-A",
+  "sortGenreAZ": "Gênero A-Z",
+  "sortGenreZA": "Gênero Z-A",
 
   "libraryEmptyTitle": "Sua biblioteca está vazia",
   "libraryAddSource": "Adicionar fonte de música",

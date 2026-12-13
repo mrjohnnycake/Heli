@@ -1214,6 +1214,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get sortAlbumZA => 'Album Z-A';
 
   @override
+  String get sortGenreAZ => 'Genre A-Z';
+
+  @override
+  String get sortGenreZA => 'Genre Z-A';
+
+  @override
   String get libraryEmptyTitle => 'Pustaka Anda masih kosong';
 
   @override

@@ -379,6 +379,8 @@
   "libraryViewShelf": "Raf görünümü",
   "sortAlbumAZ": "Albüm A-Z",
   "sortAlbumZA": "Albüm Z-A",
+  "sortGenreAZ": "Tür A-Z",
+  "sortGenreZA": "Tür Z-A",
 
   "libraryEmptyTitle": "Kitaplığınız boş",
   "libraryAddSource": "Müzik Kaynağı Ekle",

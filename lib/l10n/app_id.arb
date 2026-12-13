@@ -379,6 +379,8 @@
   "libraryViewShelf": "Tampilan rak",
   "sortAlbumAZ": "Album A-Z",
   "sortAlbumZA": "Album Z-A",
+  "sortGenreAZ": "Genre A-Z",
+  "sortGenreZA": "Genre Z-A",
 
   "libraryEmptyTitle": "Pustaka Anda masih kosong",
   "libraryAddSource": "Tambah sumber musik",

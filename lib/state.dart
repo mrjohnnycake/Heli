@@ -5206,12 +5206,19 @@ class AppState extends ChangeNotifier {
   /// plugin.json `libraryLabels.tracks.sorts` picks some.
   List<LibrarySongSort> get songSorts {
     final pick = libraryLabel('tracks')?.sorts;
-    if (pick == null) return LibrarySongSort.values;
+    // Genre is opt-in: only sources that attach genres (radio) offer it
+    const standard = [
+      LibrarySongSort.added,
+      LibrarySongSort.title,
+      LibrarySongSort.artist,
+      LibrarySongSort.album,
+    ];
+    if (pick == null) return standard;
     final shown = [
       for (final s in LibrarySongSort.values)
         if (pick.containsKey(s.name)) s,
     ];
-    return shown.isEmpty ? LibrarySongSort.values : shown;
+    return shown.isEmpty ? standard : shown;
   }
 
   /// The sort the Songs tab actually uses: [songSort], or this source's first
