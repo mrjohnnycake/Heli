@@ -80,7 +80,8 @@ void main() {
     // No repeat or like for a book
     expect(find.byKey(const ValueKey('np-seg-repeat')), findsNothing);
     expect(find.byKey(const ValueKey('np-seg-heart')), findsNothing);
-    expect(find.byKey(const ValueKey('np-seg-more')), findsOneWidget);
+    // Nor More: its only item, the sleep timer, has its own button
+    expect(find.byKey(const ValueKey('np-seg-more')), findsNothing);
 
     // The sleep timer has its own button; for a book it offers the end of
     // the chapter instead of the end of the track
