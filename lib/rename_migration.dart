@@ -79,11 +79,17 @@ void _rewritePaths(Directory root, String from, String to) {
   }
 }
 
+/// Marks [supportDir] as done, so a YesPlayMusic folder made later (the
+/// original app is still installed) is left alone.
+const movedMarker = '.moved-from-yesplaymusic';
+
 /// Moves YesPlayMusic's data and cache folders to Heli's, once.
 void migrateFromYesPlayMusic({
   required String supportDir,
   required List<String> caches,
 }) {
+  final marker = File(p.join(supportDir, movedMarker));
+  if (marker.existsSync()) return;
   final name = p.basename(supportDir);
   for (final dir in [supportDir, ...caches]) {
     try {
@@ -92,5 +98,12 @@ void migrateFromYesPlayMusic({
     } on FileSystemException catch (e) {
       stderr.writeln('Moving YesPlayMusic data to Heli failed: $e');
     }
+  }
+  try {
+    marker
+      ..parent.createSync(recursive: true)
+      ..writeAsStringSync('');
+  } on FileSystemException {
+    // read-only home: try again next launch
   }
 }

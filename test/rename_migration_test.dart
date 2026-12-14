@@ -90,6 +90,22 @@ void main() {
     expect(File(path('cache/Heli/index.json')).existsSync(), isTrue);
   });
 
+  test('moves only once: a later YesPlayMusic folder stays put', () {
+    write('share/YesPlayMusic/prefs.json', 'first');
+    migrateFromYesPlayMusic(supportDir: path('share/Heli'), caches: []);
+    // The original app, still installed, makes its folder again
+    write('share/YesPlayMusic/prefs.json', 'original app');
+    write('share/YesPlayMusic/plugins.json', 'original app');
+    migrateFromYesPlayMusic(supportDir: path('share/Heli'), caches: []);
+
+    expect(File(path('share/Heli/prefs.json')).readAsStringSync(), 'first');
+    expect(File(path('share/Heli/plugins.json')).existsSync(), isFalse);
+    expect(
+      File(path('share/YesPlayMusic/prefs.json')).readAsStringSync(),
+      'original app',
+    );
+  });
+
   test('nothing to do on a fresh install or after moving', () {
     expect(
       moveAppData(from: path('share/YesPlayMusic'), to: path('share/Heli')),
