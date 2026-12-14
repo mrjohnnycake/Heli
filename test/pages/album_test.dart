@@ -4,7 +4,6 @@ import 'package:heli/data.dart';
 import 'package:heli/music/models.dart' as m;
 import 'package:heli/pages/album.dart';
 import 'package:heli/pages/common.dart';
-import 'package:heli/shell.dart';
 import 'package:heli/state.dart';
 import 'package:heli/ui.dart';
 
@@ -61,12 +60,10 @@ void main() {
 
     app.addToQueue(Track.of(const m.Track(id: 'test-song', name: 'Test Song')));
     await t.pumpAndSettle();
-    final volume = find.descendant(
-      of: find.byType(MiniPlayer),
-      matching: find.byType(VolumeSeg),
-    );
-    final playerTop =
-        t.getBottomLeft(volume).dy - t.widget<VolumeSeg>(volume).base;
+    // The top of the player bar's buttons (shuffle, repeat, queue)
+    final playerTop = t
+        .getTopLeft(find.byKey(const ValueKey('mini-seg')).first)
+        .dy;
     for (final action in actions) {
       expect(t.getBottomLeft(action).dy, lessThanOrEqualTo(playerTop));
       expect(action.hitTestable(), findsOneWidget);
