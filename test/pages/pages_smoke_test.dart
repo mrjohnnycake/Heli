@@ -117,8 +117,22 @@ void main() {
     await _frames(t);
   }
 
+  test('sidebar logo wave is a dark orange on light, bright on dark', () {
+    expect(logoWaveColor(const Color(0xFFF7F7F8)), const Color(0xFFC2410C));
+    expect(logoWaveColor(const Color(0xFF0B0B0D)), const Color(0xFFF97316));
+  });
+
   testWidgets('sidebar logo is non-interactive', (t) async {
     await boot(t);
+    final wave = find.byWidgetPredicate(
+      (w) =>
+          w is Image &&
+          w.image is AssetImage &&
+          (w.image as AssetImage).assetName ==
+              'assets/icons/png/24/logo_wave.png',
+    );
+    expect(wave, findsOneWidget);
+    expect(t.widget<Image>(wave).color, logoWaveColor(P.ink));
 
     final logo = find.byWidgetPredicate(
       (w) =>

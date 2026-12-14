@@ -798,15 +798,26 @@ class Rail extends StatelessWidget {
                   height: 40,
                   alignment: Alignment.center,
                   decoration: squircle(14, color: P.ink),
-                  child: Image.asset(
-                    'assets/icons/png/24/logo.png',
-                    width: 22,
-                    height: 22,
-                    color: P.ground,
-                    colorBlendMode: BlendMode.srcIn,
-                    filterQuality: FilterQuality.medium,
-                    gaplessPlayback: true,
-                    excludeFromSemantics: true,
+                  // The ring and the H take the theme's color, the waveform
+                  // crossbar is orange (deeper on the light tile, brighter on
+                  // the dark one)
+                  child: Stack(
+                    children: [
+                      for (final (file, color) in [
+                        ('logo', P.ground),
+                        ('logo_wave', logoWaveColor(P.ink)),
+                      ])
+                        Image.asset(
+                          'assets/icons/png/24/$file.png',
+                          width: 22,
+                          height: 22,
+                          color: color,
+                          colorBlendMode: BlendMode.srcIn,
+                          filterQuality: FilterQuality.medium,
+                          gaplessPlayback: true,
+                          excludeFromSemantics: true,
+                        ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 36),
@@ -2063,3 +2074,11 @@ class ToastView extends StatelessWidget {
     );
   }
 }
+
+/// The sidebar logo's waveform color on a tile of [tile]: a deep burnt orange
+/// on a light tile, a brighter one on a dark tile, so it reads as orange and
+/// stays visible at 22 px on both.
+@visibleForTesting
+Color logoWaveColor(Color tile) => tile.computeLuminance() > 0.5
+    ? const Color(0xFFC2410C)
+    : const Color(0xFFF97316);
