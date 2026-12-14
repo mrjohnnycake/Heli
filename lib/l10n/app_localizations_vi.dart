@@ -2257,4 +2257,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String npBookLeftMinutes(int m) {
     return 'Còn $m phút';
   }
+
+  @override
+  String get sleepAfterChapter => 'Hết chương này';
+
+  @override
+  String get toastSleepAfterChapter => 'Sẽ dừng phát ở cuối chương này';
 }

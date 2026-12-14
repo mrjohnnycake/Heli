@@ -2219,4 +2219,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String npBookLeftMinutes(int m) {
     return '$m분 남음';
   }
+
+  @override
+  String get sleepAfterChapter => '이 챕터가 끝나면';
+
+  @override
+  String get toastSleepAfterChapter => '이 챕터가 끝나면 재생을 멈춥니다';
 }

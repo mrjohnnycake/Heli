@@ -681,5 +681,7 @@
   "npChapterUntitled": "บทที่ {n}",
 
   "npBookLeft": "เหลือ {h} ชม. {m} นาที",
-  "npBookLeftMinutes": "เหลือ {m} นาที"
+  "npBookLeftMinutes": "เหลือ {m} นาที",
+  "sleepAfterChapter": "จบบทนี้",
+  "toastSleepAfterChapter": "จะหยุดเล่นเมื่อจบบทนี้"
 }

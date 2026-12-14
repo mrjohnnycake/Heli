@@ -681,5 +681,7 @@
   "npChapterUntitled": "Hoofdstuk {n}",
 
   "npBookLeft": "Nog {h} u {m} min",
-  "npBookLeftMinutes": "Nog {m} min"
+  "npBookLeftMinutes": "Nog {m} min",
+  "sleepAfterChapter": "Einde van dit hoofdstuk",
+  "toastSleepAfterChapter": "Afspelen stopt aan het einde van dit hoofdstuk"
 }

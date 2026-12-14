@@ -2205,6 +2205,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String npBookLeftMinutes(int m) {
     return '剩余 $m 分';
   }
+
+  @override
+  String get sleepAfterChapter => '放完本章';
+
+  @override
+  String get toastSleepAfterChapter => '放完本章后停止播放';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4407,4 +4413,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String npBookLeftMinutes(int m) {
     return '剩餘 $m 分';
   }
+
+  @override
+  String get sleepAfterChapter => '播完本章';
+
+  @override
+  String get toastSleepAfterChapter => '播完本章後停止播放';
 }

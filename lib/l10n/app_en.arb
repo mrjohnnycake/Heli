@@ -669,5 +669,7 @@
   "npChapterUntitled": "Chapter {n}",
 
   "npBookLeft": "{h}h {m}m left",
-  "npBookLeftMinutes": "{m}m left"
+  "npBookLeftMinutes": "{m}m left",
+  "sleepAfterChapter": "End of This Chapter",
+  "toastSleepAfterChapter": "Playback will stop at the end of this chapter"
 }

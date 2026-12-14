@@ -669,5 +669,7 @@
   "npChapterUntitled": "Глава {n}",
 
   "npBookLeft": "Осталось {h} ч {m} мин",
-  "npBookLeftMinutes": "Осталось {m} мин"
+  "npBookLeftMinutes": "Осталось {m} мин",
+  "sleepAfterChapter": "В конце этой главы",
+  "toastSleepAfterChapter": "Остановка в конце этой главы"
 }

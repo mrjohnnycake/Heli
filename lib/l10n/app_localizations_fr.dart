@@ -2281,4 +2281,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String npBookLeftMinutes(int m) {
     return 'Reste $m min';
   }
+
+  @override
+  String get sleepAfterChapter => 'Fin de ce chapitre';
+
+  @override
+  String get toastSleepAfterChapter =>
+      'La lecture s’arrêtera à la fin de ce chapitre';
 }

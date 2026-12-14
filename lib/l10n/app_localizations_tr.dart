@@ -2259,4 +2259,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String npBookLeftMinutes(int m) {
     return '$m dk kaldı';
   }
+
+  @override
+  String get sleepAfterChapter => 'Bu Bölüm Bitince';
+
+  @override
+  String get toastSleepAfterChapter => 'Oynatma bu bölümün sonunda duracak';
 }

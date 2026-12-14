@@ -2954,6 +2954,7 @@ class AppState extends ChangeNotifier {
       }
       _scrobbler.position(track.ref!, v, playing: playing);
       _bookPosition(track.ref!, v);
+      _checkSleepChapter(v);
       _reconcileNext();
     };
     e.onDuration = (d) {
@@ -3519,10 +3520,18 @@ class AppState extends ChangeNotifier {
   /// Stop when the current track ends.
   bool sleepAfterTrack = false;
 
+  /// Stop at the end of the book's current chapter (audiobooks).
+  bool sleepAfterChapter = false;
+
+  /// Where [sleepAfterChapter] stops, in seconds; follows the listener to
+  /// whichever chapter they jump to.
+  double? _sleepChapterEnd;
+  String? _sleepChapterKey;
+
   static const sleepFade = Duration(seconds: 20);
   Timer? _sleepTick;
 
-  bool get sleepOn => sleepAt != null || sleepAfterTrack;
+  bool get sleepOn => sleepAt != null || sleepAfterTrack || sleepAfterChapter;
 
   /// Time left; null unless a time was set.
   Duration? get sleepLeft {
@@ -3545,12 +3554,60 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Stop when the current track ends.
+  /// Stop when the current track ends. For an audiobook with chapters "the
+  /// track" is the chapter, so it stops at the end of the chapter instead.
   void setSleepAfterTrack() {
+    if (isBook && chapters.isNotEmpty) {
+      setSleepAfterChapter();
+      return;
+    }
     _clearSleep();
     sleepAfterTrack = true;
     // Drop the track queued in mpv so playback really stops at the end of this one
     _reconcileNext();
+    notifyListeners();
+  }
+
+  /// Stop at the end of the chapter playing now. Only for a book with
+  /// chapters.
+  void setSleepAfterChapter() {
+    _clearSleep();
+    final end = _chapterEnd(position);
+    if (end != null) {
+      sleepAfterChapter = true;
+      _sleepChapterEnd = end;
+      _sleepChapterKey = track.key;
+    }
+    notifyListeners();
+  }
+
+  /// The end, in seconds, of the chapter at [seconds]; null without one.
+  double? _chapterEnd(double seconds) {
+    if (!isBook) return null;
+    final cs = chapters;
+    final i = chapterAt(cs, seconds);
+    if (i < 0) return null;
+    final end = cs[i].end > 0
+        ? cs[i].end / 1000
+        : i + 1 < cs.length
+        ? cs[i + 1].start / 1000
+        : playbackDuration;
+    return end > 0 ? end : null;
+  }
+
+  /// Pauses once the position reaches the end-of-chapter stop.
+  void _checkSleepChapter(double seconds) {
+    final end = _sleepChapterEnd;
+    if (end == null) return;
+    // Another track is playing: that chapter stop no longer applies
+    if (track.key != _sleepChapterKey) {
+      _clearSleep();
+      notifyListeners();
+      return;
+    }
+    if (seconds < end - 0.05) return;
+    _clearSleep();
+    pause();
     notifyListeners();
   }
 
@@ -3559,6 +3616,9 @@ class AppState extends ChangeNotifier {
     _sleepTick = null;
     sleepAt = null;
     sleepAfterTrack = false;
+    sleepAfterChapter = false;
+    _sleepChapterEnd = null;
+    _sleepChapterKey = null;
     _engine?.setFade(1);
   }
 
@@ -3992,6 +4052,8 @@ class AppState extends ChangeNotifier {
     final total = playbackDuration;
     if (total <= 0) return;
     position = seconds.clamp(0.0, total);
+    // An end-of-chapter stop moves to the chapter jumped to
+    if (sleepAfterChapter) _sleepChapterEnd = _chapterEnd(position);
     _playbackSoon(force: true);
     if (_engineOnTrack) {
       _seekEngine(Duration(milliseconds: (position * 1000).round()));

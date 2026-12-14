@@ -669,5 +669,7 @@
   "npChapterUntitled": "第 {n} 章",
 
   "npBookLeft": "剩餘 {h} 小時 {m} 分",
-  "npBookLeftMinutes": "剩餘 {m} 分"
+  "npBookLeftMinutes": "剩餘 {m} 分",
+  "sleepAfterChapter": "播完本章",
+  "toastSleepAfterChapter": "播完本章後停止播放"
 }

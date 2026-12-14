@@ -2270,4 +2270,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String npBookLeftMinutes(int m) {
     return 'Faltam $m min';
   }
+
+  @override
+  String get sleepAfterChapter => 'Fim deste capítulo';
+
+  @override
+  String get toastSleepAfterChapter =>
+      'A reprodução será interrompida no fim deste capítulo';
 }

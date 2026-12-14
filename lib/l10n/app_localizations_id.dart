@@ -2259,4 +2259,10 @@ class AppLocalizationsId extends AppLocalizations {
   String npBookLeftMinutes(int m) {
     return 'Sisa $m m';
   }
+
+  @override
+  String get sleepAfterChapter => 'Akhir bab ini';
+
+  @override
+  String get toastSleepAfterChapter => 'Pemutaran berhenti di akhir bab ini';
 }

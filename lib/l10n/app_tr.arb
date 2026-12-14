@@ -681,5 +681,7 @@
   "npChapterUntitled": "Bölüm {n}",
 
   "npBookLeft": "{h} sa {m} dk kaldı",
-  "npBookLeftMinutes": "{m} dk kaldı"
+  "npBookLeftMinutes": "{m} dk kaldı",
+  "sleepAfterChapter": "Bu Bölüm Bitince",
+  "toastSleepAfterChapter": "Oynatma bu bölümün sonunda duracak"
 }

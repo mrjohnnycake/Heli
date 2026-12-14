@@ -2218,4 +2218,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String npBookLeftMinutes(int m) {
     return '残り $m 分';
   }
+
+  @override
+  String get sleepAfterChapter => 'この章の終わりまで';
+
+  @override
+  String get toastSleepAfterChapter => 'この章の終わりで再生を停止します';
 }

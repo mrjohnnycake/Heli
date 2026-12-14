@@ -843,6 +843,88 @@ class _SpeedSeg extends StatelessWidget {
   }
 }
 
+/// The sleep timer as a button (audiobooks): a moon, plus the time left
+/// while a countdown runs; accent colored while any timer is set. Opens the
+/// sleep timer's options.
+class _SleepSeg extends StatefulWidget {
+  const _SleepSeg();
+
+  @override
+  State<_SleepSeg> createState() => _SleepSegState();
+}
+
+class _SleepSegState extends State<_SleepSeg> {
+  Timer? _tick;
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final left = app.sleepLeft;
+    // Redraw each second while counting down
+    if (left != null && _tick == null) {
+      _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (mounted) setState(() {});
+      });
+    } else if (left == null && _tick != null) {
+      _tick!.cancel();
+      _tick = null;
+    }
+    final on = app.sleepOn;
+    final color = on ? accent : white;
+    return Builder(
+      builder: (ctx) => Tap(
+        key: const ValueKey('np-sleep'),
+        tip: context.l10n.sleepTimer,
+        tipOnCover: true,
+        onTap: () {
+          final box = ctx.findRenderObject() as RenderBox;
+          showMenu(
+            ctx,
+            box.localToGlobal(const Offset(0, -6)),
+            MenuSpec(groups: sleepMenuGroups(ctx)),
+            above: true,
+          );
+        },
+        builder: (_, h, p) => AnimatedContainer(
+          duration: fast,
+          constraints: const BoxConstraints(minWidth: 58),
+          height: 72,
+          padding: EdgeInsets.symmetric(horizontal: left == null ? 0 : 14),
+          alignment: Alignment.center,
+          decoration: squircle(24, color: h ? ba(0.42) : ba(0.22)),
+          child: PressScale(
+            pressed: p,
+            down: 0.86,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Ico('moon', size: 22, color: color),
+                if (left != null) ...[
+                  const SizedBox(width: 6),
+                  tx(
+                    formatSleepLeft(left),
+                    14,
+                    w: w800,
+                    c: color,
+                    tnum: true,
+                    key: const ValueKey('np-sleep-left'),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// The playback speeds for the book playing, as a menu above [ctx]'s
 /// widget. Used by Now Playing and the player bar.
 void showSpeedMenu(BuildContext ctx) {
@@ -1455,6 +1537,9 @@ class _BottomBar extends StatelessWidget {
         if (app.isBook) ...[
           const SizedBox(width: 8),
           const _SpeedSeg(),
+          // The sleep timer, always at hand for a book
+          const SizedBox(width: 8),
+          const _SleepSeg(),
         ] else if (app.canQueue) ...[
           // Shuffle and repeat are queue controls: hidden without a queue (live radio)
           const SizedBox(width: 8),

@@ -681,5 +681,7 @@
   "npChapterUntitled": "Bab {n}",
 
   "npBookLeft": "Sisa {h} j {m} m",
-  "npBookLeftMinutes": "Sisa {m} m"
+  "npBookLeftMinutes": "Sisa {m} m",
+  "sleepAfterChapter": "Akhir bab ini",
+  "toastSleepAfterChapter": "Pemutaran berhenti di akhir bab ini"
 }

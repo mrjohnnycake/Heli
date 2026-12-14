@@ -542,6 +542,19 @@ MenuSpec npMoreMenu(BuildContext context) => MenuSpec(
 /// while it's on, the last group turns it off and shows the time left.
 MenuItem sleepMenuItem(BuildContext context) {
   final app = context.appRead;
+  return MenuItem(
+    '',
+    context.l10n.sleepTimer,
+    checked: app.sleepOn,
+    subGroups: sleepMenuGroups(context),
+  );
+}
+
+/// The sleep timer's options: common durations and custom; then stop after
+/// this track, or for an audiobook with chapters at the end of this chapter;
+/// then, while it's on, turning it off with the time left.
+List<List<MenuItem>> sleepMenuGroups(BuildContext context) {
+  final app = context.appRead;
   final l = context.l10n;
   void start(int minutes) {
     app.setSleepTimer(Duration(minutes: minutes));
@@ -549,32 +562,40 @@ MenuItem sleepMenuItem(BuildContext context) {
   }
 
   final left = app.sleepLeft;
-  return MenuItem(
-    '',
-    l.sleepTimer,
-    checked: app.sleepOn,
-    subGroups: [
-      [
-        for (final n in sleepPresets)
-          MenuItem('', l.sleepMinutes(n), onTap: () => start(n)),
+  return [
+    [
+      for (final n in sleepPresets)
+        MenuItem('', l.sleepMinutes(n), onTap: () => start(n)),
+      MenuItem(
+        '',
+        l.sleepCustom,
+        onTap: () async {
+          final v = await askName(
+            context,
+            title: l.sleepCustomTitle,
+            placeholder: l.sleepCustomPlaceholder,
+            action: l.sleepCustomAction,
+            icon: 'clock',
+            maxLength: 3,
+          );
+          final n = int.tryParse(v?.trim() ?? '');
+          if (n != null && n > 0) start(n.clamp(1, 720));
+        },
+      ),
+    ],
+    [
+      // A book is one long track, so its natural stop is a chapter's end
+      if (app.isBook && app.chapters.isNotEmpty)
         MenuItem(
           '',
-          l.sleepCustom,
-          onTap: () async {
-            final v = await askName(
-              context,
-              title: l.sleepCustomTitle,
-              placeholder: l.sleepCustomPlaceholder,
-              action: l.sleepCustomAction,
-              icon: 'clock',
-              maxLength: 3,
-            );
-            final n = int.tryParse(v?.trim() ?? '');
-            if (n != null && n > 0) start(n.clamp(1, 720));
+          l.sleepAfterChapter,
+          checked: app.sleepAfterChapter,
+          onTap: () {
+            app.setSleepAfterChapter();
+            showToast(l.toastSleepAfterChapter);
           },
-        ),
-      ],
-      [
+        )
+      else
         MenuItem(
           '',
           l.sleepAfterTrack,
@@ -584,20 +605,19 @@ MenuItem sleepMenuItem(BuildContext context) {
             showToast(l.toastSleepAfterTrack);
           },
         ),
-      ],
-      if (app.sleepOn)
-        [
-          MenuItem(
-            '',
-            left == null
-                ? l.sleepOff
-                : '${l.sleepOff} · ${l.sleepLeft(formatSleepLeft(left))}',
-            onTap: () {
-              app.setSleepTimer(null);
-              showToast(l.toastSleepOff);
-            },
-          ),
-        ],
     ],
-  );
+    if (app.sleepOn)
+      [
+        MenuItem(
+          '',
+          left == null
+              ? l.sleepOff
+              : '${l.sleepOff} · ${l.sleepLeft(formatSleepLeft(left))}',
+          onTap: () {
+            app.setSleepTimer(null);
+            showToast(l.toastSleepOff);
+          },
+        ),
+      ],
+  ];
 }

@@ -305,6 +305,53 @@ void main() {
     expect(barEndLabel(app, 180), '3:00');
   });
 
+  test('the sleep timer can stop at the end of the chapter', () async {
+    app.playList([_book('sleep')]);
+    await _settle();
+    await at(700); // chapter Two (600–1200 s)
+    app.setSleepAfterChapter();
+    expect(app.sleepOn, isTrue);
+    expect(app.sleepAfterChapter, isTrue);
+
+    // Jumping to chapter Three moves the stop to its end
+    app.playChapter(2);
+    await at(1250);
+    await at(1199); // the old stop no longer applies (as if seeking back)
+    app.seekTo(1300);
+    await at(1300);
+    expect(app.playing, isTrue);
+    await at(1800);
+    expect(app.playing, isFalse);
+    expect(app.sleepOn, isFalse);
+
+    // Another track drops the stop
+    app.playList([_book('sleep')]);
+    await _settle();
+    await at(10);
+    app.setSleepAfterChapter();
+    app.playList([_song('s2')]);
+    await _settle();
+    await at(1);
+    expect(app.sleepOn, isFalse);
+    expect(app.playing, isTrue);
+
+    // In a book, "after this track" means after this chapter too
+    app.playList([_book('sleep')]);
+    await _settle();
+    await at(10);
+    app.setSleepAfterTrack();
+    expect(app.sleepAfterChapter, isTrue);
+    expect(app.sleepAfterTrack, isFalse);
+    app.playList([_song('s2')]);
+    await _settle();
+    await at(1);
+
+    // A song has no chapters: nothing to stop at
+    app.setSleepAfterChapter();
+    expect(app.sleepOn, isFalse);
+    await _settle();
+  });
+
   test('reaching the end marks the book finished', () async {
     app.playList([_book('b1')]);
     await _settle();

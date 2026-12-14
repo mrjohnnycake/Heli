@@ -3960,6 +3960,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'剩余 {m} 分'**
   String npBookLeftMinutes(int m);
+
+  /// Sleep timer option for audiobooks: stop at the end of the current chapter
+  ///
+  /// In zh, this message translates to:
+  /// **'放完本章'**
+  String get sleepAfterChapter;
+
+  /// Toast after choosing to stop at the end of the current chapter
+  ///
+  /// In zh, this message translates to:
+  /// **'放完本章后停止播放'**
+  String get toastSleepAfterChapter;
 }
 
 class _AppLocalizationsDelegate

@@ -82,6 +82,30 @@ void main() {
     expect(find.byKey(const ValueKey('np-seg-heart')), findsNothing);
     expect(find.byKey(const ValueKey('np-seg-more')), findsOneWidget);
 
+    // The sleep timer has its own button; for a book it offers the end of
+    // the chapter instead of the end of the track
+    final sleep = find.byKey(const ValueKey('np-sleep'));
+    expect(sleep, findsOneWidget);
+    expect(find.byKey(const ValueKey('np-sleep-left')), findsNothing);
+    await t.tap(sleep);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('放完这首'), findsNothing);
+    await t.tap(find.text('放完本章'));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(app.sleepAfterChapter, isTrue);
+    app.setSleepTimer(const Duration(minutes: 15));
+    await t.pump(const Duration(milliseconds: 300));
+    final left = t.widget<Text>(
+      find.descendant(
+        of: find.byKey(const ValueKey('np-sleep-left')),
+        matching: find.byType(Text),
+      ),
+    );
+    expect(left.data ?? left.textSpan?.toPlainText(), anyOf('15:00', '14:59'));
+    app.setSleepTimer(null);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('np-sleep-left')), findsNothing);
+
     // Untitled chapters get a number; tapping one jumps there
     await t.tap(find.byKey(const ValueKey('np-chapter-1')));
     await t.pump(const Duration(milliseconds: 100));

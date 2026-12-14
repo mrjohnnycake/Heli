@@ -2242,4 +2242,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String npBookLeftMinutes(int m) {
     return 'เหลือ $m นาที';
   }
+
+  @override
+  String get sleepAfterChapter => 'จบบทนี้';
+
+  @override
+  String get toastSleepAfterChapter => 'จะหยุดเล่นเมื่อจบบทนี้';
 }
