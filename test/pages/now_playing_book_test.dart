@@ -2,6 +2,7 @@
 // the speed button in place of shuffle.
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:heli/shell.dart';
 import 'package:heli/data.dart';
 import 'package:heli/music/models.dart' as m;
 import 'package:heli/pages/now_playing.dart';
@@ -41,6 +42,14 @@ void main() {
     expect(find.text('剩余 1 小时 0 分'), findsWidgets);
     expect(find.byKey(const ValueKey('mini-book-left')), findsOneWidget);
     expect(find.byKey(const ValueKey('mini-seg')), findsNothing);
+    // The player bar has no volume control, for any source
+    expect(
+      find.descendant(
+        of: find.byType(MiniPlayer),
+        matching: find.byType(VolumeSeg),
+      ),
+      findsNothing,
+    );
     // ... and the speed, which opens the same speed menu
     final mini = find.byKey(const ValueKey('mini-speed'));
     expect(
@@ -68,6 +77,10 @@ void main() {
     expect(find.text('剩余 1 小时 0 分'), findsWidgets);
     expect(find.byKey(const ValueKey('np-shuffle')), findsNothing);
     expect(find.byKey(const ValueKey('np-seg-shuffle')), findsNothing);
+    // No repeat or like for a book
+    expect(find.byKey(const ValueKey('np-seg-repeat')), findsNothing);
+    expect(find.byKey(const ValueKey('np-seg-heart')), findsNothing);
+    expect(find.byKey(const ValueKey('np-seg-more')), findsOneWidget);
 
     // Untitled chapters get a number; tapping one jumps there
     await t.tap(find.byKey(const ValueKey('np-chapter-1')));

@@ -1468,7 +1468,8 @@ class _BottomBar extends StatelessWidget {
         ],
         const SizedBox(width: 8),
         const _WhiteControls(),
-        if (app.canQueue) ...[
+        // Repeat means nothing for a book or a live station
+        if (app.canQueue && !app.isBook) ...[
           const SizedBox(width: 8),
           _CoverSeg(
             icon: app.repeatMode == LoopMode.one ? 'repeat-one' : 'repeat',
@@ -1482,16 +1483,19 @@ class _BottomBar extends StatelessWidget {
             onTap: app.toggleRepeat,
           ),
         ],
-        const SizedBox(width: 8),
-        _CoverSeg(
-          icon: app.isLiked ? 'heart-filled' : 'heart',
-          tip: app.isLiked
-              ? context.l10n.actionUnlike
-              : context.l10n.actionLike,
-          color: app.isLiked ? heart : white,
-          onTap: app.toggleLike,
-          pop: app.isLiked,
-        ),
+        // No like for a book
+        if (!app.isBook) ...[
+          const SizedBox(width: 8),
+          _CoverSeg(
+            icon: app.isLiked ? 'heart-filled' : 'heart',
+            tip: app.isLiked
+                ? context.l10n.actionUnlike
+                : context.l10n.actionLike,
+            color: app.isLiked ? heart : white,
+            onTap: app.toggleLike,
+            pop: app.isLiked,
+          ),
+        ],
         const SizedBox(width: 8),
         VolumeSeg(
           width: 58,

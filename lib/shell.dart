@@ -1083,8 +1083,8 @@ class _MiniPlayerState extends State<MiniPlayer> {
                           const SizedBox(width: 6),
                         ],
                         _ControlsSeg(onDark: onDark),
-                        const SizedBox(width: 6),
                         if (fit.toggles) ...[
+                          const SizedBox(width: 6),
                           _IconSeg(
                             icon: app.repeatMode == LoopMode.one
                                 ? 'repeat-one'
@@ -1101,17 +1101,8 @@ class _MiniPlayerState extends State<MiniPlayer> {
                             onDark: onDark,
                             onTap: app.toggleRepeat,
                           ),
-                          const SizedBox(width: 6),
                         ],
-                        VolumeSeg(
-                          width: 52,
-                          base: 64,
-                          radius: 22,
-                          bg: pal.floating,
-                          fill: pal.dark ? wa(0.18) : ba(0.1),
-                          shadow: true,
-                          forceDark: onDark,
-                        ),
+                        // No volume here: it stays on Now Playing
                         // Hidden for sources without a queue (live radio)
                         // and for books
                         if (app.canQueue && !book) ...[
@@ -1162,20 +1153,16 @@ class _MiniPlayerState extends State<MiniPlayer> {
         _BookLeftSeg.width +
         gap +
         _SpeedSeg.width +
-        gap +
-        seg +
         (collapse ? seg + gap : 0);
     final lyric = math.min(_LyricSeg.full, width - 2 * margin - core - gap);
     return (lyric: lyric >= _LyricSeg.min ? lyric : 0, toggles: false);
   }
-  // Now playing (264), controls (156, or play/pause alone without a queue),
-  // volume and queue, plus the gaps between them
+  // Now playing (264), controls (156, or play/pause alone without a queue)
+  // and queue, plus the gaps between them
   final core =
       264 +
       gap +
       (queue ? 156 : seg) +
-      gap +
-      seg +
       (queue ? gap + seg : 0) +
       (collapse ? seg + gap : 0);
   final toggles = queue ? 2 * (seg + gap) : 0.0;

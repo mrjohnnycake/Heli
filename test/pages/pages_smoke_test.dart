@@ -179,9 +179,11 @@ void main() {
     () {
       // Widths the player bar gets: the window minus the 72 sidebar
       expect(miniPlayerFit(1280 - 72), (lyric: 300.0, toggles: true));
-      expect(miniPlayerFit(1000 - 72), (lyric: 232.0, toggles: true));
+      expect(miniPlayerFit(1000 - 72), (lyric: 290.0, toggles: true));
       expect(miniPlayerFit(860 - 72), (lyric: 0.0, toggles: true));
-      expect(miniPlayerFit(720 - 72), (lyric: 0.0, toggles: false));
+      // No volume in the bar, so shuffle and repeat fit the smallest window
+      expect(miniPlayerFit(720 - 72), (lyric: 0.0, toggles: true));
+      expect(miniPlayerFit(600), (lyric: 0.0, toggles: false));
       // Without a queue: no queue button, shuffle, repeat, previous or next,
       // so the lyric section gets their room
       expect(miniPlayerFit(1000 - 72, queue: false), (
@@ -189,13 +191,13 @@ void main() {
         toggles: false,
       ));
       expect(miniPlayerFit(720 - 72, queue: false), (
-        lyric: 230.0,
+        lyric: 288.0,
         toggles: false,
       ));
       // A book: its time left and speed in place of shuffle, repeat and the
       // queue
       expect(miniPlayerFit(1000 - 72, book: true), (
-        lyric: 190.0,
+        lyric: 248.0,
         toggles: false,
       ));
       expect(miniPlayerFit(860 - 72, book: true), (lyric: 0.0, toggles: false));
