@@ -819,27 +819,7 @@ class _SpeedSeg extends StatelessWidget {
         key: const ValueKey('np-speed'),
         tip: context.l10n.npSpeed,
         tipOnCover: true,
-        onTap: () {
-          final box = ctx.findRenderObject() as RenderBox;
-          showMenu(
-            ctx,
-            box.localToGlobal(const Offset(0, -6)),
-            MenuSpec(
-              groups: [
-                [
-                  for (final x in AppState.bookSpeeds)
-                    MenuItem(
-                      'music',
-                      fmtSpeed(x),
-                      checked: x == v,
-                      onTap: () => app.setSpeed(x),
-                    ),
-                ],
-              ],
-            ),
-            above: true,
-          );
-        },
+        onTap: () => showSpeedMenu(ctx),
         builder: (_, h, p) => AnimatedContainer(
           duration: fast,
           width: 58,
@@ -861,6 +841,31 @@ class _SpeedSeg extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The playback speeds for the book playing, as a menu above [ctx]'s
+/// widget. Used by Now Playing and the player bar.
+void showSpeedMenu(BuildContext ctx) {
+  final app = ctx.app;
+  final box = ctx.findRenderObject() as RenderBox;
+  showMenu(
+    ctx,
+    box.localToGlobal(const Offset(0, -6)),
+    MenuSpec(
+      groups: [
+        [
+          for (final x in AppState.bookSpeeds)
+            MenuItem(
+              'music',
+              fmtSpeed(x),
+              checked: x == app.speed,
+              onTap: () => app.setSpeed(x),
+            ),
+        ],
+      ],
+    ),
+    above: true,
+  );
 }
 
 /// 1.5 → "1.5×", 1 → "1×".

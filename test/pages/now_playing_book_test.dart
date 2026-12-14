@@ -41,6 +41,23 @@ void main() {
     expect(find.text('剩余 1 小时 0 分'), findsWidgets);
     expect(find.byKey(const ValueKey('mini-book-left')), findsOneWidget);
     expect(find.byKey(const ValueKey('mini-seg')), findsNothing);
+    // ... and the speed, which opens the same speed menu
+    final mini = find.byKey(const ValueKey('mini-speed'));
+    expect(
+      find.descendant(of: mini, matching: find.text('1×')),
+      findsOneWidget,
+    );
+    await t.tap(mini);
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.text('1.25×').last);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(app.speed, 1.25);
+    expect(
+      find.descendant(of: mini, matching: find.text('1.25×')),
+      findsOneWidget,
+    );
+    app.setSpeed(1);
+    await t.pump();
     app.openNowPlaying(NpTab.lyrics);
     for (var i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
@@ -78,7 +95,13 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('1.5×'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('np-speed')),
+        matching: find.text('1.5×'),
+      ),
+      findsOneWidget,
+    );
     expect(fmtSpeed(1), '1×');
     expect(fmtSpeed(1.25), '1.25×');
     await t.pump(const Duration(seconds: 2));

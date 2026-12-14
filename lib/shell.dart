@@ -1066,6 +1066,8 @@ class _MiniPlayerState extends State<MiniPlayer> {
                         if (book) ...[
                           _BookLeftSeg(onDark: onDark),
                           const SizedBox(width: 6),
+                          _SpeedSeg(onDark: onDark),
+                          const SizedBox(width: 6),
                         ],
                         if (fit.toggles) ...[
                           _IconSeg(
@@ -1141,8 +1143,8 @@ class _MiniPlayerState extends State<MiniPlayer> {
 /// drops shuffle and repeat; now playing, the controls, volume and queue stay.
 /// Without a queue ([queue] false, e.g. live radio) there's no queue button,
 /// shuffle, repeat, previous or next at all. A [book] has previous/next (its
-/// chapters) and its time left ([_BookLeftSeg.width]) in place of shuffle,
-/// repeat and the queue button.
+/// chapters), its time left ([_BookLeftSeg.width]) and its speed
+/// ([_SpeedSeg.width]) in place of shuffle, repeat and the queue button.
 @visibleForTesting
 ({double lyric, bool toggles}) miniPlayerFit(
   double width, {
@@ -1158,6 +1160,8 @@ class _MiniPlayerState extends State<MiniPlayer> {
         156 +
         gap +
         _BookLeftSeg.width +
+        gap +
+        _SpeedSeg.width +
         gap +
         seg +
         (collapse ? seg + gap : 0);
@@ -1206,6 +1210,45 @@ class _BookLeftSeg extends StatelessWidget {
               c: pal.ink,
               tnum: true,
               key: const ValueKey('mini-book-left'),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A book's playback speed in the player bar; opens the speed menu.
+class _SpeedSeg extends StatelessWidget {
+  const _SpeedSeg({this.onDark = false});
+  final bool onDark;
+  static const width = 64.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final v = app.speed;
+    final pal = onDark ? Palette.darkPalette : P;
+    return Builder(
+      builder: (ctx) => Tap(
+        key: const ValueKey('mini-speed'),
+        tip: context.l10n.npSpeed,
+        onTap: () => showSpeedMenu(ctx),
+        builder: (_, h, p) => _Seg(
+          width: width,
+          hover: h,
+          onDark: onDark,
+          child: Center(
+            child: PressScale(
+              pressed: p,
+              down: 0.86,
+              child: tx(
+                fmtSpeed(v),
+                v == 1 ? 15 : 14,
+                w: w800,
+                c: v == 1 ? pal.ink : accent,
+                tnum: true,
+              ),
             ),
           ),
         ),
