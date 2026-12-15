@@ -24,8 +24,8 @@
       "empty": "No stations yet",
       "hint": "Tap the heart on a station to add it here.",
       "sorts": {
-        "added": "",
         "title": "",
+        "added": "",
         "album": "Country",
         "genre": "Genres"
       }

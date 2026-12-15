@@ -292,6 +292,28 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  test('a source\'s first sort is its default until one is picked', () {
+    final app = _LibraryApp()
+      ..tracksLabel = const m.LibraryLabel(
+        sorts: {'title': '', 'added': '', 'album': 'Country'},
+      );
+    addTearDown(app.dispose);
+    expect(app.songSorts, [
+      LibrarySongSort.title,
+      LibrarySongSort.added,
+      LibrarySongSort.album,
+    ]);
+    expect(app.songSortShown, LibrarySongSort.title);
+
+    // Sources without their own list still open on Date Added.
+    app.tracksLabel = null;
+    expect(app.songSortShown, LibrarySongSort.added);
+
+    app.songSort = LibrarySongSort.added;
+    app.tracksLabel = const m.LibraryLabel(sorts: {'title': '', 'added': ''});
+    expect(app.songSortShown, LibrarySongSort.added, reason: 'a pick is kept');
+  });
+
   Track station(String name, List<String> genres) =>
       Track.of(m.Track(id: name, name: name, source: 'radio', genres: genres));
 

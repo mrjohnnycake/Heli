@@ -63,7 +63,7 @@ void main() {
     final app = rig.app;
     await tapAndSettle(t, find.text('歌曲'));
 
-    expect(app.songSort, LibrarySongSort.added);
+    expect(app.songSortShown, LibrarySongSort.added);
     await tapAndSettle(t, find.text('标题 A-Z'));
     expect(app.songSort, LibrarySongSort.title);
 

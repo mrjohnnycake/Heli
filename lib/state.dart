@@ -5593,11 +5593,15 @@ class AppState extends ChangeNotifier {
 
   String shelfId = '';
   int shelfSort = 1;
-  LibrarySongSort songSort = LibrarySongSort.added;
+
+  /// The Songs tab sort picked this session; null until one is picked, so
+  /// each source opens on its own first option.
+  LibrarySongSort? songSort;
   bool songSortDescending = false;
 
   /// The Songs tab's sort options for this source: all of them, unless its
-  /// plugin.json `libraryLabels.tracks.sorts` picks some.
+  /// plugin.json `libraryLabels.tracks.sorts` picks some (in its order; the
+  /// first is the default).
   List<LibrarySongSort> get songSorts {
     final pick = libraryLabel('tracks')?.sorts;
     // Genre is opt-in: only sources that attach genres (radio) offer it
@@ -5608,18 +5612,18 @@ class AppState extends ChangeNotifier {
       LibrarySongSort.album,
     ];
     if (pick == null) return standard;
-    final shown = [
-      for (final s in LibrarySongSort.values)
-        if (pick.containsKey(s.name)) s,
-    ];
+    final byName = {for (final s in LibrarySongSort.values) s.name: s};
+    final shown = [for (final k in pick.keys) ?byName[k]];
     return shown.isEmpty ? standard : shown;
   }
 
   /// The sort the Songs tab actually uses: [songSort], or this source's first
-  /// option when the source doesn't offer it. The choice itself is kept.
+  /// option when none is picked or the source doesn't offer it. The choice
+  /// itself is kept.
   LibrarySongSort get songSortShown {
     final shown = songSorts;
-    return shown.contains(songSort) ? songSort : shown.first;
+    final s = songSort;
+    return s != null && shown.contains(s) ? s : shown.first;
   }
 
   bool get songSortDescendingShown =>
