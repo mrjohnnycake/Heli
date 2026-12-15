@@ -162,14 +162,16 @@ class Track {
 
   final String id, name;
 
-  /// What it is when it's not a song: `audiobook` gets a playback speed
-  /// (remembered per book), chapter navigation, resuming and progress reports.
+  /// What it is when it's not a song: `audiobook` and `podcast` (an episode)
+  /// are spoken word. They get a playback speed (remembered per book, or per
+  /// podcast for episodes), chapter navigation, resuming and progress reports.
   final String kind;
 
   /// An audiobook's chapters, in order.
   final List<Chapter> chapters;
 
-  bool get isBook => kind == 'audiobook';
+  /// An audiobook or a podcast episode (see [kind]).
+  bool get isSpoken => kind == 'audiobook' || kind == 'podcast';
 
   /// Genre tags a source attaches (a radio station's genres, from its
   /// directory). Only used by sources that offer the Genre sort.
@@ -195,6 +197,12 @@ class Track {
 
   /// Globally unique key: the same id in different sources is a different song.
   String get key => '$source:$id';
+
+  /// Where this item's playback speed is remembered: per book, and per
+  /// podcast for an episode, so every episode of a show plays at one speed.
+  String get speedKey => kind == 'podcast' && album.id.isNotEmpty
+      ? '$source:podcast:${album.id}'
+      : key;
   String get artistNames => artists.map((a) => a.name).join(', ');
   Duration get length => Duration(milliseconds: duration);
 

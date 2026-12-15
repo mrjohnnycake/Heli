@@ -186,7 +186,7 @@ void main() {
     final r = await plugin.library(SearchKind.tracks);
     expect([for (final t in r.tracks) t.name], ['First', 'Second']);
     final b = r.tracks.first;
-    expect(b.isBook, isTrue);
+    expect(b.isSpoken, isTrue);
     expect(b.duration, 3600000);
     expect(b.album.name, 'Saga #1');
     expect(b.artists.single.name, 'Ann Author');

@@ -139,6 +139,17 @@ Track _book(String id) => Track.of(
   ),
 );
 
+Track _episode(String id, String show) => Track.of(
+  m.Track(
+    id: id,
+    name: 'Episode $id',
+    source: 'books',
+    duration: 1800000,
+    kind: 'podcast',
+    album: m.Album(id: show, name: 'Show $show'),
+  ),
+);
+
 Track _song(String id) => Track.of(
   m.Track(id: id, name: 'Song $id', source: 'local', duration: 180000),
 );
@@ -188,7 +199,7 @@ void main() {
         {'title': 'A', 'start': 0, 'end': 10},
       ],
     });
-    expect(t.isBook, isTrue);
+    expect(t.isSpoken, isTrue);
     expect(m.Track.fromJson(t.toJson()).chapters.single.end, 10);
   });
 
@@ -216,6 +227,19 @@ void main() {
     await _settle();
     expect(eng.rates.last, 1.5);
     expect(app.speedOf(_book('b2').key), 1.0);
+  });
+
+  test('a podcast episode is spoken word, with one speed per show', () async {
+    app.playList([_episode('e1', 'showA')]);
+    await _settle();
+    expect(app.isSpoken, isTrue);
+    app.setSpeed(1.25);
+    expect(app.speedOf(_episode('e2', 'showA').ref!.speedKey), 1.25);
+    expect(app.speedOf(_episode('e3', 'showB').ref!.speedKey), 1.0);
+    app.playList([_episode('e2', 'showA')]);
+    await _settle();
+    expect(eng.rates.last, 1.25);
+    app.setSpeed(1); // prefs persist between tests
   });
 
   test('Previous and Next move between chapters', () async {

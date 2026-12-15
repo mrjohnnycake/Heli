@@ -37,7 +37,7 @@ class NowPlayingPage extends StatelessWidget {
     // No queue for this source (live radio): the main view instead
     if (tab == NpTab.queue && !app.canQueue) tab = NpTab.lyrics;
     // An audiobook's main view is its chapter list
-    final chapters = app.isBook && app.chapters.isNotEmpty;
+    final chapters = app.isSpoken && app.chapters.isNotEmpty;
     final big = tab == NpTab.lyrics && noLyrics && !chapters;
 
     // Only switch the content below; the song info above isn't part of the switch, so two copies don't overlap and flicker
@@ -568,7 +568,7 @@ class _TrackInfo extends StatelessWidget {
             const SizedBox(height: 10),
             _OnAir(on, size: 15),
           ],
-          if (app.isBook) const _ChapterNow(size: 15, top: 10),
+          if (app.isSpoken) const _ChapterNow(size: 15, top: 10),
           const SizedBox(height: 22),
           Container(
             width: 48,
@@ -620,7 +620,7 @@ class _BigInfo extends StatelessWidget {
             const SizedBox(height: 28),
             FadeIn(delay: 180, child: _OnAir(on, size: 26)),
           ],
-          if (context.app.isBook)
+          if (context.app.isSpoken)
             const FadeIn(delay: 180, child: _ChapterNow(size: 26, top: 28)),
         ],
       ),
@@ -1532,9 +1532,9 @@ class _BottomBar extends StatelessWidget {
         // Keep 10 Hz progress repaints inside the small control.
         const Expanded(child: RepaintBoundary(child: _Progress())),
         // How long the rest of a book takes at its speed
-        if (app.isBook) ...[const SizedBox(width: 8), const _BookLeft()],
+        if (app.isSpoken) ...[const SizedBox(width: 8), const _BookLeft()],
         // An audiobook gets its speed where shuffle would be
-        if (app.isBook) ...[
+        if (app.isSpoken) ...[
           const SizedBox(width: 8),
           const _SpeedSeg(),
           // The sleep timer, always at hand for a book
@@ -1554,7 +1554,7 @@ class _BottomBar extends StatelessWidget {
         const SizedBox(width: 8),
         const _WhiteControls(),
         // Repeat means nothing for a book or a live station
-        if (app.canQueue && !app.isBook) ...[
+        if (app.canQueue && !app.isSpoken) ...[
           const SizedBox(width: 8),
           _CoverSeg(
             icon: app.repeatMode == LoopMode.one ? 'repeat-one' : 'repeat',
@@ -1569,7 +1569,7 @@ class _BottomBar extends StatelessWidget {
           ),
         ],
         // No like for a book
-        if (!app.isBook) ...[
+        if (!app.isSpoken) ...[
           const SizedBox(width: 8),
           _CoverSeg(
             icon: app.isLiked ? 'heart-filled' : 'heart',
@@ -1592,7 +1592,7 @@ class _BottomBar extends StatelessWidget {
         ),
         // More: the sleep timer (the menu opens upwards). A book has its own
         // sleep button, so it needs no More
-        if (!app.isBook) ...[
+        if (!app.isSpoken) ...[
           const SizedBox(width: 8),
           Builder(
             builder: (ctx) => _CoverSeg(

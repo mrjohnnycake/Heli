@@ -1032,7 +1032,7 @@ class _MiniPlayerState extends State<MiniPlayer> {
             // Align to the bottom: the expanded volume bar (160) is shorter than this area, so centering would lift the whole player bar.
             child: LayoutBuilder(
               builder: (context, box) {
-                final book = app.isBook;
+                final book = app.isSpoken;
                 final fit = miniPlayerFit(
                   box.maxWidth,
                   collapse: widget.collapse,

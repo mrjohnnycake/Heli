@@ -486,18 +486,18 @@ For `movePlaylistTrack`, `to` is the final zero-based position of the moved item
 | `trackMenu` | `{ track, playlist }` | `MenuEntry[]` or `{ items: MenuEntry[], hide: string[] }` | Add context menu entries for a track or hide built-in ones. The menu waits up to 2 seconds, so use the track data and don't make network requests. `hide` can contain `play`, `next`, `queue`, `like`, `addToPlaylist`, `album`, `artist`, `similar`, `dislike` or `remove`. |
 | `menuAction` | `{ id, track, playlist }` | `MenuResult` | The user selected an entry you added. |
 
-### Audiobooks
+### Audiobooks and podcasts
 
-A track with `kind: "audiobook"` is a whole book played as one item:
+A track with `kind: "audiobook"` is a whole book played as one item. A track with `kind: "podcast"` is a podcast episode, and gets the same treatment:
 
-- It plays at its own speed, which the user picks on Now Playing (0.75× to 3×) and the app remembers per book. Everything else plays at 1×.
+- It plays at its own speed, which the user picks on Now Playing (0.75× to 3×). The app remembers it per book, and per podcast for episodes (keyed by the episode's `album.id`, so give episodes their podcast as the album). Everything else plays at 1×.
 - Previous and Next move between its `chapters`; Now Playing lists them, shows the current one and marks them on the progress bar. Chapters can come with the track or with its stream (`AudioStream.chapters`).
 - Return the saved place as `AudioStream.start` from `stream`; a book in several files can be returned as `parts` and plays as one timeline.
-- Books are never downloaded into the audio cache, prefetched or played gaplessly.
+- Books and episodes are never downloaded into the audio cache, prefetched or played gaplessly.
 
 | Function | Parameters | Returns | Description |
 | --- | --- | --- | --- |
-| `progress` | `{ track, position, duration, playing, speed, finished }` | | Where the user is in an audiobook from your source (only that source is told). Sent every 15 seconds while playing and on pause, seek, switching away, finishing (`finished: true`, position = duration) and quitting. Times are milliseconds. |
+| `progress` | `{ track, position, duration, playing, speed, finished }` | | Where the user is in an audiobook or episode from your source (only that source is told). Sent every 15 seconds while playing and on pause, seek, switching away, finishing (`finished: true`, position = duration) and quitting. Times are milliseconds. |
 
 ### Editing a song's details
 
@@ -601,7 +601,7 @@ type Track = {
   unavailable?: boolean;      // Unavailable (rights, subscription, etc.): grayed out and cannot be double-clicked to play
   added?: string;
   genres?: string[];          // Genre tags (a station's genres); only used by the opt-in Genre sort
-  kind?: "audiobook";         // An audiobook: see Audiobooks below
+  kind?: "audiobook" | "podcast";  // An audiobook or a podcast episode: see Audiobooks and podcasts below
   chapters?: { title: string; start: number; end?: number }[];  // An audiobook's chapters, milliseconds
 };
 

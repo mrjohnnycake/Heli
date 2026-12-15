@@ -585,7 +585,7 @@ List<List<MenuItem>> sleepMenuGroups(BuildContext context) {
     ],
     [
       // A book is one long track, so its natural stop is a chapter's end
-      if (app.isBook && app.chapters.isNotEmpty)
+      if (app.isSpoken && app.chapters.isNotEmpty)
         MenuItem(
           '',
           l.sleepAfterChapter,

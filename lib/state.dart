@@ -2963,7 +2963,7 @@ class AppState extends ChangeNotifier {
     e.onCompleted = () {
       if (!_engineOnTrack) return;
       _scrobbler.reset();
-      if (track.ref case final r? when r.isBook) {
+      if (track.ref case final r? when r.isSpoken) {
         _bookPosition(r, playbackDuration);
         _bookSend(finished: true);
         _book = null;
@@ -3083,7 +3083,7 @@ class AppState extends ChangeNotifier {
       final ref = t.ref;
       if (ref == null) continue;
       if (ref.source != 'local' &&
-          !ref.isBook &&
+          !ref.isSpoken &&
           t.key != current &&
           audio.length < _prefetchAudioCount) {
         final key = '${cacheSpace(ref.source)}/${ref.id}';
@@ -3308,7 +3308,7 @@ class AppState extends ChangeNotifier {
   Track? get _gaplessNext {
     if (sleepAfterTrack || repeatMode == LoopMode.one) return null;
     // A book plays at its own speed; what follows opens normally at 1x
-    if (track.ref?.isBook ?? false) return null;
+    if (track.ref?.isSpoken ?? false) return null;
     final n = _nextTrack;
     if (n == null || n.ref == null || n.key == track.key) return null;
     return n;
@@ -3557,7 +3557,7 @@ class AppState extends ChangeNotifier {
   /// Stop when the current track ends. For an audiobook with chapters "the
   /// track" is the chapter, so it stops at the end of the chapter instead.
   void setSleepAfterTrack() {
-    if (isBook && chapters.isNotEmpty) {
+    if (isSpoken && chapters.isNotEmpty) {
       setSleepAfterChapter();
       return;
     }
@@ -3583,7 +3583,7 @@ class AppState extends ChangeNotifier {
 
   /// The end, in seconds, of the chapter at [seconds]; null without one.
   double? _chapterEnd(double seconds) {
-    if (!isBook) return null;
+    if (!isSpoken) return null;
     final cs = chapters;
     final i = chapterAt(cs, seconds);
     if (i < 0) return null;
@@ -3713,14 +3713,14 @@ class AppState extends ChangeNotifier {
       if (_loadedKey != t.key) return;
       // An audiobook resumes where its source says (you may have listened
       // elsewhere), at its own speed
-      if (ref.isBook && s.start > 0) position = s.start / 1000;
-      if (ref.isBook && ref.chapters.isEmpty && s.chapters.isNotEmpty) {
+      if (ref.isSpoken && s.start > 0) position = s.start / 1000;
+      if (ref.isSpoken && ref.chapters.isEmpty && s.chapters.isNotEmpty) {
         _addChapters(t, s.chapters);
       }
       final at = position;
       final rg = _rg;
       _engineSeconds = 0;
-      await _eng.setRate(ref.isBook ? speedOf(t.key) : 1.0);
+      await _eng.setRate(ref.isSpoken ? speedOf(speedKeyOf(t)) : 1.0);
       await _eng.open(
         s,
         key: t.key,
@@ -3749,7 +3749,7 @@ class AppState extends ChangeNotifier {
         if (cached == null &&
             audioKey != null &&
             streamGen == _streamGen(ref.source) &&
-            !ref.isBook &&
+            !ref.isSpoken &&
             AudioDiskCache.isCacheable(s)) {
           _cachingAudioKey = audioKey;
           audioCache.cache(audioKey, s).ignore();
@@ -3823,7 +3823,7 @@ class AppState extends ChangeNotifier {
     if (_scrubbing && _scrubSpan != null) return _scrubSpan!;
     final total = playbackDuration;
     final cs = chapters;
-    if (!isBook || cs.isEmpty || total <= 0) return (start: 0, length: total);
+    if (!isSpoken || cs.isEmpty || total <= 0) return (start: 0, length: total);
     final i = math.max(0, chapterIndex);
     final start = cs[i].start / 1000;
     final end = cs[i].end > cs[i].start
@@ -3853,7 +3853,7 @@ class AppState extends ChangeNotifier {
   /// Seconds left in the current chapter of a book with chapters; null
   /// otherwise.
   double? get chapterLeft {
-    if (!isBook || chapters.isEmpty) return null;
+    if (!isSpoken || chapters.isEmpty) return null;
     final s = barSpan;
     return math.max(0.0, s.length - barPosition);
   }
@@ -3890,21 +3890,25 @@ class AppState extends ChangeNotifier {
   };
 
   /// The current track is an audiobook.
-  bool get isBook => track.ref?.isBook ?? false;
+  bool get isSpoken => track.ref?.isSpoken ?? false;
 
   /// Book [key]'s speed (1 when never changed).
   double speedOf(String key) => _bookSpeeds[key] ?? 1.0;
 
+  /// Where [t]'s speed is remembered (see [m.Track.speedKey]).
+  String speedKeyOf(Track t) => t.ref?.speedKey ?? t.key;
+
   /// The current playback speed: the book's own, 1 for everything else.
-  double get speed => isBook ? speedOf(track.key) : 1.0;
+  double get speed => isSpoken ? speedOf(speedKeyOf(track)) : 1.0;
 
   void setSpeed(double v) {
-    if (!isBook) return;
+    if (!isSpoken) return;
     v = v.clamp(0.5, 3.0).toDouble();
+    final key = speedKeyOf(track);
     if (v == 1.0) {
-      _bookSpeeds.remove(track.key);
+      _bookSpeeds.remove(key);
     } else {
-      _bookSpeeds[track.key] = v;
+      _bookSpeeds[key] = v;
     }
     _savePrefs({'bookSpeeds': _bookSpeeds});
     if (_engineOnTrack) _eng.setRate(v);
@@ -3914,7 +3918,7 @@ class AppState extends ChangeNotifier {
   /// Real time left in the current book at its speed, in seconds (0 for
   /// anything that isn't a book).
   double get bookLeft =>
-      isBook ? math.max(0.0, playbackDuration - position) / speed : 0;
+      isSpoken ? math.max(0.0, playbackDuration - position) / speed : 0;
 
   /// The current book's chapters (empty for anything else).
   List<m.Chapter> get chapters => track.ref?.chapters ?? const [];
@@ -3950,7 +3954,7 @@ class AppState extends ChangeNotifier {
   /// move between tracks instead (past the last chapter, before the first).
   bool _chapterStep(int dir, {required bool play}) {
     final cs = chapters;
-    if (!isBook || cs.length < 2 || !_engineOnTrack) return false;
+    if (!isSpoken || cs.length < 2 || !_engineOnTrack) return false;
     final i = chapterIndex;
     final int to;
     if (dir > 0) {
@@ -3995,7 +3999,7 @@ class AppState extends ChangeNotifier {
 
   /// Records where book [ref] is; sends it every 15 seconds while playing.
   void _bookPosition(m.Track ref, double seconds, {bool send = true}) {
-    if (!ref.isBook) return;
+    if (!ref.isSpoken) return;
     if (_book?.key != ref.key) {
       _bookFlush();
       _book = ref;
@@ -4028,7 +4032,7 @@ class AppState extends ChangeNotifier {
           positionMs: pos,
           durationMs: _bookDurMs,
           playing: on,
-          speed: speedOf(b.key),
+          speed: speedOf(b.speedKey),
           finished: finished,
         )
         .catchError((Object e) => debugPrint('progress ${b.source}: $e'));
@@ -4058,7 +4062,7 @@ class AppState extends ChangeNotifier {
     if (_engineOnTrack) {
       _seekEngine(Duration(milliseconds: (position * 1000).round()));
       // Report a book's new place once the user stops jumping around
-      if (track.ref case final r? when r.isBook) {
+      if (track.ref case final r? when r.isSpoken) {
         _bookPosition(r, position, send: false);
         _bookSeekTimer?.cancel();
         _bookSeekTimer = Timer(const Duration(seconds: 2), _bookSend);
