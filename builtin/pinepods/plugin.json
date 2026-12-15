@@ -1,0 +1,48 @@
+{
+  "id": "pinepods",
+  "name": "PinePods",
+  "version": "0.1.0",
+  "description": "Podcasts from your PinePods server: your subscriptions, queue, saved episodes and history, with listening progress kept in sync.",
+  "author": "Heli",
+  "icon": "icon.png",
+  "minAppVersion": "3.1.1",
+  "main": "index.js",
+  "permissions": {
+    "network": ["{setting:server}"]
+  },
+  "libraryKinds": ["tracks", "albums", "playlists"],
+  "libraryLabels": {
+    "tracks": {
+      "title": "Episodes",
+      "empty": "No episodes yet",
+      "hint": "The newest episodes of the podcasts you follow in PinePods show here.",
+      "sorts": {
+        "added": "Release Date",
+        "title": "",
+        "album": "Podcast"
+      }
+    },
+    "albums": {
+      "title": "Podcasts",
+      "empty": "No podcasts yet",
+      "hint": "Podcasts you subscribe to in PinePods show here."
+    },
+    "playlists": {
+      "title": "Lists",
+      "empty": "No lists"
+    }
+  },
+  "settings": [
+    {
+      "key": "server",
+      "label": "Server address",
+      "help": "Your PinePods address, for example http://192.168.1.10:8040 or https://pods.example.com"
+    },
+    {
+      "key": "apiKey",
+      "label": "API key",
+      "type": "password",
+      "help": "In PinePods open Settings → API Keys and create one."
+    }
+  ]
+}

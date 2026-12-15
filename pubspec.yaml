@@ -61,6 +61,7 @@ flutter:
     - assets/app_icon.png
     # Built-in plugins, loaded from the bundle at run time (lib/plugin/builtin.dart)
     - builtin/audiobookshelf/
+    - builtin/pinepods/
     - builtin/plex/
     - builtin/plex/locales/
     - builtin/radio/

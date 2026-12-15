@@ -21,7 +21,7 @@ void main() {
         PluginManifest.parse(File(p.join(d, 'plugin.json')).readAsStringSync())
             .id,
     };
-    expect(ids, {'plex', 'mrjohnnycake.radio', 'audiobookshelf'});
+    expect(ids, {'plex', 'mrjohnnycake.radio', 'audiobookshelf', 'pinepods'});
   });
 
   test('every built-in folder is bundled as an asset', () {

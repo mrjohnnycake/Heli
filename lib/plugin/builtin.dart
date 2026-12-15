@@ -1,8 +1,9 @@
-// Built-in plugins: Plex and Internet Radio ship inside the app (the repo's
-// builtin/ folder, bundled as Flutter assets) instead of being installed, so
-// they don't depend on anyone else keeping a plugin repo alive. They load like
-// any plugin and can be disabled, but can't be uninstalled, updated or
-// replaced by an installed plugin with the same id.
+// Built-in plugins: Plex, Internet Radio, Audiobookshelf and PinePods ship
+// inside the app (the repo's builtin/ folder, bundled as Flutter assets)
+// instead of being installed, so they don't depend on anyone else keeping a
+// plugin repo alive. They load like any plugin and can be disabled, but
+// can't be uninstalled, updated or replaced by an installed plugin with the
+// same id.
 
 import 'dart:io';
 
