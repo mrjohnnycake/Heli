@@ -238,6 +238,40 @@ void main() {
     expect(cleanStreamTitle(''), isNull);
   });
 
+  test('cleanStreamTitle unpacks iHeart titles and drops their ads', () {
+    expect(
+      cleanStreamTitle(
+        'Tlc - text="Waterfalls" song_spot="M" spotInstanceId="-1" '
+        'length="00:04:16" MediaBaseId="1154802" TAID="0" '
+        'amgArtworkURL="http://image.iheart.com/x.jpg" ',
+      ),
+      'Tlc - Waterfalls',
+    );
+    expect(
+      cleanStreamTitle(
+        ' - text="BGRIMES-KPRR-HD2-RBCH-LINER A-1" song_spot="T" '
+        'spotInstanceId="-1" length="00:00:02" MediaBaseId="" TAID="0" ',
+      ),
+      isNull,
+    );
+  });
+
+  test('cleanStreamTitle unpacks Mediaset tilde titles', () {
+    String at(String ts, String pos) =>
+        'Woman~John Lennon~~1981~USTO18800003~196~2026-12-14T23:56:40~'
+        '$ts~Virgin Radio Rock 80~$pos~174f3496-f846-415b-a747-f8b6aa687499';
+    expect(
+      cleanStreamTitle(at('2026-12-14T23:57:11', '31.49')),
+      'John Lennon - Woman',
+    );
+    // The same song re-sent later reads the same, so it notifies once.
+    expect(
+      cleanStreamTitle(at('2026-12-14T23:57:41', '61.49')),
+      cleanStreamTitle(at('2026-12-14T23:57:11', '31.49')),
+    );
+    expect(cleanStreamTitle('A~B~C'), 'A~B~C');
+  });
+
   test(
     'playerLyricsSnapshot exposes loading, raw and structured lyrics',
     () async {

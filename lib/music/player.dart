@@ -25,9 +25,44 @@ import 'models.dart';
 
 /// Tidies an ICY StreamTitle for display: trims stray separators (some
 /// stations send "Song - Artist - "), and returns null when nothing's left.
+///
+/// Two networks pack extra fields into the title, which are unpacked to
+/// "Artist - Song":
+/// - iHeart: `Artist - text="Song" song_spot="M" MediaBaseId="…" …`. Only
+///   `song_spot="M"` is music; anything else (ads, station IDs) is null.
+/// - Mediaset (Virgin Radio Italy and others): `Song~Artist~~Year~…`, with
+///   a timestamp that changes every few seconds for the same song.
 String? cleanStreamTitle(String raw) {
-  final t = raw.trim().replaceAll(RegExp(r'^[-–|:\s]+|[-–|:\s]+$'), '').trim();
-  return t.isEmpty ? null : t;
+  final t = _unpackIHeart(raw) ?? _unpackTilde(raw) ?? raw;
+  final out = t.trim().replaceAll(RegExp(r'^[-–|:\s]+|[-–|:\s]+$'), '').trim();
+  return out.isEmpty ? null : out;
+}
+
+final _iHeartField = RegExp(r'(\w+)="([^"]*)"');
+
+String? _unpackIHeart(String raw) {
+  final at = raw.indexOf('text="');
+  if (at < 0) return null;
+  final fields = {
+    for (final m in _iHeartField.allMatches(raw.substring(at)))
+      m.group(1)!: m.group(2)!,
+  };
+  final spot = fields['song_spot'];
+  if (spot != null && spot != 'M') return '';
+  final artist = raw.substring(0, at).trim().replaceAll(RegExp(r'-$'), '');
+  final song = fields['text']?.trim() ?? '';
+  if (artist.trim().isEmpty) return song;
+  if (song.isEmpty) return artist;
+  return '${artist.trim()} - $song';
+}
+
+String? _unpackTilde(String raw) {
+  final parts = raw.split('~');
+  if (parts.length < 6) return null;
+  final song = parts[0].trim(), artist = parts[1].trim();
+  if (artist.isEmpty) return song;
+  if (song.isEmpty) return artist;
+  return '$artist - $song';
 }
 
 /// The playback engine the app uses; tests swap in a fake without libmpv.
