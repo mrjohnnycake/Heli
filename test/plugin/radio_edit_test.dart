@@ -94,5 +94,11 @@ void main() {
     final back = await liked();
     expect(back['a']!.$1, ['Rock', 'Metal', 'Punk']);
     expect(back['a']!.$2, 'https://x/a.png');
+
+    // The plugin's storage is written indented, so it's readable by hand
+    final stored = File(p.join(data.path, 'mrjohnnycake.radio', 'storage.json'))
+        .readAsStringSync();
+    expect(stored, startsWith('{\n  "'));
+    expect(jsonDecode(stored), isA<Map<String, Object?>>());
   });
 }

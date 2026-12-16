@@ -408,11 +408,13 @@ class PluginRuntime {
     } else {
       s[key] = value;
     }
-    final text = jsonEncode(s);
-    if (text.length > 8 << 20) {
+    // The 8 MB limit counts the compact JSON; the file is written indented
+    // so people can read it
+    if (jsonEncode(s).length > 8 << 20) {
       s.remove(key);
       throw HostError('storage is full (8 MB)');
     }
+    final text = '${const JsonEncoder.withIndent('  ').convert(s)}\n';
     Directory(dataDir).createSync(recursive: true);
     final tmp = File('${_storeFile.path}.tmp')..writeAsStringSync(text);
     tmp.renameSync(_storeFile.path);
