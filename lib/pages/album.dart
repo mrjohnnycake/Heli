@@ -431,12 +431,14 @@ class _AlbumTrackRow extends StatelessWidget {
     final current = app.track.key == track.key;
     void play() =>
         current ? app.togglePlay() : app.playAlbum(album.id, start: i);
+    // A podcast episode's show notes, two lines under its title
+    final notes = track.ref?.description.trim() ?? '';
     return Tap(
       onDoubleTap: play,
       onMenu: (p) => showMenu(context, p, trackMenu(context, track)),
       builder: (_, h, _) => AnimatedContainer(
         duration: fast,
-        height: 46,
+        height: notes.isEmpty ? 46 : 78,
         padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: squircle(
           12,
@@ -461,27 +463,46 @@ class _AlbumTrackRow extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Flexible(
-                    child: tx(
-                      track.title,
-                      15,
-                      w: w700,
-                      c: current ? accent : P.ink,
-                    ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Flexible(
+                        child: tx(
+                          track.title,
+                          15,
+                          w: w700,
+                          c: current ? accent : P.ink,
+                        ),
+                      ),
+                      if (feat.isNotEmpty) ...[
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: tx(feat, 12, w: w500, c: _muted),
+                        ),
+                      ],
+                    ],
                   ),
-                  if (feat.isNotEmpty) ...[
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: tx(feat, 12, w: w500, c: _muted),
+                  if (notes.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    tx(
+                      notes,
+                      12.5,
+                      key: const ValueKey('episode-notes'),
+                      w: w500,
+                      c: _muted,
+                      lines: 2,
+                      h: 1.35,
                     ),
                   ],
                 ],
               ),
             ),
+            if (notes.isNotEmpty) const SizedBox(width: 24),
             if (h || app.liked.contains(track.key)) ...[
               HeartSmall(
                 liked: app.liked.contains(track.key),

@@ -171,7 +171,7 @@ function episodeTrack(row, podcast = {}) {
     kind: "podcast",
     published,
     added: published,
-    description: field(row, "episodedescription") || "",
+    description: plainText(field(row, "episodedescription")),
   };
 }
 
@@ -190,6 +190,26 @@ function splitNumber(title) {
     if (m && /^(19|20)\d\d$/.test(m[1])) m = null;
   }
   return m ? { episode: m[1], name: m[2].trim() } : { episode: "", name: title };
+}
+
+// Show notes come as HTML; the app shows a line or two of plain text.
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", hellip: "…", mdash: "—", ndash: "–", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“" };
+
+function plainText(html) {
+  const text = String(html || "")
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<br\s*\/?>|<\/(p|div|li|h\d)>/gi, " ")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+      if (e[0] === "#") {
+        const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+        return Number.isFinite(n) && n > 0 && n < 0x110000 ? String.fromCodePoint(n) : m;
+      }
+      return ENTITIES[e.toLowerCase()] ?? m;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length > 600 ? `${text.slice(0, 600).trimEnd()}…` : text;
 }
 
 function podcastAlbum(p) {

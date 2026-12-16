@@ -16,6 +16,7 @@ m.Track _ep(String n, String date) => m.Track(
   kind: 'podcast',
   episode: n,
   published: date,
+  description: n == '2' ? '' : 'Notes for episode $n. ' * 20,
   album: const m.Album(id: 'pod', name: 'Show'),
 );
 
@@ -137,6 +138,11 @@ void main() {
 
     double y(String name) => t.getTopLeft(find.text(name)).dy;
     expect(find.byKey(const ValueKey('episode-order')), findsOneWidget);
+    // Two episodes have notes, one doesn't; long notes stop after two lines
+    expect(find.byKey(const ValueKey('episode-notes')), findsNWidgets(2));
+    final notes = t.getRect(find.byKey(const ValueKey('episode-notes')).first);
+    expect(notes.height, lessThan(40));
+    expect(notes.top, greaterThan(t.getRect(find.text('Episode 3')).bottom));
     expect(y('Episode 3'), lessThan(y('Episode 2')));
     expect(y('Episode 2'), lessThan(y('Episode 1')));
 

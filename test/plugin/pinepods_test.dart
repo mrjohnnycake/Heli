@@ -25,7 +25,7 @@ Map<String, Object?> _ep(
   'podcastname': 'Tree Talk',
   'episodetitle': title,
   'episodepubdate': '2026-12-0${id % 9 + 1}T08:00:00',
-  'episodedescription': '<p>About $title</p>',
+  'episodedescription': '<p>About $title &amp; <b>more</b></p>',
   'episodeartwork': 'https://img.example/$id.jpg',
   'episodeurl': 'https://cdn.example/$id.mp3',
   'episodeduration': 1800,
@@ -222,6 +222,7 @@ void main() {
     expect(t.speedKey, 'pinepods:podcast:7');
     expect(t.artists.single.name, 'Ash Wood');
     expect(t.published, startsWith('2026-12-03'));
+    expect(t.description, 'About 763 - Newest & more', reason: 'plain text');
   });
 
   test('Episodes, Queue, Saved and History', () async {
