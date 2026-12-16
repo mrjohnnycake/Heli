@@ -21,7 +21,7 @@ import 'system.dart';
 import 'version.dart';
 
 // Heli's own releases (GitHub redirects the old repo name after a rename)
-const _repo = 'mrjohnnycake/YesPlayMusic';
+const _repo = 'mrjohnnycake/Heli';
 const _sparkle = bool.fromEnvironment('YPM_SPARKLE');
 
 /// Intel and Windows ARM64 use separate feeds; Apple Silicon and Windows x64

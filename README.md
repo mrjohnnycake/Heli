@@ -87,8 +87,8 @@ Clients that only support stdio can use the `bin/ypm_mcp_bridge.dart` bridge in 
 Requires Flutter 3.50.1 or later (Dart 3.14, which uses Build Hooks to compile the bundled QuickJS).
 
 ```sh
-git clone https://github.com/mrjohnnycake/YesPlayMusic.git heli
-cd heli
+git clone https://github.com/mrjohnnycake/Heli.git
+cd Heli
 flutter pub get
 flutter run -d linux
 flutter test
