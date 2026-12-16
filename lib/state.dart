@@ -862,6 +862,7 @@ class AppState extends ChangeNotifier {
           .lifecycle('loadFailed', e.value, detail: failedDetails[e.key] ?? '');
     }
     plugins = list;
+    _dropCacheOfChangedPlugins(list);
     // The UI language may have just synced during startup, so send it again (plugins ignore it if unchanged)
     for (final s in list) {
       s.setLanguage(PluginSource.language);
@@ -892,6 +893,28 @@ class AppState extends ChangeNotifier {
       checkLiked([track]);
       if (_lyrics.isEmpty) _loadLyrics(track);
     }
+  }
+
+  /// A plugin whose version changed since the last launch may return its
+  /// data differently now, so pages it returned before (kept on disk for
+  /// days) are dropped. Downloaded audio is kept.
+  void _dropCacheOfChangedPlugins(List<PluginSource> list) {
+    final seen = {
+      ...?(_prefs()['pluginVersions'] as Map?)?.map(
+        (k, v) => MapEntry('$k', '$v'),
+      ),
+    };
+    var changed = false;
+    for (final s in list) {
+      final v = s.info.version;
+      if (seen[s.id] == v) continue;
+      // Also when it was never recorded (a new plugin has nothing cached)
+      final id = s.id;
+      cache.invalidateWhere((key) => pluginCacheApiMatches(id, null, key));
+      seen[s.id] = v;
+      changed = true;
+    }
+    if (changed) _savePrefs({'pluginVersions': seen});
   }
 
   /// Incremented on every loadPlugins: if everything was reloaded during an auto-restart, the restarted one is discarded.

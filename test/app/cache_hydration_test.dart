@@ -102,4 +102,33 @@ void main() {
     },
     timeout: const Timeout(Duration(seconds: 30)),
   );
+
+  test('a plugin whose version changed fetches its pages again', () async {
+    final dir = writeFixture(AppState.pluginsDir(), id: 'cachehydration');
+    _addHomeOps(dir);
+    final req = DataReq.home('cachehydration');
+
+    final app = AppState();
+    await app.loadPlugins();
+    expect((await app.getData(req)).sections.single.title, 'home 1');
+    await app.cache.flush();
+    app.dispose();
+
+    // Same version: the page comes from disk
+    final same = AppState();
+    await same.loadPlugins();
+    await same.cache.flush();
+    expect((await same.getData(req)).sections.single.title, 'home 1');
+    same.dispose();
+
+    final manifest = File(p.join(dir, 'plugin.json'));
+    final j = jsonDecode(manifest.readAsStringSync()) as Map;
+    manifest.writeAsStringSync(jsonEncode({...j, 'version': '2.0.0'}));
+
+    final updated = AppState();
+    addTearDown(updated.dispose);
+    await updated.loadPlugins();
+    await updated.cache.flush();
+    expect((await updated.getData(req)).sections.single.title, 'home 2');
+  }, timeout: const Timeout(Duration(seconds: 30)));
 }
