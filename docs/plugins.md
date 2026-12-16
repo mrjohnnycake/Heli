@@ -603,6 +603,7 @@ type Track = {
   genres?: string[];          // Genre tags (a station's genres); only used by the opt-in Genre sort
   kind?: "audiobook" | "podcast";  // An audiobook or a podcast episode: see Audiobooks and podcasts below
   chapters?: { title: string; start: number; end?: number }[];  // An audiobook's chapters, milliseconds
+  episode?: string;           // A podcast episode's number ("763"), shown in its own column on the album page; name is then the title without it
 };
 
 type Playlist = {

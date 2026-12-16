@@ -47,6 +47,37 @@ void main() {
     });
   }
 
+  testWidgets('a label (an episode number) shows instead of the row', (
+    t,
+  ) async {
+    final app = AppState();
+    addTearDown(app.dispose);
+    await t.pumpWidget(
+      appFor(
+        app,
+        child: Center(
+          child: SizedBox(
+            height: 46,
+            child: RowIndex(
+              n: 1,
+              label: '763',
+              hover: false,
+              current: false,
+              playing: false,
+              width: RowIndex.widthForLabel('763', min: 26),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('763'), findsOneWidget);
+    expect(find.text('1'), findsNothing);
+    expect(
+      t.renderObject<RenderParagraph>(find.text('763')).didExceedMaxLines,
+      isFalse,
+    );
+  });
+
   test('short lists keep their minimum width', () {
     expect(RowIndex.widthFor(12, min: 26), 26);
     expect(RowIndex.widthFor(0), 32);

@@ -160,9 +160,11 @@ function episodeTrack(row, podcast = {}) {
   episodes.set(id, info);
   const published = iso(field(row, "episodepubdate"));
   const podcastName = field(row, "podcastname") || podcast.name || "";
+  const { episode, name } = splitNumber(String(field(row, "episodetitle") || "").trim());
   return {
     id,
-    name: field(row, "episodetitle") || "Untitled episode",
+    name: name || "Untitled episode",
+    episode,
     artists: [{ id: "", name: podcast.author || podcastName || "Podcast" }],
     album: { id: podcastId ? String(podcastId) : "", name: podcastName, ...images(art) },
     duration: ms(info.duration),
@@ -171,6 +173,23 @@ function episodeTrack(row, podcast = {}) {
     added: published,
     description: field(row, "episodedescription") || "",
   };
+}
+
+// "16 - Title", "1- Title", "12. Title", "#12 Title", "Ep. 12: Title",
+// "Episode 12 - Title" → number and title. Titles that only start with a
+// number ("10 Things…", "3.5 Million…") are left alone: a separator has to
+// follow it, unless it's marked with "#" or "Ep". A bare year ("2024: …")
+// stays part of the title.
+const MARKED = /^\s*(?:#|(?:episode|ep\.?|no\.)\s*#?)\s*(\d{1,5}[a-z]?)(?:\s*[-–—:|]\s*|\.\s+|\s+)(\S.*)$/i;
+const BARE = /^\s*(\d{1,5}[a-z]?)(?:\s*[-–—:|]\s*|\.\s+)(\S.*)$/i;
+
+function splitNumber(title) {
+  let m = MARKED.exec(title);
+  if (!m) {
+    m = BARE.exec(title);
+    if (m && /^(19|20)\d\d$/.test(m[1])) m = null;
+  }
+  return m ? { episode: m[1], name: m[2].trim() } : { episode: "", name: title };
 }
 
 function podcastAlbum(p) {

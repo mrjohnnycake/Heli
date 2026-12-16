@@ -93,6 +93,13 @@ class _AlbumPageState extends State<AlbumPage> {
       for (final t in app.albumTracks(al.id) ?? const <Track>[]) (t, ''),
     ];
     final minutes = (rows.fold(0, (a, r) => a + r.$1.seconds) / 60).round();
+    // A podcast whose episodes carry numbers shows them instead of row numbers
+    final numbers = rows
+        .map((r) => r.$1.ref?.episode ?? '')
+        .fold<String?>(
+          null,
+          (a, n) => n.isEmpty ? a : (a == null || n.length > a.length ? n : a),
+        );
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -255,6 +262,7 @@ class _AlbumPageState extends State<AlbumPage> {
                                       child: _AlbumTrackRow(
                                         i: i,
                                         count: rows.length,
+                                        numbers: numbers,
                                         track: rows[i].$1,
                                         feat: rows[i].$2,
                                         album: al,
@@ -396,8 +404,13 @@ class _AlbumTrackRow extends StatelessWidget {
     required this.track,
     required this.feat,
     required this.album,
+    this.numbers,
   });
   final int i, count;
+
+  /// The episode-number column of a podcast: the longest number, or null
+  /// to number the rows instead.
+  final String? numbers;
   final Track track;
   final String feat;
   final Album album;
@@ -425,10 +438,13 @@ class _AlbumTrackRow extends StatelessWidget {
           children: [
             RowIndex(
               n: i + 1,
+              label: numbers == null ? null : track.ref?.episode ?? '',
               hover: h,
               current: current,
               playing: app.playing,
-              width: RowIndex.widthFor(count, min: 26),
+              width: numbers == null
+                  ? RowIndex.widthFor(count, min: 26)
+                  : RowIndex.widthForLabel(numbers!, min: 26),
               align: Alignment.center,
               color: _faint,
               onTap: play,

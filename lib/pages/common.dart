@@ -204,17 +204,24 @@ class RowIndex extends StatelessWidget {
     this.align = Alignment.centerLeft,
     this.onTap,
     this.color,
+    this.label,
   });
   final int n;
+
+  /// Shown instead of [n] when set (a podcast episode's own number); empty
+  /// shows nothing.
+  final String? label;
   final bool hover, current, playing;
   final double width;
 
   /// A width for the index column of a list of [count] rows: [min], or wider
   /// when the largest number needs it (a podcast can have 1000 episodes).
-  static double widthFor(int count, {double min = 32}) {
-    final digits = '${count < 1 ? 1 : count}'.length;
-    return math.max(min, digits * 8.5 + 6);
-  }
+  static double widthFor(int count, {double min = 32}) =>
+      widthForLabel('${count < 1 ? 1 : count}', min: min);
+
+  /// A width that fits [longest] (the longest label in the column).
+  static double widthForLabel(String longest, {double min = 32}) =>
+      math.max(min, longest.length * 8.5 + 6);
 
   final Alignment align;
   final VoidCallback? onTap;
@@ -236,7 +243,7 @@ class RowIndex extends StatelessWidget {
       child = PlayingBars(key: const ValueKey('m'), playing: playing);
     } else {
       child = tx(
-        '$n',
+        label ?? '$n',
         13,
         key: const ValueKey('n'),
         w: w600,

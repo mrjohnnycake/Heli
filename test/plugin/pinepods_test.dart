@@ -68,7 +68,7 @@ class _FakePinePods {
 
   /// Episodes of podcast 7, as the server knows them now.
   final pod7 = [
-    _ep(101, title: 'Newest', listen: 300),
+    _ep(101, title: '763 - Newest', listen: 300),
     _ep(102, title: 'Downloaded one', downloaded: true),
     _ep(103, title: 'Done', listen: 1800, completed: true),
   ];
@@ -212,6 +212,8 @@ void main() {
       ['Newest', 'Downloaded one', 'Done'],
     );
     final t = page.tracks.first;
+    expect(t.episode, '763', reason: 'the number is split off the title');
+    expect(page.tracks[1].episode, '');
     expect(t.id, '7-101');
     expect(t.kind, 'podcast');
     expect(t.isSpoken, isTrue);

@@ -158,9 +158,14 @@ class Track {
     this.genres = const [],
     this.kind = '',
     this.chapters = const [],
+    this.episode = '',
   });
 
   final String id, name;
+
+  /// A podcast episode's number ("763"), shown in its own column on the
+  /// podcast's page; [name] is then the title without it. Empty if unknown.
+  final String episode;
 
   /// What it is when it's not a song: `audiobook` and `podcast` (an episode)
   /// are spoken word. They get a playback speed (remembered per book, or per
@@ -224,6 +229,7 @@ class Track {
           genres: genres,
           kind: kind,
           chapters: chapters,
+          episode: episode,
         );
 
   factory Track.fromJson(Json j) => Track(
@@ -248,6 +254,7 @@ class Track {
     ],
     kind: _s(j['kind']),
     chapters: Chapter.listFromJson(j['chapters']),
+    episode: _s(j['episode']),
   );
 
   Json toJson() => _compact({
@@ -266,6 +273,7 @@ class Track {
     'genres': genres,
     'kind': kind,
     'chapters': [for (final c in chapters) c.toJson()],
+    'episode': episode,
   });
 }
 
