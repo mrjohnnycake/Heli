@@ -208,6 +208,14 @@ class RowIndex extends StatelessWidget {
   final int n;
   final bool hover, current, playing;
   final double width;
+
+  /// A width for the index column of a list of [count] rows: [min], or wider
+  /// when the largest number needs it (a podcast can have 1000 episodes).
+  static double widthFor(int count, {double min = 32}) {
+    final digits = '${count < 1 ? 1 : count}'.length;
+    return math.max(min, digits * 8.5 + 6);
+  }
+
   final Alignment align;
   final VoidCallback? onTap;
 

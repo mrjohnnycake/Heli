@@ -254,6 +254,7 @@ class _AlbumPageState extends State<AlbumPage> {
                                       delay: (i < 14 ? i : 14) * 20,
                                       child: _AlbumTrackRow(
                                         i: i,
+                                        count: rows.length,
                                         track: rows[i].$1,
                                         feat: rows[i].$2,
                                         album: al,
@@ -391,11 +392,12 @@ class _AlbumArtistAvatarState extends State<_AlbumArtistAvatar> {
 class _AlbumTrackRow extends StatelessWidget {
   const _AlbumTrackRow({
     required this.i,
+    required this.count,
     required this.track,
     required this.feat,
     required this.album,
   });
-  final int i;
+  final int i, count;
   final Track track;
   final String feat;
   final Album album;
@@ -426,7 +428,7 @@ class _AlbumTrackRow extends StatelessWidget {
               hover: h,
               current: current,
               playing: app.playing,
-              width: 26,
+              width: RowIndex.widthFor(count, min: 26),
               align: Alignment.center,
               color: _faint,
               onTap: play,

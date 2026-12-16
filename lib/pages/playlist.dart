@@ -435,6 +435,7 @@ class _PlaylistPageState extends State<PlaylistPage> {
         delay: math.min(i, 20) * 20,
         child: _PlRowView(
           i: i,
+          count: rows.length,
           track: row.track,
           added: row.added,
           onPlay: () => _play(row.track),
@@ -904,6 +905,7 @@ class _Description extends StatelessWidget {
 class _PlRowView extends StatelessWidget {
   const _PlRowView({
     required this.i,
+    required this.count,
     required this.track,
     required this.added,
     required this.onPlay,
@@ -911,7 +913,7 @@ class _PlRowView extends StatelessWidget {
     this.onRemoved,
     this.reorderHandle,
   });
-  final int i;
+  final int i, count;
   final Track track;
   final String added;
   final VoidCallback onPlay;
@@ -949,6 +951,7 @@ class _PlRowView extends StatelessWidget {
               hover: h && !off,
               current: current,
               playing: app.playing,
+              width: RowIndex.widthFor(count),
               onTap: off ? null : play,
             ),
             Cover(r.cover, w: 40, h: 40, r: 6),
