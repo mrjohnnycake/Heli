@@ -211,6 +211,28 @@ class Track {
   String get artistNames => artists.map((a) => a.name).join(', ');
   Duration get length => Duration(milliseconds: duration);
 
+  /// The same track without its [description] (kept out of the saved queue,
+  /// where a long podcast would otherwise repeat every episode's notes).
+  Track withoutDescription() => description.isEmpty
+      ? this
+      : Track(
+          id: id,
+          name: name,
+          source: source,
+          artists: artists,
+          album: album,
+          duration: duration,
+          url: url,
+          unavailable: unavailable,
+          showId: showId,
+          published: published,
+          added: added,
+          genres: genres,
+          kind: kind,
+          chapters: chapters,
+          episode: episode,
+        );
+
   Track withSource(String s) => source == s
       ? this
       : Track(

@@ -2269,4 +2269,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sortOldestFirst => 'Cũ nhất trước';
+
+  @override
+  String get npEpisodeNotes => 'Ghi chú tập';
 }

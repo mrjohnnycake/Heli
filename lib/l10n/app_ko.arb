@@ -673,5 +673,6 @@
   "sleepAfterChapter": "이 챕터가 끝나면",
   "toastSleepAfterChapter": "이 챕터가 끝나면 재생을 멈춥니다",
   "sortNewestFirst": "최신순",
-  "sortOldestFirst": "오래된순"
+  "sortOldestFirst": "오래된순",
+  "npEpisodeNotes": "에피소드 설명"
 }

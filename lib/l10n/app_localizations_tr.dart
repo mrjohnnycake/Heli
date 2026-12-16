@@ -2271,4 +2271,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sortOldestFirst => 'Önce en eski';
+
+  @override
+  String get npEpisodeNotes => 'Bölüm notları';
 }

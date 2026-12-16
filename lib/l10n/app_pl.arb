@@ -685,5 +685,6 @@
   "sleepAfterChapter": "Na końcu tego rozdziału",
   "toastSleepAfterChapter": "Odtwarzanie zatrzyma się na końcu tego rozdziału",
   "sortNewestFirst": "Od najnowszych",
-  "sortOldestFirst": "Od najstarszych"
+  "sortOldestFirst": "Od najstarszych",
+  "npEpisodeNotes": "Opis odcinka"
 }

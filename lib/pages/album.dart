@@ -432,7 +432,9 @@ class _AlbumTrackRow extends StatelessWidget {
     void play() =>
         current ? app.togglePlay() : app.playAlbum(album.id, start: i);
     // A podcast episode's show notes, two lines under its title
-    final notes = track.ref?.description.trim() ?? '';
+    final notes = (track.ref?.description ?? '')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
     return Tap(
       onDoubleTap: play,
       onMenu: (p) => showMenu(context, p, trackMenu(context, track)),

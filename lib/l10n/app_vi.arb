@@ -685,5 +685,6 @@
   "sleepAfterChapter": "Hết chương này",
   "toastSleepAfterChapter": "Sẽ dừng phát ở cuối chương này",
   "sortNewestFirst": "Mới nhất trước",
-  "sortOldestFirst": "Cũ nhất trước"
+  "sortOldestFirst": "Cũ nhất trước",
+  "npEpisodeNotes": "Ghi chú tập"
 }

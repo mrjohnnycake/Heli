@@ -2294,4 +2294,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sortOldestFirst => 'Plus anciens';
+
+  @override
+  String get npEpisodeNotes => 'Notes de l\'épisode';
 }

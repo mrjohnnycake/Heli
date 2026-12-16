@@ -685,5 +685,6 @@
   "sleepAfterChapter": "Fim deste capítulo",
   "toastSleepAfterChapter": "A reprodução será interrompida no fim deste capítulo",
   "sortNewestFirst": "Mais recentes",
-  "sortOldestFirst": "Mais antigos"
+  "sortOldestFirst": "Mais antigos",
+  "npEpisodeNotes": "Notas do episódio"
 }

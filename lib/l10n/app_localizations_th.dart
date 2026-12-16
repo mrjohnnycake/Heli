@@ -2254,4 +2254,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get sortOldestFirst => 'เก่าสุดก่อน';
+
+  @override
+  String get npEpisodeNotes => 'รายละเอียดตอน';
 }

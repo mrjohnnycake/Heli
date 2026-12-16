@@ -2271,4 +2271,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sortOldestFirst => 'Terlama dulu';
+
+  @override
+  String get npEpisodeNotes => 'Catatan episode';
 }

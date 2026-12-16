@@ -673,5 +673,6 @@
   "sleepAfterChapter": "End of This Chapter",
   "toastSleepAfterChapter": "Playback will stop at the end of this chapter",
   "sortNewestFirst": "Newest First",
-  "sortOldestFirst": "Oldest First"
+  "sortOldestFirst": "Oldest First",
+  "npEpisodeNotes": "Episode Notes"
 }

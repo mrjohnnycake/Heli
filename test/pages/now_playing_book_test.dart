@@ -144,4 +144,66 @@ void main() {
     expect(fmtSpeed(1.25), '1.25×');
     await t.pump(const Duration(seconds: 2));
   });
+
+  testWidgets('a podcast episode shows its notes in place of lyrics', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(1440, 900);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final app = AppState();
+    addTearDown(app.dispose);
+    app.clearQueue();
+    final long = List.filled(60, 'A paragraph of show notes.').join(' ');
+    app.playList([
+      Track.of(
+        m.Track(
+          id: 'e1',
+          name: 'An Episode',
+          source: 'nopods',
+          duration: 1800000,
+          kind: 'podcast',
+          description: 'First paragraph.\n\n$long',
+        ),
+      ),
+    ]);
+    await t.pumpWidget(appFor(app));
+    app.openNowPlaying(NpTab.lyrics);
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('节目简介'), findsOneWidget);
+    final notes = find.byKey(const ValueKey('np-notes'));
+    expect(notes, findsOneWidget);
+    expect(
+      find.descendant(
+        of: notes,
+        matching: find.textContaining('First paragraph.'),
+      ),
+      findsOneWidget,
+    );
+    // Long notes scroll inside the panel
+    expect(t.getRect(notes).bottom, lessThanOrEqualTo(900));
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('the saved queue keeps only the current notes', (t) async {
+    final app = AppState();
+    addTearDown(app.dispose);
+    app.clearQueue();
+    m.Track ep(String id) => m.Track(
+      id: id,
+      name: 'Episode $id',
+      source: 'nopods',
+      kind: 'podcast',
+      description: 'Notes $id',
+    );
+    app.playList([Track.of(ep('a')), Track.of(ep('b'))], start: 1);
+    await t.pump();
+    expect(
+      [for (final x in app.playerSnapshotForTest().tracks) x.description],
+      ['', 'Notes b'],
+    );
+    app.clearQueue();
+  });
 }

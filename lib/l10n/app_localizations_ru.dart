@@ -2279,4 +2279,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sortOldestFirst => 'Сначала старые';
+
+  @override
+  String get npEpisodeNotes => 'Описание выпуска';
 }

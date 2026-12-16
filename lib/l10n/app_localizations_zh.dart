@@ -2217,6 +2217,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sortOldestFirst => '最早在前';
+
+  @override
+  String get npEpisodeNotes => '节目简介';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4431,4 +4434,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get sortOldestFirst => '最早在前';
+
+  @override
+  String get npEpisodeNotes => '節目簡介';
 }

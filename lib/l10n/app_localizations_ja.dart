@@ -2230,4 +2230,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sortOldestFirst => '古い順';
+
+  @override
+  String get npEpisodeNotes => 'エピソードの説明';
 }

@@ -685,5 +685,6 @@
   "sleepAfterChapter": "จบบทนี้",
   "toastSleepAfterChapter": "จะหยุดเล่นเมื่อจบบทนี้",
   "sortNewestFirst": "ใหม่สุดก่อน",
-  "sortOldestFirst": "เก่าสุดก่อน"
+  "sortOldestFirst": "เก่าสุดก่อน",
+  "npEpisodeNotes": "รายละเอียดตอน"
 }

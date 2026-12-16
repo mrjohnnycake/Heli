@@ -192,13 +192,14 @@ function splitNumber(title) {
   return m ? { episode: m[1], name: m[2].trim() } : { episode: "", name: title };
 }
 
-// Show notes come as HTML; the app shows a line or two of plain text.
+// Show notes come as HTML; the app shows plain text, paragraphs kept.
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", hellip: "…", mdash: "—", ndash: "–", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“" };
 
 function plainText(html) {
   const text = String(html || "")
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<br\s*\/?>|<\/(p|div|li|h\d)>/gi, " ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|li|h\d)>/gi, "\n\n")
     .replace(/<[^>]*>/g, "")
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
       if (e[0] === "#") {
@@ -207,9 +208,11 @@ function plainText(html) {
       }
       return ENTITIES[e.toLowerCase()] ?? m;
     })
-    .replace(/\s+/g, " ")
+    .replace(/[ \t\r\f\v\u00a0]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
-  return text.length > 600 ? `${text.slice(0, 600).trimEnd()}…` : text;
+  return text.length > 4000 ? `${text.slice(0, 4000).trimEnd()}…` : text;
 }
 
 function podcastAlbum(p) {

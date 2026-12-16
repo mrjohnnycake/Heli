@@ -685,5 +685,6 @@
   "sleepAfterChapter": "Bu Bölüm Bitince",
   "toastSleepAfterChapter": "Oynatma bu bölümün sonunda duracak",
   "sortNewestFirst": "Önce en yeni",
-  "sortOldestFirst": "Önce en eski"
+  "sortOldestFirst": "Önce en eski",
+  "npEpisodeNotes": "Bölüm notları"
 }

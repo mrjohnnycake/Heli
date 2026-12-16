@@ -2687,14 +2687,21 @@ class AppState extends ChangeNotifier {
     _playerSave = Timer(const Duration(seconds: 2), _savePlayer);
   }
 
+  @visibleForTesting
+  PlayerStateSnapshot playerSnapshotForTest() => _playerSnapshot();
+
   PlayerStateSnapshot _playerSnapshot() {
     final real = [
       for (final t in queue)
         if (t.ref != null) t,
     ];
     final original = _unshuffled;
+    // Only the current track keeps its description (Now Playing shows it)
     return PlayerStateSnapshot(
-      tracks: [for (final t in real) t.ref!],
+      tracks: [
+        for (final t in real)
+          identical(t, track) ? t.ref! : t.ref!.withoutDescription(),
+      ],
       unshuffled: shuffle && original != null
           ? _unshuffledIndices(real, original)
           : null,

@@ -3984,6 +3984,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'最早在前'**
   String get sortOldestFirst;
+
+  /// Now Playing: heading over a podcast episode's show notes
+  ///
+  /// In zh, this message translates to:
+  /// **'节目简介'**
+  String get npEpisodeNotes;
 }
 
 class _AppLocalizationsDelegate

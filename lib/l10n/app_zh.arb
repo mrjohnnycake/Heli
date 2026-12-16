@@ -1609,5 +1609,9 @@
   },
   "@sortOldestFirst": {
     "description": "Podcast page: list episodes oldest first"
+  },
+  "npEpisodeNotes": "节目简介",
+  "@npEpisodeNotes": {
+    "description": "Now Playing: heading over a podcast episode's show notes"
   }
 }

@@ -673,5 +673,6 @@
   "sleepAfterChapter": "この章の終わりまで",
   "toastSleepAfterChapter": "この章の終わりで再生を停止します",
   "sortNewestFirst": "新しい順",
-  "sortOldestFirst": "古い順"
+  "sortOldestFirst": "古い順",
+  "npEpisodeNotes": "エピソードの説明"
 }

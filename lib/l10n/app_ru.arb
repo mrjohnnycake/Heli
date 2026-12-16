@@ -673,5 +673,6 @@
   "sleepAfterChapter": "В конце этой главы",
   "toastSleepAfterChapter": "Остановка в конце этой главы",
   "sortNewestFirst": "Сначала новые",
-  "sortOldestFirst": "Сначала старые"
+  "sortOldestFirst": "Сначала старые",
+  "npEpisodeNotes": "Описание выпуска"
 }

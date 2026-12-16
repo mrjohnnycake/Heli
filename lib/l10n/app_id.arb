@@ -685,5 +685,6 @@
   "sleepAfterChapter": "Akhir bab ini",
   "toastSleepAfterChapter": "Pemutaran berhenti di akhir bab ini",
   "sortNewestFirst": "Terbaru dulu",
-  "sortOldestFirst": "Terlama dulu"
+  "sortOldestFirst": "Terlama dulu",
+  "npEpisodeNotes": "Catatan episode"
 }

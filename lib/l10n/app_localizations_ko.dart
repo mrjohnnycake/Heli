@@ -2231,4 +2231,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sortOldestFirst => '오래된순';
+
+  @override
+  String get npEpisodeNotes => '에피소드 설명';
 }

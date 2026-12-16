@@ -38,7 +38,11 @@ class NowPlayingPage extends StatelessWidget {
     if (tab == NpTab.queue && !app.canQueue) tab = NpTab.lyrics;
     // An audiobook's main view is its chapter list
     final chapters = app.isSpoken && app.chapters.isNotEmpty;
-    final big = tab == NpTab.lyrics && noLyrics && !chapters;
+    // A podcast episode without chapters shows its show notes instead
+    final notes = app.isSpoken && !chapters
+        ? t.ref?.description.trim() ?? ''
+        : '';
+    final big = tab == NpTab.lyrics && noLyrics && !chapters && notes.isEmpty;
 
     // Only switch the content below; the song info above isn't part of the switch, so two copies don't overlap and flicker
     final Widget body;
@@ -49,6 +53,12 @@ class NowPlayingPage extends StatelessWidget {
         key: ValueKey('chapters-${t.key}'),
         padding: const EdgeInsets.only(top: 228),
         child: const _Chapters(),
+      );
+    } else if (tab == NpTab.lyrics && notes.isNotEmpty && noLyrics) {
+      body = Padding(
+        key: ValueKey('notes-${t.key}'),
+        padding: const EdgeInsets.only(top: 228),
+        child: _EpisodeNotes(text: notes),
       );
     } else if (tab == NpTab.lyrics) {
       body = const Padding(
@@ -661,6 +671,35 @@ String chapterTitle(BuildContext context, m.Chapter c, int i) =>
     c.title.isEmpty ? context.l10n.npChapterUntitled(i + 1) : c.title;
 
 /// An audiobook's chapters: the current one highlighted, click to jump.
+/// A podcast episode's show notes, scrollable, in place of lyrics.
+class _EpisodeNotes extends StatelessWidget {
+  const _EpisodeNotes({required this.text});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        tx(context.l10n.npEpisodeNotes, 13, w: w700, f: F.semi, c: wa(0.6)),
+        const SizedBox(height: 14),
+        Expanded(
+          child: ScrollEdgeFade(
+            child: ScrollConfiguration(
+              behavior: const NoBars(),
+              child: SingleChildScrollView(
+                key: const ValueKey('np-notes'),
+                padding: const EdgeInsets.only(bottom: 40, right: 24),
+                child: tx(text, 16, w: w500, c: wa(0.78), lines: null, h: 1.6),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _Chapters extends StatefulWidget {
   const _Chapters();
 

@@ -685,5 +685,6 @@
   "sleepAfterChapter": "Einde van dit hoofdstuk",
   "toastSleepAfterChapter": "Afspelen stopt aan het einde van dit hoofdstuk",
   "sortNewestFirst": "Nieuwste eerst",
-  "sortOldestFirst": "Oudste eerst"
+  "sortOldestFirst": "Oudste eerst",
+  "npEpisodeNotes": "Afleveringsnotities"
 }
