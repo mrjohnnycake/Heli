@@ -574,8 +574,9 @@ class PluginSource extends Source {
     _settings[key] = value;
     _to.send(['setting', key, value]);
     await Directory(dataDir).create(recursive: true);
-    await File(p.join(dataDir, 'settings.json'))
-        .writeAsString(jsonEncode(_settings));
+    await File(p.join(dataDir, 'settings.json')).writeAsString(
+      '${const JsonEncoder.withIndent('  ').convert(_settings)}\n',
+    );
   }
 
   @override

@@ -1598,6 +1598,20 @@ class AppState extends ChangeNotifier {
 
   static String _prefsPath() => p.join(supportDir(), 'prefs.json');
 
+  /// [value] as indented JSON with every object's keys in A–Z order, for
+  /// files people may open by hand (prefs.json, plugin settings).
+  static String prettyJson(Object? value) {
+    Object? sorted(Object? v) => switch (v) {
+      Map() => {
+        for (final k in (v.keys.map((k) => '$k').toList()..sort()))
+          k: sorted(v[k]),
+      },
+      List() => [for (final x in v) sorted(x)],
+      _ => v,
+    };
+    return '${const JsonEncoder.withIndent('  ').convert(sorted(value))}\n';
+  }
+
   static Map<String, Object?> _prefs() {
     try {
       final v = jsonDecode(File(_prefsPath()).readAsStringSync());
@@ -1611,7 +1625,7 @@ class AppState extends ChangeNotifier {
     try {
       final f = File(_prefsPath());
       f.parent.createSync(recursive: true);
-      f.writeAsStringSync(jsonEncode({..._prefs(), ...change}));
+      f.writeAsStringSync(prettyJson({..._prefs(), ...change}));
     } on FileSystemException catch (e) {
       debugPrint('prefs: $e');
     }
