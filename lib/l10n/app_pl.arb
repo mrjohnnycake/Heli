@@ -683,5 +683,7 @@
   "npBookLeft": "Zostało {h} godz. {m} min",
   "npBookLeftMinutes": "Zostało {m} min",
   "sleepAfterChapter": "Na końcu tego rozdziału",
-  "toastSleepAfterChapter": "Odtwarzanie zatrzyma się na końcu tego rozdziału"
+  "toastSleepAfterChapter": "Odtwarzanie zatrzyma się na końcu tego rozdziału",
+  "sortNewestFirst": "Od najnowszych",
+  "sortOldestFirst": "Od najstarszych"
 }

@@ -3972,6 +3972,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'放完本章后停止播放'**
   String get toastSleepAfterChapter;
+
+  /// Podcast page: list episodes newest first
+  ///
+  /// In zh, this message translates to:
+  /// **'最新在前'**
+  String get sortNewestFirst;
+
+  /// Podcast page: list episodes oldest first
+  ///
+  /// In zh, this message translates to:
+  /// **'最早在前'**
+  String get sortOldestFirst;
 }
 
 class _AppLocalizationsDelegate

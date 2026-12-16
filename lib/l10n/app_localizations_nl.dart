@@ -2282,4 +2282,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get toastSleepAfterChapter =>
       'Afspelen stopt aan het einde van dit hoofdstuk';
+
+  @override
+  String get sortNewestFirst => 'Nieuwste eerst';
+
+  @override
+  String get sortOldestFirst => 'Oudste eerst';
 }

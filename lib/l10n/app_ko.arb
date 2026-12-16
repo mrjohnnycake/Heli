@@ -671,5 +671,7 @@
   "npBookLeft": "{h}시간 {m}분 남음",
   "npBookLeftMinutes": "{m}분 남음",
   "sleepAfterChapter": "이 챕터가 끝나면",
-  "toastSleepAfterChapter": "이 챕터가 끝나면 재생을 멈춥니다"
+  "toastSleepAfterChapter": "이 챕터가 끝나면 재생을 멈춥니다",
+  "sortNewestFirst": "최신순",
+  "sortOldestFirst": "오래된순"
 }

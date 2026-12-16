@@ -671,5 +671,7 @@
   "npBookLeft": "剩餘 {h} 小時 {m} 分",
   "npBookLeftMinutes": "剩餘 {m} 分",
   "sleepAfterChapter": "播完本章",
-  "toastSleepAfterChapter": "播完本章後停止播放"
+  "toastSleepAfterChapter": "播完本章後停止播放",
+  "sortNewestFirst": "最新在前",
+  "sortOldestFirst": "最早在前"
 }

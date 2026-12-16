@@ -2273,4 +2273,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get toastSleepAfterChapter => 'Остановка в конце этой главы';
+
+  @override
+  String get sortNewestFirst => 'Сначала новые';
+
+  @override
+  String get sortOldestFirst => 'Сначала старые';
 }

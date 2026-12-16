@@ -683,5 +683,7 @@
   "npBookLeft": "Faltam {h} h {m} min",
   "npBookLeftMinutes": "Faltam {m} min",
   "sleepAfterChapter": "Fim deste capítulo",
-  "toastSleepAfterChapter": "A reprodução será interrompida no fim deste capítulo"
+  "toastSleepAfterChapter": "A reprodução será interrompida no fim deste capítulo",
+  "sortNewestFirst": "Mais recentes",
+  "sortOldestFirst": "Mais antigos"
 }

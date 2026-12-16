@@ -671,5 +671,7 @@
   "npBookLeft": "{h}h {m}m left",
   "npBookLeftMinutes": "{m}m left",
   "sleepAfterChapter": "End of This Chapter",
-  "toastSleepAfterChapter": "Playback will stop at the end of this chapter"
+  "toastSleepAfterChapter": "Playback will stop at the end of this chapter",
+  "sortNewestFirst": "Newest First",
+  "sortOldestFirst": "Oldest First"
 }

@@ -2211,6 +2211,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get toastSleepAfterChapter => '放完本章后停止播放';
+
+  @override
+  String get sortNewestFirst => '最新在前';
+
+  @override
+  String get sortOldestFirst => '最早在前';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4419,4 +4425,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get toastSleepAfterChapter => '播完本章後停止播放';
+
+  @override
+  String get sortNewestFirst => '最新在前';
+
+  @override
+  String get sortOldestFirst => '最早在前';
 }

@@ -683,5 +683,7 @@
   "npBookLeft": "Còn {h} giờ {m} phút",
   "npBookLeftMinutes": "Còn {m} phút",
   "sleepAfterChapter": "Hết chương này",
-  "toastSleepAfterChapter": "Sẽ dừng phát ở cuối chương này"
+  "toastSleepAfterChapter": "Sẽ dừng phát ở cuối chương này",
+  "sortNewestFirst": "Mới nhất trước",
+  "sortOldestFirst": "Cũ nhất trước"
 }

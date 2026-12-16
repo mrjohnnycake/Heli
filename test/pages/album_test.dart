@@ -2,12 +2,47 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:heli/data.dart';
 import 'package:heli/music/models.dart' as m;
+import 'package:heli/music/source.dart';
 import 'package:heli/pages/album.dart';
 import 'package:heli/pages/common.dart';
 import 'package:heli/state.dart';
 import 'package:heli/ui.dart';
 
 import 'pages_smoke_test.dart' show appFor, prepareEnv;
+
+m.Track _ep(String n, String date) => m.Track(
+  id: n,
+  name: 'Episode $n',
+  kind: 'podcast',
+  episode: n,
+  published: date,
+  album: const m.Album(id: 'pod', name: 'Show'),
+);
+
+/// A source with one podcast (episodes out of order) and one record.
+class _Pods extends Source {
+  static final page = m.AlbumPage(
+    album: const m.Album(id: 'pod', name: 'Show'),
+    tracks: [
+      _ep('3', '2026-03-01T00:00:00.000Z'),
+      _ep('1', '2026-01-01T00:00:00.000Z'),
+      _ep('2', '2026-02-01T00:00:00.000Z'),
+    ],
+  );
+  static const record = m.AlbumPage(
+    album: m.Album(id: 'rec', name: 'Record'),
+    tracks: [m.Track(id: 's', name: 'Song')],
+  );
+
+  @override
+  final info = const m.SourceInfo(id: 'pods', name: 'Pods');
+
+  @override
+  final ops = {Op.album};
+
+  @override
+  Future<m.AlbumPage> album(String id) async => id == 'pod' ? page : record;
+}
 
 void main() {
   setUpAll(prepareEnv);
@@ -84,5 +119,53 @@ void main() {
       expect(t.getRect(action), initialRects[i]);
       expect(action.hitTestable(), findsOneWidget);
     }
+  });
+
+  testWidgets('a podcast lists episodes newest or oldest first', (t) async {
+    t.view.physicalSize = const Size(1440, 1000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+
+    final app = AppState()..clearQueue();
+    addTearDown(app.dispose);
+    app.sources.add(_Pods());
+    final id = app.putAlbum('pods', _Pods.page);
+    app.setAlbumOldestFirst(id, false);
+    app.open(AppState.albumRoute(id));
+    await t.pumpWidget(appFor(app));
+    await t.pumpAndSettle();
+
+    double y(String name) => t.getTopLeft(find.text(name)).dy;
+    expect(find.byKey(const ValueKey('episode-order')), findsOneWidget);
+    expect(y('Episode 3'), lessThan(y('Episode 2')));
+    expect(y('Episode 2'), lessThan(y('Episode 1')));
+
+    await t.tap(find.text('最早在前'));
+    await t.pumpAndSettle();
+    expect(app.albumOldestFirst(id), isTrue);
+    expect(y('Episode 1'), lessThan(y('Episode 2')));
+    expect(y('Episode 2'), lessThan(y('Episode 3')));
+
+    // Play follows the order shown
+    app.playAlbum(id);
+    expect(app.track.title, 'Episode 1');
+    app.setAlbumOldestFirst(id, false); // prefs persist between tests
+    app.clearQueue();
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('a music album has no episode order', (t) async {
+    t.view.physicalSize = const Size(1440, 1000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final app = AppState()..clearQueue();
+    addTearDown(app.dispose);
+    app.sources.add(_Pods());
+    final id = app.putAlbum('pods', _Pods.record);
+    app.open(AppState.albumRoute(id));
+    await t.pumpWidget(appFor(app));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('episode-order')), findsNothing);
+    expect(app.isPodcastAlbum(id), isFalse);
   });
 }

@@ -2263,4 +2263,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get toastSleepAfterChapter => 'Sẽ dừng phát ở cuối chương này';
+
+  @override
+  String get sortNewestFirst => 'Mới nhất trước';
+
+  @override
+  String get sortOldestFirst => 'Cũ nhất trước';
 }

@@ -2265,4 +2265,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get toastSleepAfterChapter => 'Pemutaran berhenti di akhir bab ini';
+
+  @override
+  String get sortNewestFirst => 'Terbaru dulu';
+
+  @override
+  String get sortOldestFirst => 'Terlama dulu';
 }

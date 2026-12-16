@@ -671,5 +671,7 @@
   "npBookLeft": "Reste {h} h {m} min",
   "npBookLeftMinutes": "Reste {m} min",
   "sleepAfterChapter": "Fin de ce chapitre",
-  "toastSleepAfterChapter": "La lecture s’arrêtera à la fin de ce chapitre"
+  "toastSleepAfterChapter": "La lecture s’arrêtera à la fin de ce chapitre",
+  "sortNewestFirst": "Plus récents",
+  "sortOldestFirst": "Plus anciens"
 }

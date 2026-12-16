@@ -90,7 +90,7 @@ class _AlbumPageState extends State<AlbumPage> {
     final saved = app.savedAlbums.contains(al.id);
     final kind = al.kind.isEmpty ? l.albumKindAlbum : al.kind;
     final rows = [
-      for (final t in app.albumTracks(al.id) ?? const <Track>[]) (t, ''),
+      for (final t in app.albumTracksShown(al.id) ?? const <Track>[]) (t, ''),
     ];
     final minutes = (rows.fold(0, (a, r) => a + r.$1.seconds) / 60).round();
     // A podcast whose episodes carry numbers shows them instead of row numbers
@@ -233,6 +233,16 @@ class _AlbumPageState extends State<AlbumPage> {
                           children: [
                             tx(l.albumTracksTitle, 20, w: w700, f: F.semi),
                             const Spacer(),
+                            if (app.isPodcastAlbum(al.id)) ...[
+                              TextTabs(
+                                key: const ValueKey('episode-order'),
+                                labels: [l.sortNewestFirst, l.sortOldestFirst],
+                                selected: app.albumOldestFirst(al.id) ? 1 : 0,
+                                onChanged: (i) =>
+                                    app.setAlbumOldestFirst(al.id, i == 1),
+                              ),
+                              const SizedBox(width: 24),
+                            ],
                             tx(
                               l.albumTracksDuration(rows.length, minutes),
                               13,

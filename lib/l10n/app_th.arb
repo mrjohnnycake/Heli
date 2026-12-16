@@ -683,5 +683,7 @@
   "npBookLeft": "เหลือ {h} ชม. {m} นาที",
   "npBookLeftMinutes": "เหลือ {m} นาที",
   "sleepAfterChapter": "จบบทนี้",
-  "toastSleepAfterChapter": "จะหยุดเล่นเมื่อจบบทนี้"
+  "toastSleepAfterChapter": "จะหยุดเล่นเมื่อจบบทนี้",
+  "sortNewestFirst": "ใหม่สุดก่อน",
+  "sortOldestFirst": "เก่าสุดก่อน"
 }

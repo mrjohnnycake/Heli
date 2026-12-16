@@ -671,5 +671,7 @@
   "npBookLeft": "残り {h} 時間 {m} 分",
   "npBookLeftMinutes": "残り {m} 分",
   "sleepAfterChapter": "この章の終わりまで",
-  "toastSleepAfterChapter": "この章の終わりで再生を停止します"
+  "toastSleepAfterChapter": "この章の終わりで再生を停止します",
+  "sortNewestFirst": "新しい順",
+  "sortOldestFirst": "古い順"
 }

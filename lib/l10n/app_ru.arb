@@ -671,5 +671,7 @@
   "npBookLeft": "Осталось {h} ч {m} мин",
   "npBookLeftMinutes": "Осталось {m} мин",
   "sleepAfterChapter": "В конце этой главы",
-  "toastSleepAfterChapter": "Остановка в конце этой главы"
+  "toastSleepAfterChapter": "Остановка в конце этой главы",
+  "sortNewestFirst": "Сначала новые",
+  "sortOldestFirst": "Сначала старые"
 }

@@ -1601,5 +1601,13 @@
   "sleepAfterChapter": "放完本章",
   "@sleepAfterChapter": { "description": "Sleep timer option for audiobooks: stop at the end of the current chapter" },
   "toastSleepAfterChapter": "放完本章后停止播放",
-  "@toastSleepAfterChapter": { "description": "Toast after choosing to stop at the end of the current chapter" }
+  "@toastSleepAfterChapter": { "description": "Toast after choosing to stop at the end of the current chapter" },
+  "sortNewestFirst": "最新在前",
+  "sortOldestFirst": "最早在前",
+  "@sortNewestFirst": {
+    "description": "Podcast page: list episodes newest first"
+  },
+  "@sortOldestFirst": {
+    "description": "Podcast page: list episodes oldest first"
+  }
 }

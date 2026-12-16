@@ -2265,4 +2265,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get toastSleepAfterChapter => 'Oynatma bu bölümün sonunda duracak';
+
+  @override
+  String get sortNewestFirst => 'Önce en yeni';
+
+  @override
+  String get sortOldestFirst => 'Önce en eski';
 }

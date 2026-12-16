@@ -683,5 +683,7 @@
   "npBookLeft": "Mancano {h} h {m} min",
   "npBookLeftMinutes": "Mancano {m} min",
   "sleepAfterChapter": "Fine di questo capitolo",
-  "toastSleepAfterChapter": "La riproduzione si interromperà alla fine di questo capitolo"
+  "toastSleepAfterChapter": "La riproduzione si interromperà alla fine di questo capitolo",
+  "sortNewestFirst": "Più recenti",
+  "sortOldestFirst": "Meno recenti"
 }

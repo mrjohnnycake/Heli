@@ -2225,4 +2225,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get toastSleepAfterChapter => '이 챕터가 끝나면 재생을 멈춥니다';
+
+  @override
+  String get sortNewestFirst => '최신순';
+
+  @override
+  String get sortOldestFirst => '오래된순';
 }

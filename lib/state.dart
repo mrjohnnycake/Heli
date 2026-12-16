@@ -386,6 +386,43 @@ class AppState extends ChangeNotifier {
   /// An album's tracks; null if never loaded.
   List<Track>? albumTracks(String id) => _albumTracks[id];
 
+  /// Podcasts shown (and played) oldest episode first, by album id;
+  /// remembered across launches. Everything else keeps the source's order.
+  late final Set<String> _oldestFirst = {
+    for (final x in (_prefs()['oldestFirst'] as List?) ?? const []) '$x',
+  };
+
+  /// Album [id] is a podcast: its tracks are episodes.
+  bool isPodcastAlbum(String id) =>
+      _albumTracks[id]?.any((t) => t.ref?.kind == 'podcast') ?? false;
+
+  bool albumOldestFirst(String id) =>
+      isPodcastAlbum(id) && _oldestFirst.contains(id);
+
+  void setAlbumOldestFirst(String id, bool v) {
+    if (v ? !_oldestFirst.add(id) : !_oldestFirst.remove(id)) return;
+    _savePrefs({'oldestFirst': _oldestFirst.toList()});
+    notifyListeners();
+  }
+
+  /// Album [id]'s tracks in the order shown and played: a podcast newest
+  /// or oldest episode first (by release date; episodes without one keep
+  /// their place relative to each other), anything else as the source sent.
+  List<Track>? albumTracksShown(String id) {
+    final ts = _albumTracks[id];
+    if (ts == null || !isPodcastAlbum(id)) return ts;
+    final old = _oldestFirst.contains(id);
+    final indexed = [for (var i = 0; i < ts.length; i++) (i, ts[i])];
+    indexed.sort((a, b) {
+      final pa = a.$2.ref?.published ?? '', pb = b.$2.ref?.published ?? '';
+      if (pa.isNotEmpty && pb.isNotEmpty && pa != pb) {
+        return old ? pa.compareTo(pb) : pb.compareTo(pa);
+      }
+      return old ? b.$1.compareTo(a.$1) : a.$1.compareTo(b.$1);
+    });
+    return [for (final x in indexed) x.$2];
+  }
+
   /// Album page route. Real album ids may contain / and other characters and must be encoded. Plugin albums
   /// (id `@source/id`) go to the plugin album page, which opens even when tracks haven't loaded.
   static String albumRoute(String id) {
@@ -4233,7 +4270,7 @@ class AppState extends ChangeNotifier {
   /// Replaces the queue with a real album and plays from song [start].
   /// For [shuffled] see [playList].
   void playAlbum(String id, {int start = 0, bool? shuffled}) {
-    final ts = _albumTracks[id];
+    final ts = albumTracksShown(id);
     if (ts != null) {
       playList(
         ts,

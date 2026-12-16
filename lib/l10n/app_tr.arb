@@ -683,5 +683,7 @@
   "npBookLeft": "{h} sa {m} dk kaldı",
   "npBookLeftMinutes": "{m} dk kaldı",
   "sleepAfterChapter": "Bu Bölüm Bitince",
-  "toastSleepAfterChapter": "Oynatma bu bölümün sonunda duracak"
+  "toastSleepAfterChapter": "Oynatma bu bölümün sonunda duracak",
+  "sortNewestFirst": "Önce en yeni",
+  "sortOldestFirst": "Önce en eski"
 }
