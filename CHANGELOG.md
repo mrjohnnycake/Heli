@@ -4,6 +4,19 @@
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-16
+
+First Heli release: the fork of YesPlayMusic renamed and rebuilt as a personal music, radio, podcast and audiobook player. Linux only.
+
+- Renamed to Heli, with the Heliport H icon, a new app ID (`io.github.mrjohnnycake.heli`) and data in `~/.local/share/Heli`; existing YesPlayMusic data is moved over once.
+- Built-in sources: Plex, Internet Radio, Audiobookshelf (audiobooks) and PinePods (podcasts). They can't be uninstalled, and Local Music can be turned off.
+- Every music source is shown in the sidebar; switching sources keeps the queue playing.
+- Audiobooks and podcasts: chapters, per-book speed, sleep timer, resume, time left, and two-way progress sync with Audiobookshelf and PinePods.
+- Internet Radio: notifies when a station's song changes, Genres A-Z in My Stations, editable station artwork and genres.
+- Library: artists sorted A-Z or by song count, an album list view, tabs reordered to Artists, Albums, Songs, Playlists.
+- Linux: system tray icon, clicks stay on target in narrow tiled windows, close is handled before the Flutter view.
+- Settings and plugin data are written as indented JSON.
+
 ## [3.1.1] - 2026-12-01
 
 - macOS 播放时 Dock 图标显示当前封面，裁成和应用图标一致的圆角形状；暂停或没有封面时恢复应用图标，可在设置里关闭。 / macOS: the Dock icon shows the current cover while playing, cut into the app-icon shape; pausing or missing artwork restores the app icon, and it can be turned off in Settings.
@@ -73,7 +86,8 @@ YesPlayMusic 用 Flutter 重写的第一个版本。
 - 日志写进本地文件，设置 → 关于 里可以打开。
 - 匿名使用统计，可以在 设置 → 关于 里关闭。
 
-[Unreleased]: https://github.com/qier222/YesPlayMusic/compare/v3.1.1...HEAD
+[Unreleased]: https://github.com/qier222/YesPlayMusic/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/qier222/YesPlayMusic/compare/v3.1.1...v3.2.0
 [3.1.1]: https://github.com/qier222/YesPlayMusic/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/qier222/YesPlayMusic/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/qier222/YesPlayMusic/releases/tag/v3.0.0

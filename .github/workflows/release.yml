@@ -49,6 +49,8 @@ jobs:
 
   macos:
     name: macOS (${{ matrix.arch }})
+    # Heli only ships for Linux for now (the macOS runner label doesn't exist on this repo).
+    if: false
     needs: version
     runs-on: ${{ matrix.runner }}
     strategy:
@@ -170,6 +172,8 @@ jobs:
 
   windows:
     name: Windows (${{ matrix.arch }})
+    # Heli only ships for Linux for now (the macOS runner label doesn't exist on this repo).
+    if: false
     needs: version
     strategy:
       fail-fast: false
@@ -315,7 +319,7 @@ jobs:
           path: dist/*
 
   release:
-    needs: [version, macos, windows, linux]
+    needs: [version, linux]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -340,10 +344,6 @@ jobs:
 
           ---
 
-          - macOS：Apple Silicon 下载 `-macos.dmg`，Intel 下载 `-macos-x64.dmg`；分别构建，不提供通用包。
-            For macOS, download `-macos.dmg` for Apple Silicon or `-macos-x64.dmg` for Intel.
-          - Windows：Intel/AMD x64 电脑下载 `-windows-x64-setup.exe` 或 `-windows-x64-portable.zip`；Windows on ARM 设备下载 `-windows-arm64-setup.exe` 或 `-windows-arm64-portable.zip`。
-            For Windows, download `-windows-x64-setup.exe` or `-windows-x64-portable.zip` for Intel/AMD PCs, or `-windows-arm64-setup.exe` or `-windows-arm64-portable.zip` for Windows on ARM devices.
           - Linux：按架构下载 `-linux-x64.tar.gz` 或 `-linux-arm64.tar.gz`，需要系统装有 libmpv（Debian / Ubuntu：`sudo apt install libmpv2`，较旧的系统是 `libmpv1`）。插件网页登录还需要 WebKitGTK 4.1（Debian / Ubuntu：`sudo apt install libwebkit2gtk-4.1-0`）；没有它应用仍能运行。
             For Linux, `host.webSignIn` additionally needs WebKitGTK 4.1 (`libwebkit2gtk-4.1-0`); the app itself still runs without it.
           EOF
@@ -368,4 +368,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$TAG" dist/* --draft --verify-tag \
-            --title "YesPlayMusic $VERSION" --notes-file notes.md
+            --title "Heli $VERSION" --notes-file notes.md
