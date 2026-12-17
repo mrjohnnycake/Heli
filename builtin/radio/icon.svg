@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <rect width="256" height="256" fill="#6C3C97"/>
+  <!-- round like the Audiobookshelf logo: thin white ring, purple disc -->
+  <circle cx="128" cy="128" r="128" fill="#FFFFFF"/>
+  <circle cx="128" cy="128" r="124" fill="#6C3C97"/>
+  <g transform="translate(128 128) scale(1.08) translate(-128 -128)">
   <g fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
     <!-- radio waves -->
     <path d="M153.46 82.54 A36 36 0 0 1 153.46 133.46"/>
@@ -10,4 +13,5 @@
     <path d="M128 124 L104 198 M128 124 L152 198 M113 172 H143"/>
   </g>
   <circle cx="128" cy="108" r="15" fill="#FFFFFF"/>
+  </g>
 </svg>
