@@ -1083,6 +1083,17 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The order the user dragged the music sources into (ids). Sources not in
+  /// it, such as a newly installed plugin, follow in their usual order.
+  List<String> get sourceOrder => [
+    for (final x in (_prefs()['sourceOrder'] as List?) ?? const []) '$x',
+  ];
+
+  void setSourceOrder(List<String> ids) {
+    _savePrefs({'sourceOrder': ids});
+    notifyListeners();
+  }
+
   /// Enables or disables a plugin. Disabling the current music source switches back to local music.
   Future<void> setPluginEnabled(String id, bool on) async {
     final s = _disabledIds;

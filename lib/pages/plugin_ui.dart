@@ -574,14 +574,35 @@ const errorColor = Color(0xFFFF8589);
 bool isMusicSource(PluginSource s) => s.can(Op.library) || s.can(Op.search);
 
 /// Selectable music sources: local music first (unless turned off and not in
-/// use), then running plugins.
-List<({String id, String name})> musicSources(AppState app) => [
+/// use), then running plugins, rearranged in the order the user dragged them
+/// into in the sidebar ([AppState.sourceOrder]).
+List<({String id, String name})> musicSources(AppState app) => orderSources([
   if (app.localEnabled || app.sourceId == 'local')
     (id: 'local', name: L.sourceLocal),
   for (final s in app.plugins)
     if (isMusicSource(s) || app.sourceId == s.id)
       (id: s.id, name: s.tr(s.info.name)),
-];
+], app.sourceOrder);
+
+/// [list] sorted by [order]; ids not in [order] keep their place relative to
+/// each other and go after the ordered ones.
+List<({String id, String name})> orderSources(
+  List<({String id, String name})> list,
+  List<String> order,
+) {
+  if (order.isEmpty) return list;
+  int rank(String id) {
+    final i = order.indexOf(id);
+    return i < 0 ? order.length : i;
+  }
+
+  final indexed = list.indexed.toList()
+    ..sort((a, b) {
+      final r = rank(a.$2.id).compareTo(rank(b.$2.id));
+      return r != 0 ? r : a.$1.compareTo(b.$1);
+    });
+  return [for (final (_, s) in indexed) s];
+}
 
 /// "Scanning…", with the number of files read once there is one.
 String scanningLabel(AppState app) => app.scanProgress > 0

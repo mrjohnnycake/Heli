@@ -7,7 +7,7 @@ import 'package:path/path.dart' as p;
 import 'package:heli/music/models.dart' as m;
 import 'package:heli/music/source.dart';
 import 'package:heli/pages/home_skeleton.dart';
-import 'package:heli/pages/plugin_ui.dart' show SourceIcon;
+import 'package:heli/pages/plugin_ui.dart' show SourceIcon, orderSources;
 import 'package:heli/shell.dart';
 import 'package:heli/state.dart';
 
@@ -303,5 +303,57 @@ void main() {
     await t.pump(const Duration(milliseconds: 100));
     expect(_pageHostSwitcher(t).child.key, const ValueKey('/library#local'));
     expect(_pageHostActivePages(t), 1);
+  });
+
+  test('orderSources follows the saved order; unknown ids keep theirs, after', () {
+    final list = [
+      (id: 'local', name: 'Local'),
+      (id: 'a', name: 'A'),
+      (id: 'b', name: 'B'),
+      (id: 'c', name: 'C'),
+    ];
+    expect(orderSources(list, const []), list);
+    expect(
+      [for (final s in orderSources(list, ['c', 'local', 'gone'])) s.id],
+      ['c', 'local', 'a', 'b'],
+    );
+  });
+
+  testWidgets('dragging a sidebar source icon rearranges and saves the order', (
+    t,
+  ) async {
+    final app = await bootWithPrefs(
+      t,
+      source: 'libOnly',
+      start: '/library/albums',
+    );
+    app.update(() {
+      app.sources.add(_FakePlugin(id: 'libOnly', ops: {Op.library}));
+      app.pluginsLoaded = true;
+    });
+    await _frames(t);
+
+    final local = find.byKey(const ValueKey('sidebar-source-local'));
+    final plugin = find.byKey(const ValueKey('sidebar-source-libOnly'));
+    expect(t.getCenter(local).dy, lessThan(t.getCenter(plugin).dy));
+
+    // Drag local music below the plugin
+    final g = await t.startGesture(t.getCenter(local));
+    for (var i = 0; i < 12; i++) {
+      await g.moveBy(const Offset(0, 6));
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    await g.up();
+    await _frames(t);
+
+    expect(app.sourceOrder, ['libOnly', 'local']);
+    expect(t.getCenter(local).dy, greaterThan(t.getCenter(plugin).dy));
+
+    // A plain click still switches source
+    await t.tap(local);
+    await _frames(t);
+    expect(app.effectiveSourceId, 'local');
+    await t.pump(const Duration(seconds: 2)); // let the source toast go
+    expect(t.takeException(), isNull);
   });
 }

@@ -333,11 +333,14 @@ class _Sources extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = context.app;
-    final list = musicSources(app);
+    var list = musicSources(app);
     // The source in use always shows, even one the list doesn't cover
     final cur = app.effectiveSourceId;
     if (!app.pendingPluginSource && !list.any((s) => s.id == cur)) {
-      list.add((id: cur, name: app.sources[cur]?.info.name ?? cur));
+      list = orderSources([
+        ...list,
+        (id: cur, name: app.sources[cur]?.info.name ?? cur),
+      ], app.sourceOrder);
     }
     if (app.pendingPluginSource) {
       // The chosen plugin hasn't loaded yet: a placeholder where it will be
@@ -349,21 +352,36 @@ class _Sources extends StatelessWidget {
         ),
       );
     }
+    // Drag an icon to rearrange the sources; the order is saved and used
+    // everywhere the sources are listed
     return Flexible(
-      child: SingleChildScrollView(
+      child: ReorderableList(
         key: const ValueKey('sidebar-sources'),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final (i, s) in list.indexed) ...[
-              if (i > 0) const SizedBox(height: 10),
-              _SourceBtn(
-                id: s.id,
-                name: s.name,
-                selected: app.effectiveSourceId == s.id,
-              ),
-            ],
-          ],
+        shrinkWrap: true,
+        itemCount: list.length,
+        proxyDecorator: (child, _, _) => child,
+        onReorderItem: (from, to) {
+          final ids = [for (final s in list) s.id];
+          ids.insert(to, ids.removeAt(from));
+          // Keep the place of sources that aren't showing right now (a
+          // disabled plugin) by putting them after the visible ones
+          final hidden = [
+            for (final x in app.sourceOrder)
+              if (!ids.contains(x)) x,
+          ];
+          app.setSourceOrder([...ids, ...hidden]);
+        },
+        itemBuilder: (_, i) => ReorderableDragStartListener(
+          key: ValueKey('sidebar-source-item-${list[i].id}'),
+          index: i,
+          child: Padding(
+            padding: EdgeInsets.only(top: i > 0 ? 10 : 0),
+            child: _SourceBtn(
+              id: list[i].id,
+              name: list[i].name,
+              selected: app.effectiveSourceId == list[i].id,
+            ),
+          ),
         ),
       ),
     );
