@@ -12,3 +12,5 @@ Episodes resume where you left off on any device, and Heli reports your place ba
 ## Setup
 
 In PinePods open **Settings → API Keys** and create a key. In Heli open **Settings → Plugins → PinePods**, fill in the server address (for example `http://192.168.1.10:8040`) and the API key, and use **Test Connection**.
+
+The icon is the PinePods logo by madeofpendletonwool, from [madeofpendletonwool/PinePods](https://github.com/madeofpendletonwool/PinePods) (GPL-3.0), made round with the pink ring from its round version.
