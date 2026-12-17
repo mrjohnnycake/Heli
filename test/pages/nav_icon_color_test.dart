@@ -52,7 +52,7 @@ void main() {
     }
   });
 
-  testWidgets('music sources sit at the bottom of the rail, below settings', (
+  testWidgets('music sources sit at the bottom of the rail, above settings', (
     t,
   ) async {
     t.view.physicalSize = const Size(1280, 800);
@@ -66,11 +66,10 @@ void main() {
     expect(find.byKey(const ValueKey('sidebar-avatar')), findsNothing);
     final rail = t.getRect(find.byType(Rail));
     final btn = t.getRect(local);
-    expect(rail.bottom - btn.bottom, closeTo(24, 1));
-    expect(
-      btn.top,
-      greaterThan(t.getRect(find.byKey(const ValueKey('nav-gear'))).bottom),
-    );
+    final gear = t.getRect(find.byKey(const ValueKey('nav-gear')));
+    // Settings is last, under the sources and the separator
+    expect(rail.bottom - gear.bottom, closeTo(24, 1));
+    expect(gear.top, greaterThan(btn.bottom + 28));
 
     // Turned off, local music still shows while it's the source in use
     app.setLocalEnabled(false);

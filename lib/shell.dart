@@ -856,19 +856,14 @@ class Rail extends StatelessWidget {
                   on('/search'),
                   () => app.goTab(3),
                 ),
-                // Settings and the sources sit at the bottom; with many
+                // The sources and then Settings sit at the bottom; with many
                 // sources in a short window, the sources scroll
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       const SizedBox(height: 8),
-                      _NavBtn(
-                        'gear',
-                        context.l10n.navSettings,
-                        on('/settings'),
-                        () => app.go('/settings'),
-                      ),
+                      const _Sources(),
                       const SizedBox(height: 14),
                       Container(
                         width: 24,
@@ -876,7 +871,12 @@ class Rail extends StatelessWidget {
                         color: P.dark ? wa(0.1) : ba(0.1),
                       ),
                       const SizedBox(height: 14),
-                      const _Sources(),
+                      _NavBtn(
+                        'gear',
+                        context.l10n.navSettings,
+                        on('/settings'),
+                        () => app.go('/settings'),
+                      ),
                     ],
                   ),
                 ),
